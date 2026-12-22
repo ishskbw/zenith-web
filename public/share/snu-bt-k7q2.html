@@ -224,18 +224,18 @@ ul.items li:hover{background:var(--bg2);padding-left:8px}
     <div class="kpi"><div class="v" data-count="6948">0<small>건</small></div><div class="l">서울대 국내 출원 (2018~2026)</div><div class="r">8개 대학 중 2위, 분교 제외 시 1위</div></div>
     <div class="kpi"><div class="v" data-count="1565">0<small>건</small></div><div class="l">서울대 BT 출원</div><div class="r">8개 대학 중 1위</div></div>
     <div class="kpi"><div class="v" data-count="71.3" data-dec="1">0<small>억 원</small></div><div class="l">2025년 학교 전체 기술료 (전 분야)</div><div class="r">10개 대학 중 1위, BT만 따로 본 자료 없음</div></div>
-    <div class="kpi"><div class="v" data-count="3.3" data-dec="1">0<small>%</small></div><div class="l">BT 출원 대비 기술이전 비율</div><div class="r">8개 대학 중 6위</div></div>
+    <div class="kpi"><div class="v" data-count="4.2" data-dec="1">0<small>%</small></div><div class="l">BT 출원 대비 기술이전 비율 (2018~2022년 출원)</div><div class="r">8개 대학 중 7위</div></div>
   </div>
 </div></section>
 
 <section class="sec" id="s1"><div class="wrap">
   <div class="sechead reveal"><div class="secno">01 전체 출원</div><div>
     <h2>전체 출원 규모는 연세대, 서울대, 고려대가 앞서 있습니다</h2>
-    <p class="sub">기술 분야를 나누지 않은 국내 출원 수와, 그중 기술이전(실시권 설정 또는 양도)이 등록된 비율입니다.</p></div></div>
+    <p class="sub">기술 분야를 나누지 않은 국내 출원 수와, 그중 기술이전(실시권 설정 또는 양도)이 등록된 비율입니다. 비율은 이전까지 시간이 지난 2018~2022년 출원으로 계산했습니다.</p></div></div>
   <div class="grid2">
     <div class="block reveal"><h3>국내 출원 수</h3><p class="cap">2018~2026년 출원, 출원번호 기준 중복 제거</p><div id="c_total"></div>
       <p class="note">연세대는 미래캠퍼스 738건, 고려대는 세종캠퍼스 595건, 한양대는 ERICA 1,677건을 포함합니다. 분교를 빼면 서울대가 가장 많습니다.</p></div>
-    <div class="block reveal"><h3>전 분야 기술이전 비율</h3><p class="cap">기술이전 건수 / 출원 수. 점선은 8개 대학 평균</p><div id="c_trall"></div></div>
+    <div class="block reveal"><h3>전 분야 기술이전 비율</h3><p class="cap">2018~2022년 출원 중 기술이전 건수 / 출원 수. 점선은 8개 대학 평균</p><div id="c_trall"></div></div>
   </div>
   <div class="block reveal"><h3>연도별 출원 추이</h3><p class="cap">2025~2026년은 공개 전 출원이 많아 적게 잡힙니다 (출원 후 1년 6개월 뒤 공개)</p>
     <div class="legend"><span><i style="background:var(--brand)"></i>서울대학교</span><span><i style="background:var(--other2)"></i>다른 7개 대학</span></div>
@@ -244,15 +244,15 @@ ul.items li:hover{background:var(--bg2);padding-left:8px}
 
 <section class="sec" id="s2"><div class="wrap">
   <div class="sechead reveal"><div class="secno">02 BT 출원과 이전</div><div>
-    <h2>BT 출원은 서울대가 1위, 출원 대비 이전율은 6위입니다</h2>
+    <h2>BT 출원은 서울대가 1위, 출원 대비 이전율은 7위입니다</h2>
     <p class="sub">BT는 주 IPC가 A61K, A61P, A61Q, C07K이거나 C12, A01, A23으로 시작하는 출원입니다. 8개 대학 모두 같은 기준으로 셌습니다.</p></div></div>
-  <p class="callout reveal">서울대는 BT 출원 <em>1,565건</em>으로 가장 많지만, 기술이전이 등록된 출원은 <em>52건(3.3%)</em>입니다. 충북대는 6.5%, 연세대는 6.4%입니다.</p>
+  <p class="callout reveal">서울대는 BT 출원 <em>1,565건</em>으로 가장 많습니다. 이전까지 시간이 지난 2018~2022년 출원 989건 중 기술이전된 출원은 <em>42건(4.2%)</em>입니다. 연세대는 9.4%, 세종대는 8.4%, 충북대는 8.2%입니다.</p>
   <div class="grid2">
     <div class="block reveal"><h3>BT 출원 수</h3><p class="cap">2018~2026년 출원</p><div id="c_bt"></div></div>
-    <div class="block reveal"><h3>BT 출원 대비 기술이전 비율</h3><p class="cap">점선은 8개 대학 평균</p><div id="c_btrate"></div></div>
+    <div class="block reveal"><h3>BT 출원 대비 기술이전 비율</h3><p class="cap">2018~2022년 BT 출원 기준. 점선은 8개 대학 평균</p><div id="c_btrate"></div></div>
   </div>
-  <div class="block reveal"><h3>출원 규모와 이전율</h3><p class="cap">가로축은 BT 출원 수, 세로축은 기술이전 비율. 점 크기는 기술이전 건수</p><div class="chart" id="c_scatter"></div></div>
-  <div class="block reveal"><h3>이전까지 시간이 지난 출원만 보면</h3><p class="cap">2018~2022년 BT 출원의 기술이전 비율. 최근 출원은 아직 이전될 시간이 짧습니다</p><div id="c_bt1822"></div></div>
+  <div class="block reveal"><h3>출원 규모와 이전율</h3><p class="cap">2018~2022년 BT 출원 기준. 가로축은 출원 수, 세로축은 기술이전 비율, 점 크기는 기술이전 건수</p><div class="chart" id="c_scatter"></div></div>
+  <div class="block reveal"><h3>참고: 2018~2026년 전체 출원으로 계산하면</h3><p class="cap">2023년 이후 출원은 아직 이전될 시간이 짧아 비율이 낮게 나옵니다. 서울대는 1,565건 중 46건(2.9%)입니다</p><div id="c_bt1822"></div></div>
   <div class="block reveal"><details class="tv" open><summary>표로 보기</summary><div class="scroll"><table class="t" id="t_bt"></table></div></details></div>
 </div></section>
 
@@ -274,22 +274,22 @@ ul.items li:hover{background:var(--bg2);padding-left:8px}
 
 <section class="sec" id="s4"><div class="wrap">
   <div class="sechead reveal"><div class="secno">04 BT 세부 분야</div><div>
-    <h2>서울대는 유전자·세포와 분자진단 출원이 가장 많지만, 이전율은 연세대, 경희대보다 낮습니다</h2>
-    <p class="sub">BT 출원을 주 IPC로 나눠 기술 분야별 출원 수와 기술이전 비율을 비교했습니다.</p></div></div>
+    <h2>서울대는 유전자·세포 출원이 가장 많지만, 이전율은 연세대, 경희대보다 낮습니다</h2>
+    <p class="sub">2018~2022년 BT 출원을 주 IPC로 나눠 기술 분야별 출원 수와 기술이전 비율을 비교했습니다.</p></div></div>
   <div class="block reveal"><h3>서울대 BT 세부 분야별 출원과 이전</h3><p class="cap">막대는 출원 수, 오른쪽은 기술이전 건수 (비율)</p><div id="c_snusub"></div></div>
   <div class="block reveal"><h3>세부 분야별 기술이전 비율, 대학 비교</h3><p class="cap">색이 진할수록 비율이 높습니다. 칸 안 숫자는 이전 건수 / 출원 수</p><div class="scroll"><table class="t heat" id="t_heat"></table></div></div>
   <div class="insight stg reveal">
-    <div><b>551건, 2.9%</b><span>서울대 의약 조성물(A61K). 연세대는 570건, 6.3%</span></div>
-    <div><b>393건, 3.1%</b><span>서울대 유전자·세포(C12N). 8개 대학 중 출원 최다, 경희대는 9.6%</span></div>
-    <div><b>267건, 4.9%</b><span>서울대 분자진단(C12Q). 연세대는 266건, 8.6%</span></div>
+    <div><b>351건, 4.3%</b><span>서울대 의약 조성물(A61K). 연세대는 401건, 9.0%</span></div>
+    <div><b>246건, 4.1%</b><span>서울대 유전자·세포(C12N). 8개 대학 중 출원 최다, 경희대는 13.9%</span></div>
+    <div><b>171건, 6.4%</b><span>서울대 분자진단(C12Q). 연세대는 181건, 12.7%</span></div>
   </div>
 </div></section>
 
 <section class="sec" id="s5"><div class="wrap">
   <div class="sechead reveal"><div class="secno">05 해외 출원</div><div>
     <h2>해외에도 출원한 BT 특허는 기술이전 비율이 높습니다</h2>
-    <p class="sub">WIPS 패밀리 국가 수가 2개국 이상인 BT 출원과 국내에만 출원한 BT 출원의 기술이전 비율을 비교했습니다.</p></div></div>
-  <p class="callout reveal">서울대 BT 출원은 해외 패밀리가 있으면 <em>5.3%</em>, 국내만이면 <em>1.9%</em>가 이전되었습니다. 약 2.8배입니다.</p>
+    <p class="sub">WIPS 패밀리 국가 수가 2개국 이상인 BT 출원과 국내에만 출원한 BT 출원의 기술이전 비율을 비교했습니다(2018~2022년 출원).</p></div></div>
+  <p class="callout reveal">서울대 BT 출원은 해외 패밀리가 있으면 <em>7.3%</em>, 국내만이면 <em>2.2%</em>가 이전되었습니다. 약 3.3배입니다.</p>
   <div>
     <div class="block reveal"><h3>해외 패밀리 유무별 BT 이전율</h3>
       <div class="legend"><span><i style="background:var(--brand)"></i>해외 패밀리 있음</span><span><i style="background:var(--other)"></i>국내만</span></div>
@@ -324,16 +324,16 @@ ul.items li:hover{background:var(--bg2);padding-left:8px}
     <div class="block reveal"><h3>단과대학별</h3><p class="cap">266건 중 비중</p><div id="c_mdxcol"></div></div>
     <div class="block reveal"><h3>학과별 상위</h3><p class="cap">출원 수</p><div id="c_mdxdept"></div></div>
   </div>
-  <p class="note reveal">농업생명과학대학 출원은 작물, 가축 유전자 마커(품종 판별 등)가 많아 사람 질병 진단과 성격이 다를 수 있습니다. 266건 중 8건(3.0%)이 기술이전되었습니다.</p>
+  <p class="note reveal">농업생명과학대학 출원은 작물, 가축 유전자 마커(품종 판별 등)가 많아 사람 질병 진단과 성격이 다를 수 있습니다. 266건 중 7건(2.6%)이 기술이전되었습니다.</p>
 </div></section>
 
 <section class="sec" id="s8"><div class="wrap">
   <div class="sechead reveal"><div class="secno">08 의대 기술이전</div><div>
-    <h2>의대 BT, 의료 출원 650건 중 22건이 기술이전되었습니다</h2>
-    <p class="sub">의대 이전율 3.4%는 서울대 BT 평균(3.3%)과 비슷합니다. 의대가 이전 건수에서 큰 몫을 차지하는 것은 출원 총량이 크기 때문입니다.</p></div></div>
+    <h2>의대 BT, 의료 출원 650건 중 18건이 기술이전되었습니다</h2>
+    <p class="sub">의대 이전율 2.8%는 교원과 연결된 BT, 의료 출원 전체(1,611건 중 36건, 2.2%)와 비슷한 수준입니다. 의대가 이전 건수에서 큰 몫을 차지하는 것은 출원 총량이 크기 때문입니다.</p></div></div>
   <div class="block reveal"><h3>이전 형태</h3>
     <div class="split" id="c_medsplit"></div>
-    <div class="splitleg stg"><div><b>14건</b>기업으로 양도 (전부 양도 12, 지분 양도 2)</div><div><b>4건</b>실시권 설정</div><div><b>4건</b>다른 대학, 연구기관으로 지분 양도</div></div></div>
+    <div class="splitleg stg"><div><b>14건</b>기업으로 양도 (전부 양도 12, 지분 양도 2)</div><div><b>4건</b>실시권 설정</div></div></div>
   <div class="block reveal"><h3>기술이전된 기술</h3><p class="cap">교실, 기술, 이전 형태</p><ul class="items stg" id="l_med"></ul></div>
 </div></section>
 
@@ -357,8 +357,8 @@ ul.items li:hover{background:var(--bg2);padding-left:8px}
     <h2>분석에서 나온 과제와 제니스의 약속</h2>
     <p class="sub">BT 출원 규모는 이미 1위입니다. BT 출원이 기술이전으로 이어지는 비율을 높이는 데 집중하겠습니다.</p></div></div>
   <ul class="commit stg reveal">
-    <li><b>이전 가능성을 보고 출원하겠습니다</b><p>BT 출원 대비 이전율이 3.3%로 8개 대학 중 6위입니다. 출원 전 선행기술조사와 청구범위 설계로 기업이 사고 싶은 특허를 만들겠습니다.</p></li>
-    <li><b>해외 출원 판단을 돕겠습니다</b><p>해외 패밀리가 있는 서울대 BT 출원은 이전율이 2.8배 높습니다. 사업화 가능성이 큰 발명은 PCT(특허협력조약) 국제출원 여부를 함께 검토하겠습니다.</p></li>
+    <li><b>이전 가능성을 보고 출원하겠습니다</b><p>2018~2022년 BT 출원 대비 이전율이 4.2%로 8개 대학 중 7위입니다. 출원 전 선행기술조사와 청구범위 설계로 기업이 사고 싶은 특허를 만들겠습니다.</p></li>
+    <li><b>해외 출원 판단을 돕겠습니다</b><p>해외 패밀리가 있는 서울대 BT 출원은 이전율이 3.3배 높습니다. 사업화 가능성이 큰 발명은 PCT(특허협력조약) 국제출원 여부를 함께 검토하겠습니다.</p></li>
     <li><b>출원 실적이 없는 연구실을 찾아가겠습니다</b><p>BT 관련 교원의 52%는 출원 실적이 없습니다. 발명신고 전 상시 방문 상담으로 발명을 발굴하겠습니다.</p></li>
     <li><b>다출원 학과에는 전담 변리사를 배정하겠습니다</b><p>식품·동물생명공학부는 교원 1인당 10.2건을 출원합니다. 1인당 출원과 기술이전이 많은 학과는 연구실 단위로 전담 변리사를 배정하겠습니다.</p></li>
     <li><b>의대와 분자진단 분야를 우선 관리하겠습니다</b><p>의대는 BT, 의료 출원 650건으로 가장 많고, 분자진단 출원의 47%가 의대에서 나옵니다. 출원이 많은 교실부터 방문 순서를 정하겠습니다.</p></li>
@@ -371,7 +371,7 @@ ul.items li:hover{background:var(--bg2);padding-left:8px}
   <ul>
     <li>출원: WIPS 국내 출원 2018~2026년. 서울대학교와 7개 대학 다운로드 자료, 출원번호 기준 중복 제거. 공동출원 포함.</li>
     <li>BT: 주 IPC A61K, A61P, A61Q, C07K 또는 C12, A01, A23. 의료: 그 밖의 A61, G16H.</li>
-    <li>기술이전: 등록원부상 실시권 설정 또는 양도(지분 양도 포함). 양수인이 자기 학교 산학협력단뿐인 건 제외. 미등록 라이선스 계약은 빠지므로 실제 이전보다 적게 잡힙니다. 연세대 BT 이전 84건 중 19건은 자체 기술지주회사로의 양도입니다.</li>
+    <li>기술이전: 등록원부상 실시권 설정 또는 양도(지분 양도 포함). 양수인이 대학 산학협력단, 연구기관, 병원뿐인 양도(자기 학교 포함)는 기술이전으로 보지 않았습니다. 미등록 라이선스 계약은 빠지므로 실제 이전보다 적게 잡힙니다. 연세대 BT 이전 84건 중 19건은 자체 기술지주회사로의 양도입니다.</li><li>이전 비율: 이전까지 시간이 지난 2018~2022년 출원으로 계산했습니다(발표자료 10쪽과 같은 기준). 학과별, 분자진단, 의대 섹션은 2018~2026년 출원 기준입니다.</li>
     <li>2025년 기술료와 건수: 제공받은 2025년 기술이전 실적 자료(전 분야 합계). BT 분야 기술료는 확인하지 못했습니다.</li>
     <li>학과별 분석: 서울대 학과 홈페이지 교원 명단(2026. 12.)과 출원 발명자 대조. 의대, 치대, 수의대, 약대는 단과대학 단위, 농생대, 자연대, 공대는 학과 단위.</li>
     <li>권리화 지표: 서울대 BT, 의료 출원의 청구항 수, 의견제출통지 횟수, 등록일 기준.</li>
@@ -381,7 +381,7 @@ ul.items li:hover{background:var(--bg2);padding-left:8px}
 <div id="tip"></div>
 
 <script>
-const DATA = {"schools": [{"name": "서울대학교", "total": 6948, "tr_all": 168, "bt": 1565, "bt_tr": 52, "med": 553, "med_tr": 24, "bt18": 989, "bt18_tr": 47, "years": {"2018": 777, "2019": 786, "2020": 880, "2021": 950, "2022": 925, "2023": 916, "2024": 997, "2025": 605, "2026": 112}, "bt_years": {"2018": 180, "2019": 187, "2020": 219, "2021": 217, "2022": 186, "2023": 218, "2024": 192, "2025": 126, "2026": 40}, "fam_share": 40.8, "tr_fam": 5.3, "tr_nofam": 1.9, "claims": 10.3, "reg18": 84.9, "lic": 7, "sub": {"농생명(A01)": [106, 2], "발효·효소(C12 기타)": [41, 2], "분자진단(C12Q)": [267, 13], "식품(A23)": [86, 2], "유전자·세포(C12N)": [393, 12], "의약 조성물(A61K)": [551, 16], "항체·단백질(C07K)": [121, 5]}}, {"name": "경희대학교", "total": 3096, "tr_all": 152, "bt": 956, "bt_tr": 49, "med": 217, "med_tr": 14, "bt18": 651, "bt18_tr": 48, "years": {"2018": 404, "2019": 371, "2020": 434, "2021": 352, "2022": 357, "2023": 414, "2024": 475, "2025": 212, "2026": 77}, "bt_years": {"2018": 141, "2019": 135, "2020": 149, "2021": 101, "2022": 125, "2023": 125, "2024": 100, "2025": 46, "2026": 34}, "fam_share": 18.7, "tr_fam": 10.1, "tr_nofam": 4.0, "claims": 9.2, "reg18": 76.6, "lic": 17, "sub": {"농생명(A01)": [37, 0], "발효·효소(C12 기타)": [29, 0], "분자진단(C12Q)": [103, 4], "식품(A23)": [98, 5], "유전자·세포(C12N)": [146, 14], "의약 조성물(A61K)": [517, 25], "항체·단백질(C07K)": [26, 1]}}, {"name": "고려대학교", "total": 6483, "tr_all": 170, "bt": 1189, "bt_tr": 33, "med": 937, "med_tr": 30, "bt18": 788, "bt18_tr": 31, "years": {"2018": 732, "2019": 803, "2020": 815, "2021": 859, "2022": 848, "2023": 940, "2024": 886, "2025": 548, "2026": 52}, "bt_years": {"2018": 160, "2019": 164, "2020": 136, "2021": 153, "2022": 175, "2023": 143, "2024": 149, "2025": 95, "2026": 14}, "fam_share": 39.6, "tr_fam": 3.2, "tr_nofam": 2.5, "claims": 10.2, "reg18": 78.1, "lic": 8, "sub": {"농생명(A01)": [87, 3], "발효·효소(C12 기타)": [94, 2], "분자진단(C12Q)": [156, 6], "식품(A23)": [55, 1], "유전자·세포(C12N)": [262, 7], "의약 조성물(A61K)": [410, 9], "항체·단백질(C07K)": [125, 5]}}, {"name": "성균관대학교", "total": 4429, "tr_all": 65, "bt": 582, "bt_tr": 16, "med": 340, "med_tr": 6, "bt18": 352, "bt18_tr": 16, "years": {"2018": 474, "2019": 498, "2020": 533, "2021": 592, "2022": 628, "2023": 620, "2024": 645, "2025": 400, "2026": 39}, "bt_years": {"2018": 53, "2019": 67, "2020": 73, "2021": 75, "2022": 84, "2023": 86, "2024": 75, "2025": 53, "2026": 16}, "fam_share": 30.2, "tr_fam": 2.8, "tr_nofam": 2.7, "claims": 11.7, "reg18": 77.2, "lic": 0, "sub": {"농생명(A01)": [24, 0], "발효·효소(C12 기타)": [27, 3], "분자진단(C12Q)": [81, 2], "식품(A23)": [11, 0], "유전자·세포(C12N)": [93, 5], "의약 조성물(A61K)": [299, 6], "항체·단백질(C07K)": [47, 0]}}, {"name": "세종대학교", "total": 1722, "tr_all": 71, "bt": 174, "bt_tr": 9, "med": 50, "med_tr": 6, "bt18": 107, "bt18_tr": 9, "years": {"2018": 195, "2019": 226, "2020": 192, "2021": 246, "2022": 233, "2023": 242, "2024": 237, "2025": 123, "2026": 28}, "bt_years": {"2018": 17, "2019": 24, "2020": 19, "2021": 27, "2022": 20, "2023": 27, "2024": 30, "2025": 10, "2026": 0}, "fam_share": 14.4, "tr_fam": 8.0, "tr_nofam": 4.7, "claims": 8.9, "reg18": 92.0, "lic": 1, "sub": {"농생명(A01)": [15, 0], "발효·효소(C12 기타)": [9, 0], "분자진단(C12Q)": [33, 2], "식품(A23)": [30, 4], "유전자·세포(C12N)": [34, 3], "의약 조성물(A61K)": [37, 0], "항체·단백질(C07K)": [16, 0]}}, {"name": "연세대학교", "total": 7013, "tr_all": 246, "bt": 1303, "bt_tr": 84, "med": 1397, "med_tr": 53, "bt18": 891, "bt18_tr": 84, "years": {"2018": 769, "2019": 963, "2020": 896, "2021": 1017, "2022": 904, "2023": 860, "2024": 962, "2025": 559, "2026": 83}, "bt_years": {"2018": 161, "2019": 182, "2020": 186, "2021": 180, "2022": 182, "2023": 155, "2024": 122, "2025": 109, "2026": 26}, "fam_share": 49.4, "tr_fam": 8.5, "tr_nofam": 4.4, "claims": 11.2, "reg18": 78.6, "lic": 6, "sub": {"농생명(A01)": [38, 0], "발효·효소(C12 기타)": [61, 3], "분자진단(C12Q)": [266, 23], "식품(A23)": [35, 1], "유전자·세포(C12N)": [231, 19], "의약 조성물(A61K)": [570, 36], "항체·단백질(C07K)": [102, 2]}}, {"name": "충북대학교", "total": 2050, "tr_all": 131, "bt": 612, "bt_tr": 40, "med": 114, "med_tr": 5, "bt18": 415, "bt18_tr": 36, "years": {"2018": 252, "2019": 268, "2020": 238, "2021": 294, "2022": 271, "2023": 246, "2024": 327, "2025": 147, "2026": 7}, "bt_years": {"2018": 81, "2019": 97, "2020": 66, "2021": 92, "2022": 79, "2023": 64, "2024": 100, "2025": 30, "2026": 3}, "fam_share": 9.8, "tr_fam": 5.0, "tr_nofam": 6.7, "claims": 8.1, "reg18": 83.3, "lic": 1, "sub": {"농생명(A01)": [75, 3], "발효·효소(C12 기타)": [13, 1], "분자진단(C12Q)": [117, 3], "식품(A23)": [56, 2], "유전자·세포(C12N)": [131, 10], "의약 조성물(A61K)": [186, 19], "항체·단백질(C07K)": [34, 2]}}, {"name": "한양대학교", "total": 5793, "tr_all": 162, "bt": 422, "bt_tr": 16, "med": 413, "med_tr": 9, "bt18": 268, "bt18_tr": 16, "years": {"2018": 710, "2019": 746, "2020": 746, "2021": 732, "2022": 731, "2023": 740, "2024": 864, "2025": 437, "2026": 87}, "bt_years": {"2018": 55, "2019": 52, "2020": 63, "2021": 54, "2022": 44, "2023": 56, "2024": 53, "2025": 25, "2026": 20}, "fam_share": 46.0, "tr_fam": 2.1, "tr_nofam": 5.3, "claims": 10.8, "reg18": 85.3, "lic": 2, "sub": {"농생명(A01)": [18, 0], "발효·효소(C12 기타)": [18, 0], "분자진단(C12Q)": [43, 6], "식품(A23)": [29, 1], "유전자·세포(C12N)": [87, 3], "의약 조성물(A61K)": [177, 6], "항체·단백질(C07K)": [50, 0]}}], "fee": [{"name": "서울대학교", "fee": 712796, "n": 81}, {"name": "경희대학교", "fee": 563398, "n": 90}, {"name": "세종대학교", "fee": 550295, "n": 52}, {"name": "연세대학교", "fee": 422459, "n": 73}, {"name": "한양대학교", "fee": 401511, "n": 70}, {"name": "충북대학교", "fee": 354884, "n": 150}, {"name": "성균관대학교", "fee": 322089, "n": 57}, {"name": "고려대학교", "fee": 265771, "n": 92}, {"name": "아주대학교", "fee": 264703, "n": 42}, {"name": "부산대학교", "fee": 264388, "n": 134}], "dept": [{"l": "의과대학 (전체 교실)", "f": 568, "n": 650, "tr": 22}, {"l": "농생대 식품·동물생명공학부", "f": 18, "n": 183, "tr": 6}, {"l": "약학대학", "f": 49, "n": 180, "tr": 2}, {"l": "치의학대학원 (전체 교실)", "f": 105, "n": 174, "tr": 7}, {"l": "공대 화학생물공학부", "f": 34, "n": 138, "tr": 3}, {"l": "수의과대학", "f": 50, "n": 108, "tr": 1}, {"l": "자연대 생명과학부", "f": 50, "n": 108, "tr": 3}, {"l": "공대 협동과정 바이오엔지니어링", "f": 20, "n": 89, "tr": 2}, {"l": "자연대 화학부", "f": 37, "n": 71, "tr": 3}, {"l": "농생대 응용생물화학부", "f": 21, "n": 63, "tr": 0}, {"l": "농생대 식물생산과학부", "f": 24, "n": 56, "tr": 1}], "mdxCol": [["의과대학", 126], ["농업생명과학대학", 64], ["자연과학대학", 36], ["약학대학", 15], ["공대 협동과정", 12], ["수의과대학", 9], ["치의학대학원", 3], ["공과대학", 1]], "mdxDept": [["농생대 식물생산과학부", 33, false], ["자연대 생명과학부", 28, false], ["농생대 식품·동물생명공학부", 27, false], ["의대 내과학교실", 25, true], ["의대 생화학교실", 21, true], ["공대 바이오엔지니어링", 12, false], ["의대 기초의학", 11, true], ["의대 이비인후과학교실", 11, true], ["약학대학 약학과", 11, false]], "med": [["내과학교실", "약물 반응성 예측 조성물과 방법 (4건)", "기업 양도"], ["미생물학교실", "MSC-엑소좀 Th17 세포 조절, 항-CD40 항체 (2건)", "기업 양도"], ["미생물학, 성형외과학", "HIV-1 p24 재조합 백신 (2건)", "실시권"], ["비뇨의학교실", "전립선암 위험도 산출과 예측 (2건)", "기업 지분 양도"], ["산부인과학교실", "복막암종증 동물모델, 난소암 예후 바이오마커 (2건)", "기관 지분 양도"], ["신경과학교실", "기억력 개선 천연 혼합 조성물", "실시권"], ["영상의학, 정신과학", "자율신경계 활동 유도 장치", "기업 양도"], ["영상의학, 핵의학", "산화철 나노입자 MRI 조영제", "기업 양도"], ["외과학, 핵의학", "금제제 파골세포 분화 억제 조성물", "기관 지분 양도"], ["응급의학교실", "뇌파 기반 두개내압 추정 장치", "기업 양도"], ["의공학교실", "방향 탈취용 조성물", "기업 양도"], ["의학과(기초의학)", "신생혈관형성 조절 시스템", "기관 지분 양도"], ["인문의학교실", "바이오리액터 생체시료 분석", "기업 양도"], ["피부과학교실", "모발 성장 촉진 펩타이드", "기업 양도"], ["핵의학교실", "황화수소 검출 진단, 영상화 조성물", "실시권"]], "claims": [["5항 이하", 2.9], ["6~10항", 5.8], ["11~15항", 6.0], ["16항 이상", 5.5]], "oa": [["0회", 5], ["1회", 67], ["2회", 23], ["3회 이상", 4]]};
+const DATA = {"schools": [{"name": "서울대학교", "total": 6948, "bt": 1565, "total_r": 4318, "tr_all": 126, "bt18": 989, "bt18_tr": 42, "bt_full_tr": 46, "years": {"2018": 777, "2019": 786, "2020": 880, "2021": 950, "2022": 925, "2023": 916, "2024": 997, "2025": 605, "2026": 112}, "bt_years": {"2018": 180, "2019": 187, "2020": 219, "2021": 217, "2022": 186, "2023": 218, "2024": 192, "2025": 126, "2026": 40}, "fam_share": 40.8, "tr_fam": 7.3, "tr_nofam": 2.2, "claims": 10.3, "reg18": 84.9, "lic": 6, "sub": {"농생명(A01)": [71, 1], "발효·효소(C12 기타)": [35, 1], "분자진단(C12Q)": [171, 11], "식품(A23)": [45, 0], "유전자·세포(C12N)": [246, 10], "의약 조성물(A61K)": [351, 15], "항체·단백질(C07K)": [70, 4]}}, {"name": "경희대학교", "total": 3096, "bt": 956, "total_r": 1918, "tr_all": 141, "bt18": 651, "bt18_tr": 48, "bt_full_tr": 49, "years": {"2018": 404, "2019": 371, "2020": 434, "2021": 352, "2022": 357, "2023": 414, "2024": 475, "2025": 212, "2026": 77}, "bt_years": {"2018": 141, "2019": 135, "2020": 149, "2021": 101, "2022": 125, "2023": 125, "2024": 100, "2025": 46, "2026": 34}, "fam_share": 18.7, "tr_fam": 14.8, "tr_nofam": 5.8, "claims": 9.2, "reg18": 76.6, "lic": 16, "sub": {"농생명(A01)": [25, 0], "발효·효소(C12 기타)": [17, 0], "분자진단(C12Q)": [78, 4], "식품(A23)": [67, 5], "유전자·세포(C12N)": [101, 14], "의약 조성물(A61K)": [345, 24], "항체·단백질(C07K)": [18, 1]}}, {"name": "고려대학교", "total": 6483, "bt": 1189, "total_r": 4057, "tr_all": 158, "bt18": 788, "bt18_tr": 31, "bt_full_tr": 33, "years": {"2018": 732, "2019": 803, "2020": 815, "2021": 859, "2022": 848, "2023": 940, "2024": 886, "2025": 548, "2026": 52}, "bt_years": {"2018": 160, "2019": 164, "2020": 136, "2021": 153, "2022": 175, "2023": 143, "2024": 149, "2025": 95, "2026": 14}, "fam_share": 39.6, "tr_fam": 4.8, "tr_nofam": 3.3, "claims": 10.2, "reg18": 78.1, "lic": 6, "sub": {"농생명(A01)": [65, 1], "발효·효소(C12 기타)": [58, 2], "분자진단(C12Q)": [95, 6], "식품(A23)": [36, 1], "유전자·세포(C12N)": [172, 7], "의약 조성물(A61K)": [271, 9], "항체·단백질(C07K)": [91, 5]}}, {"name": "성균관대학교", "total": 4429, "bt": 582, "total_r": 2725, "tr_all": 58, "bt18": 352, "bt18_tr": 15, "bt_full_tr": 15, "years": {"2018": 474, "2019": 498, "2020": 533, "2021": 592, "2022": 628, "2023": 620, "2024": 645, "2025": 400, "2026": 39}, "bt_years": {"2018": 53, "2019": 67, "2020": 73, "2021": 75, "2022": 84, "2023": 86, "2024": 75, "2025": 53, "2026": 16}, "fam_share": 30.2, "tr_fam": 5.5, "tr_nofam": 3.8, "claims": 11.7, "reg18": 77.2, "lic": 0, "sub": {"농생명(A01)": [14, 0], "발효·효소(C12 기타)": [16, 3], "분자진단(C12Q)": [60, 2], "식품(A23)": [6, 0], "유전자·세포(C12N)": [60, 5], "의약 조성물(A61K)": [174, 5], "항체·단백질(C07K)": [22, 0]}}, {"name": "세종대학교", "total": 1722, "bt": 174, "total_r": 1092, "tr_all": 63, "bt18": 107, "bt18_tr": 9, "bt_full_tr": 9, "years": {"2018": 195, "2019": 226, "2020": 192, "2021": 246, "2022": 233, "2023": 242, "2024": 237, "2025": 123, "2026": 28}, "bt_years": {"2018": 17, "2019": 24, "2020": 19, "2021": 27, "2022": 20, "2023": 27, "2024": 30, "2025": 10, "2026": 0}, "fam_share": 14.4, "tr_fam": 15.4, "tr_nofam": 7.4, "claims": 8.9, "reg18": 92.0, "lic": 1, "sub": {"농생명(A01)": [12, 0], "발효·효소(C12 기타)": [6, 0], "분자진단(C12Q)": [21, 2], "식품(A23)": [20, 4], "유전자·세포(C12N)": [22, 3], "의약 조성물(A61K)": [19, 0], "항체·단백질(C07K)": [7, 0]}}, {"name": "연세대학교", "total": 7013, "bt": 1303, "total_r": 4549, "tr_all": 222, "bt18": 891, "bt18_tr": 84, "bt_full_tr": 84, "years": {"2018": 769, "2019": 963, "2020": 896, "2021": 1017, "2022": 904, "2023": 860, "2024": 962, "2025": 559, "2026": 83}, "bt_years": {"2018": 161, "2019": 182, "2020": 186, "2021": 180, "2022": 182, "2023": 155, "2024": 122, "2025": 109, "2026": 26}, "fam_share": 49.4, "tr_fam": 12.7, "tr_nofam": 6.3, "claims": 11.2, "reg18": 78.6, "lic": 6, "sub": {"농생명(A01)": [26, 0], "발효·효소(C12 기타)": [48, 3], "분자진단(C12Q)": [181, 23], "식품(A23)": [22, 1], "유전자·세포(C12N)": [154, 19], "의약 조성물(A61K)": [401, 36], "항체·단백질(C07K)": [59, 2]}}, {"name": "충북대학교", "total": 2050, "bt": 612, "total_r": 1323, "tr_all": 122, "bt18": 415, "bt18_tr": 34, "bt_full_tr": 38, "years": {"2018": 252, "2019": 268, "2020": 238, "2021": 294, "2022": 271, "2023": 246, "2024": 327, "2025": 147, "2026": 7}, "bt_years": {"2018": 81, "2019": 97, "2020": 66, "2021": 92, "2022": 79, "2023": 64, "2024": 100, "2025": 30, "2026": 3}, "fam_share": 9.8, "tr_fam": 6.7, "tr_nofam": 8.4, "claims": 8.1, "reg18": 83.3, "lic": 1, "sub": {"농생명(A01)": [49, 2], "발효·효소(C12 기타)": [9, 1], "분자진단(C12Q)": [85, 3], "식품(A23)": [38, 2], "유전자·세포(C12N)": [83, 9], "의약 조성물(A61K)": [128, 15], "항체·단백질(C07K)": [23, 2]}}, {"name": "한양대학교", "total": 5793, "bt": 422, "total_r": 3665, "tr_all": 154, "bt18": 268, "bt18_tr": 15, "bt_full_tr": 15, "years": {"2018": 710, "2019": 746, "2020": 746, "2021": 732, "2022": 731, "2023": 740, "2024": 864, "2025": 437, "2026": 87}, "bt_years": {"2018": 55, "2019": 52, "2020": 63, "2021": 54, "2022": 44, "2023": 56, "2024": 53, "2025": 25, "2026": 20}, "fam_share": 46.0, "tr_fam": 2.6, "tr_nofam": 7.8, "claims": 10.8, "reg18": 85.3, "lic": 2, "sub": {"농생명(A01)": [14, 0], "발효·효소(C12 기타)": [13, 0], "분자진단(C12Q)": [36, 6], "식품(A23)": [20, 1], "유전자·세포(C12N)": [56, 3], "의약 조성물(A61K)": [106, 5], "항체·단백질(C07K)": [23, 0]}}], "fee": [{"name": "서울대학교", "fee": 712796, "n": 81}, {"name": "경희대학교", "fee": 563398, "n": 90}, {"name": "세종대학교", "fee": 550295, "n": 52}, {"name": "연세대학교", "fee": 422459, "n": 73}, {"name": "한양대학교", "fee": 401511, "n": 70}, {"name": "충북대학교", "fee": 354884, "n": 150}, {"name": "성균관대학교", "fee": 322089, "n": 57}, {"name": "고려대학교", "fee": 265771, "n": 92}, {"name": "아주대학교", "fee": 264703, "n": 42}, {"name": "부산대학교", "fee": 264388, "n": 134}], "dept": [{"l": "의과대학 (전체 교실)", "f": 568, "n": 650, "tr": 18}, {"l": "농생대 식품·동물생명공학부", "f": 18, "n": 183, "tr": 5}, {"l": "약학대학", "f": 49, "n": 180, "tr": 2}, {"l": "치의학대학원 (전체 교실)", "f": 105, "n": 174, "tr": 6}, {"l": "공대 화학생물공학부", "f": 34, "n": 138, "tr": 3}, {"l": "수의과대학", "f": 50, "n": 108, "tr": 0}, {"l": "자연대 생명과학부", "f": 50, "n": 108, "tr": 3}, {"l": "공대 협동과정 바이오엔지니어링", "f": 20, "n": 89, "tr": 2}, {"l": "자연대 화학부", "f": 37, "n": 71, "tr": 2}, {"l": "농생대 응용생물화학부", "f": 21, "n": 63, "tr": 0}, {"l": "농생대 식물생산과학부", "f": 24, "n": 56, "tr": 1}], "mdxCol": [["의과대학", 126], ["농업생명과학대학", 64], ["자연과학대학", 36], ["약학대학", 15], ["공대 협동과정", 12], ["수의과대학", 9], ["치의학대학원", 3], ["공과대학", 1]], "mdxDept": [["농생대 식물생산과학부", 33, false], ["자연대 생명과학부", 28, false], ["농생대 식품·동물생명공학부", 27, false], ["의대 내과학교실", 25, true], ["의대 생화학교실", 21, true], ["공대 바이오엔지니어링", 12, false], ["의대 기초의학", 11, true], ["의대 이비인후과학교실", 11, true], ["약학대학 약학과", 11, false]], "med": [["내과학교실", "약물 반응성 예측 조성물과 방법 (4건)", "기업 양도"], ["미생물학교실", "MSC-엑소좀 Th17 세포 조절, 항-CD40 항체 (2건)", "기업 양도"], ["미생물학, 성형외과학", "HIV-1 p24 재조합 백신 (2건)", "실시권"], ["비뇨의학교실", "전립선암 위험도 산출과 예측 (2건)", "기업 지분 양도"], ["신경과학교실", "기억력 개선 천연 혼합 조성물", "실시권"], ["영상의학, 정신과학", "자율신경계 활동 유도 장치", "기업 양도"], ["영상의학, 핵의학", "산화철 나노입자 MRI 조영제", "기업 양도"], ["응급의학교실", "뇌파 기반 두개내압 추정 장치", "기업 양도"], ["의공학교실", "방향 탈취용 조성물", "기업 양도"], ["인문의학교실", "바이오리액터 생체시료 분석", "기업 양도"], ["피부과학교실", "모발 성장 촉진 펩타이드", "기업 양도"], ["핵의학교실", "황화수소 검출 진단, 영상화 조성물", "실시권"]], "claims": [["5항 이하", 2.6], ["6~10항", 5.1], ["11~15항", 5.6], ["16항 이상", 4.9]], "oa": [["0회", 5], ["1회", 67], ["2회", 23], ["3회 이상", 4]]};
 const $ = s => document.querySelector(s);
 const fmt = (v,d=0) => v.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});
 const SHORT = n => n.replace('학교','');
@@ -407,19 +407,19 @@ function hbars(sel,rows,o={}){
 
 const S=DATA.schools; const isSNU=n=>n==='서울대학교';
 const byTotal=[...S].sort((a,b)=>b.total-a.total);
-hbars('#c_total',byTotal.map(s=>({l:SHORT(s.name),v:s.total,d:fmt(s.total),hl:isSNU(s.name),t:`<b>${s.name}</b><br>출원 ${fmt(s.total)}건<br>기술이전 ${s.tr_all}건`})));
-const allAvg=S.reduce((a,s)=>a+s.tr_all,0)/S.reduce((a,s)=>a+s.total,0)*100;
-hbars('#c_trall',[...S].sort((a,b)=>b.tr_all/b.total-a.tr_all/a.total).map(s=>{const r=s.tr_all/s.total*100;return{l:SHORT(s.name),v:r,d:fmt(r,1)+'%',hl:isSNU(s.name),t:`<b>${s.name}</b><br>${s.tr_all}건 / ${fmt(s.total)}건`}}),{avg:allAvg,avgLabel:fmt(allAvg,1)+'%'});
+hbars('#c_total',byTotal.map(s=>({l:SHORT(s.name),v:s.total,d:fmt(s.total),hl:isSNU(s.name),t:`<b>${s.name}</b><br>출원 ${fmt(s.total)}건<br>2018~2022 출원 중 기술이전 ${s.tr_all}건`})));
+const allAvg=S.reduce((a,s)=>a+s.tr_all,0)/S.reduce((a,s)=>a+s.total_r,0)*100;
+hbars('#c_trall',[...S].sort((a,b)=>b.tr_all/b.total_r-a.tr_all/a.total_r).map(s=>{const r=s.tr_all/s.total_r*100;return{l:SHORT(s.name),v:r,d:fmt(r,1)+'%',hl:isSNU(s.name),t:`<b>${s.name}</b><br>2018~2022 출원 ${s.tr_all}건 / ${fmt(s.total_r)}건`}}),{avg:allAvg,avgLabel:fmt(allAvg,1)+'%'});
 
 const byBT=[...S].sort((a,b)=>b.bt-a.bt);
 hbars('#c_bt',byBT.map(s=>({l:SHORT(s.name),v:s.bt,d:fmt(s.bt),hl:isSNU(s.name),t:`<b>${s.name}</b><br>BT 출원 ${fmt(s.bt)}건<br>전체 중 ${fmt(s.bt/s.total*100,1)}%`})));
-const btAvg=S.reduce((a,s)=>a+s.bt_tr,0)/S.reduce((a,s)=>a+s.bt,0)*100;
-hbars('#c_btrate',[...S].sort((a,b)=>b.bt_tr/b.bt-a.bt_tr/a.bt).map(s=>{const r=s.bt_tr/s.bt*100;return{l:SHORT(s.name),v:r,d:fmt(r,1)+'%',hl:isSNU(s.name),t:`<b>${s.name}</b><br>BT 기술이전 ${s.bt_tr}건 / ${fmt(s.bt)}건`}}),{avg:btAvg,avgLabel:fmt(btAvg,1)+'%'});
-const avg18=S.reduce((a,s)=>a+s.bt18_tr,0)/S.reduce((a,s)=>a+s.bt18,0)*100;
-hbars('#c_bt1822',[...S].sort((a,b)=>b.bt18_tr/b.bt18-a.bt18_tr/a.bt18).map(s=>{const r=s.bt18_tr/s.bt18*100;return{l:SHORT(s.name),v:r,d:fmt(r,1)+'%',hl:isSNU(s.name),t:`<b>${s.name}</b><br>2018~2022 BT ${s.bt18_tr}건 / ${fmt(s.bt18)}건`}}),{avg:avg18,avgLabel:fmt(avg18,1)+'%'});
+const btAvg=S.reduce((a,s)=>a+s.bt18_tr,0)/S.reduce((a,s)=>a+s.bt18,0)*100;
+hbars('#c_btrate',[...S].sort((a,b)=>b.bt18_tr/b.bt18-a.bt18_tr/a.bt18).map(s=>{const r=s.bt18_tr/s.bt18*100;return{l:SHORT(s.name),v:r,d:fmt(r,1)+'%',hl:isSNU(s.name),t:`<b>${s.name}</b><br>2018~2022 BT 기술이전 ${s.bt18_tr}건 / ${fmt(s.bt18)}건`}}),{avg:btAvg,avgLabel:fmt(btAvg,1)+'%'});
+const avg18=S.reduce((a,s)=>a+s.bt_full_tr,0)/S.reduce((a,s)=>a+s.bt,0)*100;
+hbars('#c_bt1822',[...S].sort((a,b)=>b.bt_full_tr/b.bt-a.bt_full_tr/a.bt).map(s=>{const r=s.bt_full_tr/s.bt*100;return{l:SHORT(s.name),v:r,d:fmt(r,1)+'%',hl:isSNU(s.name),t:`<b>${s.name}</b><br>2018~2026 BT ${s.bt_full_tr}건 / ${fmt(s.bt)}건`}}),{avg:avg18,avgLabel:fmt(avg18,1)+'%'});
 
 // table bt
-(()=>{const t=$('#t_bt');t.innerHTML='<tr><th>학교</th><th>전체 출원</th><th>BT 출원</th><th>BT 비중</th><th>BT 기술이전</th><th>BT 이전율</th><th>18~22 이전율</th><th>BT 평균 청구항</th></tr>'+byBT.map(s=>`<tr class="${isSNU(s.name)?'hl':''}"><td>${s.name}</td><td>${fmt(s.total)}</td><td>${fmt(s.bt)}</td><td>${fmt(s.bt/s.total*100,1)}%</td><td>${s.bt_tr}</td><td>${fmt(s.bt_tr/s.bt*100,1)}%</td><td>${fmt(s.bt18_tr/s.bt18*100,1)}%</td><td>${fmt(s.claims,1)}</td></tr>`).join('')})();
+(()=>{const t=$('#t_bt');t.innerHTML='<tr><th>학교</th><th>전체 출원</th><th>BT 출원</th><th>BT 비중</th><th>BT 기술이전 (18~22)</th><th>BT 이전율 (18~22)</th><th>참고: 전체 기간 이전율</th><th>BT 평균 청구항</th></tr>'+byBT.map(s=>`<tr class="${isSNU(s.name)?'hl':''}"><td>${s.name}</td><td>${fmt(s.total)}</td><td>${fmt(s.bt)}</td><td>${fmt(s.bt/s.total*100,1)}%</td><td>${s.bt18_tr} / ${fmt(s.bt18)}</td><td>${fmt(s.bt18_tr/s.bt18*100,1)}%</td><td>${fmt(s.bt_full_tr/s.bt*100,1)}%</td><td>${fmt(s.claims,1)}</td></tr>`).join('')})();
 
 // svg helpers
 const NS='http://www.w3.org/2000/svg';
@@ -427,17 +427,17 @@ function svgEl(t,a={},p){const e=document.createElementNS(NS,t);for(const k in a
 
 // scatter
 (()=>{const W=900,H=420,m={l:56,r:24,t:16,b:44};const el=$('#c_scatter');const s=svgEl('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'BT 출원 수와 기술이전 비율'},el);
- const xmax=1700,ymax=7.5;const X=v=>m.l+v/xmax*(W-m.l-m.r),Y=v=>H-m.b-v/ymax*(H-m.t-m.b);
+ const xmax=1100,ymax=10.5;const X=v=>m.l+v/xmax*(W-m.l-m.r),Y=v=>H-m.b-v/ymax*(H-m.t-m.b);
  const ax=svgEl('g',{class:'axis'},s);
- for(let v=0;v<=7;v++){svgEl('line',{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),class:'gridl'},ax);const t=svgEl('text',{x:m.l-10,y:Y(v)+4,'text-anchor':'end'},ax);t.textContent=v+'%'}
- for(let v=0;v<=1600;v+=400){const t=svgEl('text',{x:X(v),y:H-m.b+24,'text-anchor':'middle'},ax);t.textContent=fmt(v)+'건'}
+ for(let v=0;v<=10;v+=2){svgEl('line',{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),class:'gridl'},ax);const t=svgEl('text',{x:m.l-10,y:Y(v)+4,'text-anchor':'end'},ax);t.textContent=v+'%'}
+ for(let v=0;v<=1000;v+=250){const t=svgEl('text',{x:X(v),y:H-m.b+24,'text-anchor':'middle'},ax);t.textContent=fmt(v)+'건'}
  const al=svgEl('line',{x1:m.l,x2:W-m.r,y1:Y(btAvg),y2:Y(btAvg),stroke:'var(--ink3)','stroke-dasharray':'5 5','stroke-width':1.2},s);
  const at=svgEl('text',{x:W-m.r,y:Y(btAvg)-8,'text-anchor':'end',fill:'var(--ink3)','font-size':12},s);at.textContent='평균 '+fmt(btAvg,1)+'%';
- S.forEach((d,i)=>{const r=d.bt_tr/d.bt*100;const g=svgEl('g',{},s);
-  const c=svgEl('circle',{cx:X(d.bt),cy:Y(r),r:6+Math.sqrt(d.bt_tr)*1.6,fill:isSNU(d.name)?'var(--brand)':'var(--other2)','fill-opacity':isSNU(d.name)?.95:.55,stroke:'var(--bg)','stroke-width':2,class:'dot',style:`transition-delay:${i*.08}s`},g);
-  const rr=6+Math.sqrt(d.bt_tr)*1.6+8; const lx=X(d.bt)+(d.bt>1400?-rr:rr), anchor=d.bt>1400?'end':'start';
+ S.forEach((d,i)=>{const r=d.bt18_tr/d.bt18*100;const g=svgEl('g',{},s);
+  const c=svgEl('circle',{cx:X(d.bt18),cy:Y(r),r:6+Math.sqrt(d.bt18_tr)*1.6,fill:isSNU(d.name)?'var(--brand)':'var(--other2)','fill-opacity':isSNU(d.name)?.95:.55,stroke:'var(--bg)','stroke-width':2,class:'dot',style:`transition-delay:${i*.08}s`},g);
+  const rr=6+Math.sqrt(d.bt18_tr)*1.6+8; const lx=X(d.bt18)+(d.bt18>850?-rr:rr), anchor=d.bt18>850?'end':'start';
   const t=svgEl('text',{x:lx,y:Y(r)+4,'text-anchor':anchor,'font-size':13,fill:isSNU(d.name)?'var(--ink)':'var(--ink2)','font-weight':isSNU(d.name)?700:500,class:'fadeL',style:`transition-delay:${.6+i*.08}s`},g);t.textContent=SHORT(d.name);
-  bindTip(g,`<b>${d.name}</b><br>BT 출원 ${fmt(d.bt)}건<br>기술이전 ${d.bt_tr}건 (${fmt(r,1)}%)`)});
+  bindTip(g,`<b>${d.name}</b><br>2018~2022 BT 출원 ${fmt(d.bt18)}건<br>기술이전 ${d.bt18_tr}건 (${fmt(r,1)}%)`)});
 })();
 
 // years lines
@@ -502,7 +502,7 @@ hbars('#c_mdxdept',DATA.mdxDept.map(d=>({l:d[0],v:d[1],d:String(d[1]),hl:d[2]}))
 document.querySelectorAll('#c_mdxcol .hb,#c_mdxdept .hb').forEach(h=>h.style.gridTemplateColumns='minmax(110px,170px) 1fr 74px');
 
 // med split
-(()=>{const el=$('#c_medsplit');[[14,'var(--brand)','기업 양도 14건'],[4,'var(--brand2)','실시권 4건'],[4,'var(--other)','기관 지분 양도 4건']].forEach((x,i)=>{const d=document.createElement('div');d.style.flex=x[0];d.style.background=x[1];d.style.transitionDelay=(i*.15)+'s';bindTip(d,x[2]);el.appendChild(d)})})();
+(()=>{const el=$('#c_medsplit');[[14,'var(--brand)','기업 양도 14건'],[4,'var(--brand2)','실시권 4건']].forEach((x,i)=>{const d=document.createElement('div');d.style.flex=x[0];d.style.background=x[1];d.style.transitionDelay=(i*.15)+'s';bindTip(d,x[2]);el.appendChild(d)})})();
 $('#l_med').innerHTML=DATA.med.map(m=>`<li><span class="k">${m[0]}</span><span>${m[1]}</span><span class="t2">${m[2]}</span></li>`).join('');
 
 // claims, oa
