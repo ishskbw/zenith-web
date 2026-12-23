@@ -618,6 +618,8 @@ export default function ZenithHub() {
   const [emailSent, setEmailSent] = useState(false);
   const [emailFrom, setEmailFrom] = useState("");
   const [emailCopied, setEmailCopied] = useState(false);
+  const [emailTrap, setEmailTrap] = useState("");
+  const [emailState, setEmailState] = useState(""); // "", sending, invalid, busy, failed
   const inputRef = useRef();
   const t = i18n[lang];
   const isAdmin = account && account.role === "admin";
@@ -841,13 +843,33 @@ export default function ZenithHub() {
     if (type === "gmail") window.open(`https://mail.google.com/mail/?view=cm&to=${to}&su=${subj}&body=${body}`, "_blank");
     else if (type === "outlook") window.open(`https://outlook.live.com/mail/0/deeplink/compose?to=${to.replace(",",";")}&subject=${subj}&body=${body}`, "_blank");
     else window.location.href = `mailto:${to}?subject=${subj}&body=${body}`;
-    setEmailSent(true);
+    setEmailSent("opened");
+  };
+  const sendInquiry = async (e) => {
+    e.preventDefault();
+    if (emailState === "sending") return;
+    setEmailState("sending");
+    try {
+      const res = await fetch("/api/inquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ from: emailFrom, subject: emailSubject, message: emailBody, website: emailTrap }),
+      });
+      // Anything that is not our own JSON answer counts as a failure
+      const data = await res.json().catch(() => ({}));
+      if (data.ok !== true) return setEmailState({ invalid: "invalid", too_many: "busy" }[data.error] || "failed");
+      setEmailState("");
+      setEmailFrom(""); setEmailSubject(""); setEmailBody("");
+      setEmailSent("done");
+    } catch {
+      setEmailState("failed");
+    }
   };
   const copyEmail = () => {
     const text = `To: zenith@ipzenith.com, bwkong@ipzenith.com\nFrom: ${emailFrom}\nSubject: ${emailSubject}\n\n${emailBody}`;
     navigator.clipboard.writeText(text).then(() => { setEmailCopied(true); setTimeout(() => setEmailCopied(false), 2000); });
   };
-  const canSend = emailSubject.trim() && emailFrom.trim();
+  const canSend = emailSubject.trim() && emailFrom.trim() && emailBody.trim();
 
   // ── CSS (Mewburn-inspired: light, wide, clean) ──
   const css = `
@@ -1164,10 +1186,17 @@ body{background:${ivory}}
     </div>
   );
 
+  const closeEmail = () => { setShowEmail(false); setEmailSent(false); if (emailState !== "sending") setEmailState(""); };
   const emailModal = showEmail && (
-    <div className="mz-modal-bg" onClick={() => { setShowEmail(false); setEmailSent(false); }}>
+    <div className="mz-modal-bg" onClick={closeEmail}>
       <div className="mz-modal" onClick={(e) => e.stopPropagation()} style={{ width: 480, maxWidth: "92vw" }}>
-        {emailSent ? (
+        {emailSent === "done" ? (
+          <div style={{ padding: "8px 0", wordBreak: lang==="ko"||lang==="en"?"keep-all":"normal", overflowWrap: "anywhere" }}>
+            <h3 style={{ fontSize: 22, fontWeight: 500, marginBottom: 12, color: dark }}>{lang==="ja"?"お問い合わせを受け付けました":lang==="en"?"Your inquiry has been sent":lang==="zh"?"您的咨询已发送":"문의가 접수되었습니다"}</h3>
+            <p role="status" style={{ color: "#6a6560", fontSize: 15, lineHeight: 1.7, marginBottom: 20 }}>{lang==="ja"?"ご入力いただいたメールアドレスにご返信いたします。":lang==="en"?"We will reply to the email address you entered.":lang==="zh"?"我们将回复至您填写的邮箱。":"입력하신 이메일로 답변드리겠습니다."}</p>
+            <button className="mz-btn" onClick={closeEmail} style={{ width: "100%" }}>{lang==="ja"?"閉じる":lang==="en"?"Close":lang==="zh"?"关闭":"닫기"}</button>
+          </div>
+        ) : emailSent ? (
           <div style={{ padding: "8px 0", wordBreak: lang==="ko"||lang==="en"?"keep-all":"normal", overflowWrap: "anywhere" }}>
             <h3 style={{ fontSize: 22, fontWeight: 500, marginBottom: 12, color: dark }}>{lang==="ja"?"メール作成画面を開きました":lang==="en"?"Your draft is open":lang==="zh"?"已打开邮件撰写窗口":"메일 작성 창을 열었습니다"}</h3>
             <p style={{ color: dark, fontSize: 15, fontWeight: 600, lineHeight: 1.7, marginBottom: 10 }}>{lang==="ja"?"まだ送信されていません。開いた画面で送信ボタンを押してください。":lang==="en"?"Your inquiry has not been sent yet. Please press Send in the window that opened.":lang==="zh"?"邮件尚未发送。请在打开的窗口中点击发送。":"아직 접수된 것은 아닙니다. 열린 창에서 보내기를 눌러야 문의가 전달됩니다."}</p>
@@ -1176,22 +1205,31 @@ body{background:${ivory}}
             <button className="mz-btn-ghost" onClick={() => setEmailSent(false)} style={{ width: "100%" }}>{lang==="ja"?"入力画面に戻る":lang==="en"?"Back to the form":lang==="zh"?"返回填写":"다시 작성하기"}</button>
           </div>
         ) : (
-          <>
-            <h3 style={{ fontFamily: "'DM Serif Display', serif", fontSize: 26, fontWeight: 400, marginBottom: 6, color: dark }}>{lang==="ja"?"お問い合わせ":lang==="en"?"Contact Us":lang==="zh"?"发送邮件":"이메일 보내기"}</h3>
+          <form onSubmit={sendInquiry}>
+            <h3 style={{ fontFamily: "'DM Serif Display', serif", fontSize: 26, fontWeight: 400, marginBottom: 6, color: dark }}>{lang==="ja"?"お問い合わせ":lang==="en"?"Contact Us":lang==="zh"?"联系我们":"문의하기"}</h3>
             <p style={{ fontSize: 12, color: "#8a8580", marginBottom: 24, letterSpacing: .5 }}>To: zenith@ipzenith.com, bwkong@ipzenith.com</p>
-            <label style={{ fontSize: 11, color: "#6a6560", display: "block", marginBottom: 8, letterSpacing: 1, textTransform: "uppercase", fontWeight: 600 }}>{lang==="ja"?"お客様のメールアドレス":lang==="en"?"Your Email":"보내는 분 이메일"} *</label>
-            <input className="mz-input" value={emailFrom} onChange={(e) => setEmailFrom(e.target.value)} type="email" placeholder="your@email.com" style={{ marginBottom: 16 }} />
-            <label style={{ fontSize: 11, color: "#6a6560", display: "block", marginBottom: 8, letterSpacing: 1, textTransform: "uppercase", fontWeight: 600 }}>{lang==="ja"?"件名":lang==="en"?"Subject":"제목"} *</label>
-            <input className="mz-input" value={emailSubject} onChange={(e) => setEmailSubject(e.target.value)} placeholder={lang==="ja"?"件名を入力":lang==="en"?"Enter subject":"제목을 입력하세요"} style={{ marginBottom: 16 }} />
-            <label style={{ fontSize: 11, color: "#6a6560", display: "block", marginBottom: 8, letterSpacing: 1, textTransform: "uppercase", fontWeight: 600 }}>{lang==="ja"?"本文":lang==="en"?"Message":"내용"}</label>
-            <textarea className="mz-textarea" value={emailBody} onChange={(e) => setEmailBody(e.target.value)} rows={4} placeholder={lang==="ja"?"メッセージを入力":lang==="en"?"Write your message...":"내용을 입력하세요"} style={{ marginBottom: 20 }} />
-            <div style={{ display: "flex", gap: 8, marginBottom: 10 }}>
-              <button onClick={() => openWith("gmail")} disabled={!canSend} style={{ flex: 1, padding: "11px", border: "none", background: canSend?"#ea4335":"#ddd8d0", color: "#fff", fontSize: 11, fontWeight: 600, cursor: canSend?"pointer":"default", letterSpacing: 1, textTransform: "uppercase" }}>Gmail</button>
-              <button onClick={() => openWith("outlook")} disabled={!canSend} style={{ flex: 1, padding: "11px", border: "none", background: canSend?"#0078d4":"#ddd8d0", color: "#fff", fontSize: 11, fontWeight: 600, cursor: canSend?"pointer":"default", letterSpacing: 1, textTransform: "uppercase" }}>Outlook</button>
-              <button onClick={() => openWith("default")} disabled={!canSend} style={{ flex: 1, padding: "11px", border: "none", background: canSend?oxblood:"#ddd8d0", color: "#fff", fontSize: 11, fontWeight: 600, cursor: canSend?"pointer":"default", letterSpacing: 1, textTransform: "uppercase" }}>{lang==="ja"?"その他":lang==="en"?"Other":"기타"}</button>
-            </div>
-            <button className="mz-btn-ghost" onClick={copyEmail} disabled={!canSend} style={{ width: "100%", opacity: canSend?1:.4 }}>{emailCopied?(lang==="ja"?"✓ コピー完了":lang==="en"?"✓ Copied!":"✓ 복사 완료"):(lang==="ja"?"内容をコピー":lang==="en"?"Copy content":"내용 복사하기")}</button>
-          </>
+            <label style={{ fontSize: 11, color: "#6a6560", display: "block", marginBottom: 8, letterSpacing: 1, textTransform: "uppercase", fontWeight: 600 }}>{lang==="ja"?"お客様のメールアドレス":lang==="en"?"Your Email":lang==="zh"?"您的邮箱":"보내는 분 이메일"} *</label>
+            <input className="mz-input" value={emailFrom} onChange={(e) => setEmailFrom(e.target.value)} type="email" autoComplete="email" required maxLength={200} placeholder="your@email.com" style={{ marginBottom: 16 }} />
+            <label style={{ fontSize: 11, color: "#6a6560", display: "block", marginBottom: 8, letterSpacing: 1, textTransform: "uppercase", fontWeight: 600 }}>{lang==="ja"?"件名":lang==="en"?"Subject":lang==="zh"?"主题":"제목"} *</label>
+            <input className="mz-input" value={emailSubject} onChange={(e) => setEmailSubject(e.target.value)} required maxLength={200} placeholder={lang==="ja"?"件名を入力":lang==="en"?"Enter subject":lang==="zh"?"请输入主题":"제목을 입력하세요"} style={{ marginBottom: 16 }} />
+            <label style={{ fontSize: 11, color: "#6a6560", display: "block", marginBottom: 8, letterSpacing: 1, textTransform: "uppercase", fontWeight: 600 }}>{lang==="ja"?"本文":lang==="en"?"Message":lang==="zh"?"内容":"내용"} *</label>
+            <textarea className="mz-textarea" value={emailBody} onChange={(e) => setEmailBody(e.target.value)} required maxLength={10000} rows={4} placeholder={lang==="ja"?"メッセージを入力":lang==="en"?"Write your message...":lang==="zh"?"请输入内容":"내용을 입력하세요"} style={{ marginBottom: 20 }} />
+            <input tabIndex={-1} autoComplete="off" aria-hidden="true" name="website" value={emailTrap} onChange={(e) => setEmailTrap(e.target.value)} style={{ position: "absolute", left: -9999, width: 1, height: 1, opacity: 0 }} />
+            {emailState === "invalid" && <p role="alert" style={{ color: "#a3282f", fontSize: 14, lineHeight: 1.7, marginBottom: 14, wordBreak: lang==="ko"||lang==="en"?"keep-all":"normal", overflowWrap: "anywhere" }}>{lang==="ja"?"メールアドレスと入力内容をご確認ください。":lang==="en"?"Please check your email address and message.":lang==="zh"?"请检查邮箱地址和填写内容。":"이메일 주소와 입력 내용을 확인해 주세요."}</p>}
+            {emailState === "busy" && <p role="alert" style={{ color: "#a3282f", fontSize: 14, lineHeight: 1.7, marginBottom: 14, wordBreak: lang==="ko"||lang==="en"?"keep-all":"normal", overflowWrap: "anywhere" }}>{lang==="ja"?"短時間に複数回送信されました。しばらくしてから再度お試しください。":lang==="en"?"Too many inquiries in a short time. Please try again later.":lang==="zh"?"短时间内发送次数过多，请稍后再试。":"짧은 시간에 여러 번 보내셨습니다. 잠시 후 다시 시도해 주세요."}</p>}
+            <button type="submit" className="mz-btn" disabled={!canSend || emailState === "sending"} style={{ width: "100%", opacity: canSend && emailState !== "sending" ? 1 : .4 }}>{emailState === "sending" ? (lang==="ja"?"送信中":lang==="en"?"Sending":lang==="zh"?"发送中":"보내는 중") : (lang==="ja"?"送信する":lang==="en"?"Send":lang==="zh"?"发送":"보내기")}</button>
+            {emailState === "failed" && (
+              <div role="alert" style={{ marginTop: 20, paddingTop: 16, borderTop: "1px solid #ddd8d0" }}>
+                <p style={{ color: "#a3282f", fontSize: 14, lineHeight: 1.7, marginBottom: 14, wordBreak: lang==="ko"||lang==="en"?"keep-all":"normal", overflowWrap: "anywhere" }}>{lang==="ja"?"送信できませんでした。下のメールサービスを選ぶと入力内容がそのまま開きます。お電話（+82-2-888-3066）でも承ります。":lang==="en"?"We could not send your inquiry. Choose a mail service below to open your message there, or call +82-2-888-3066.":lang==="zh"?"发送失败。请在下方选择邮件服务，已填写的内容将自动打开，也可致电 +82-2-888-3066。":"문의를 보내지 못했습니다. 아래에서 메일 서비스를 고르면 작성한 내용이 그대로 열립니다. 02-888-3066으로 전화하셔도 됩니다."}</p>
+                <div style={{ display: "flex", gap: 8, marginBottom: 10 }}>
+                  <button type="button" onClick={() => openWith("gmail")} disabled={!canSend} style={{ flex: 1, padding: "11px", border: "none", background: canSend?"#ea4335":"#ddd8d0", color: "#fff", fontSize: 11, fontWeight: 600, cursor: canSend?"pointer":"default", letterSpacing: 1, textTransform: "uppercase" }}>Gmail</button>
+                  <button type="button" onClick={() => openWith("outlook")} disabled={!canSend} style={{ flex: 1, padding: "11px", border: "none", background: canSend?"#0078d4":"#ddd8d0", color: "#fff", fontSize: 11, fontWeight: 600, cursor: canSend?"pointer":"default", letterSpacing: 1, textTransform: "uppercase" }}>Outlook</button>
+                  <button type="button" onClick={() => openWith("default")} disabled={!canSend} style={{ flex: 1, padding: "11px", border: "none", background: canSend?oxblood:"#ddd8d0", color: "#fff", fontSize: 11, fontWeight: 600, cursor: canSend?"pointer":"default", letterSpacing: 1, textTransform: "uppercase" }}>{lang==="ja"?"その他":lang==="en"?"Other":lang==="zh"?"其他":"기타"}</button>
+                </div>
+                <button type="button" className="mz-btn-ghost" onClick={copyEmail} disabled={!canSend} style={{ width: "100%", opacity: canSend?1:.4 }}>{emailCopied?(lang==="ja"?"✓ コピー完了":lang==="en"?"✓ Copied!":lang==="zh"?"✓ 已复制":"✓ 복사 완료"):(lang==="ja"?"内容をコピー":lang==="en"?"Copy content":lang==="zh"?"复制内容":"내용 복사하기")}</button>
+              </div>
+            )}
+          </form>
         )}
       </div>
     </div>
