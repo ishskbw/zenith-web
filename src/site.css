@@ -148,6 +148,7 @@ body{background:#fff}
 .z-member-name{font-size:21px;font-weight:650;color:var(--ink);letter-spacing:-.02em;line-height:1.4}
 .z-member-name small{font-size:15px;font-weight:400;color:var(--mute);letter-spacing:0;margin-left:4px;white-space:nowrap}
 .z-member-role{color:var(--wine);font-weight:550;font-size:16px;line-height:1.5;margin-top:2px}
+.z-member-team{font-size:15px;color:var(--mute)}
 
 /* 인사이트 본문 */
 .z-article{max-width:848px;margin:0 auto;padding:clamp(32px,4vw,56px) clamp(20px,4.5vw,44px) var(--sec)}

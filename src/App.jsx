@@ -838,6 +838,7 @@ export default function ZenithHub() {
 
   const langBtns = ["ko", "en", "ja", "zh"];
   const langLabels = { ko: "KO", en: "EN", ja: "JP", zh: "CN" };
+  const getGroupName = (g) => lang==="en"?g.groupEn:lang==="ja"?g.groupJa:lang==="zh"?g.groupZh:g.groupKo;
   const getRole = (m) => lang==="en"?m.roleEn:lang==="ja"?m.roleJa:lang==="zh"?m.roleZh:m.role;
   const getEdu = (m) => lang==="en"?m.eduEn:lang==="ja"?m.eduJa:lang==="zh"?(m.eduZh||m.eduEn):m.edu;
   const getCareer = (m) => lang==="en"?(m.careerEn||m.career):lang==="ja"?(m.careerJa||m.careerEn||m.career):lang==="zh"?(m.careerZh||m.careerEn||m.career):m.career;
@@ -928,7 +929,7 @@ export default function ZenithHub() {
 
   const views = L("조회", "Views", "閲覧", "浏览");
   const contactLabel = L("문의하기", "Contact us", "お問い合わせ", "联系我们");
-  const members = teamData.flatMap(g => g.members);
+  const members = teamData.flatMap(g => g.members.map(m => ({ ...m, team: getGroupName(g) })));
   // Lead each service with the question a client would ask
   const areaQuestions = [
     L("기술이나 브랜드를 권리로 만들고 싶으신가요?", "Want to turn a technology or brand into a right?", "技術やブランドを権利にしたい方へ", "希望将技术或品牌转化为权利？"),
@@ -1118,6 +1119,7 @@ export default function ZenithHub() {
       </span>
       <span className="z-member-name">{getName(m)} <small>{getNameSub(m)}</small></span>
       <span className="z-member-role">{getRole(m)}</span>
+      <span className="z-member-team">{m.team}</span>
     </button>
   );
 
