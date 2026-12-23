@@ -204,7 +204,9 @@ def run():
             for x in c.SOURCES:
                 agencies.setdefault(x[1], []).append(x[0])
             fresh = (dt.datetime.now() - dt.timedelta(minutes=30)).isoformat()
-            at = {a: min(db['sources'].get(i, {}).get('at') or '' for i in ids) for a, ids in agencies.items()}
+            src = {i: db['sources'].get(i, {}) for ids in agencies.values() for i in ids}
+            # 못 읽은 곳은 방금 시도했더라도 다시 읽는다
+            at = {a: min((src[i].get('at') or '') if src[i].get('ok') else '' for i in ids) for a, ids in agencies.items()}
             todo = sorted((a for a in agencies if at[a] < fresh), key=at.get)
             while todo and time.time() - now < TIME_LIMIT:
                 part, todo = todo[:10], todo[10:]

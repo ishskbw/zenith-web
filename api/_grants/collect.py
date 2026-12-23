@@ -237,6 +237,8 @@ def kautm(table):
     def run(w, pages):
         for p in range(1, pages + 1):
             t = w.get(f'http://www.kautm.net/bbs/?so_table={table}&page={p}')
+            if p == 1 and 'mode=VIEW' not in t:
+                raise ValueError(f'목록 대신 다른 응답({len(t)}자): ' + text(t)[:70])
             for r in rows(t):
                 m = re.search(r'href="[^"]*mode=VIEW&(?:amp;)?num=(\d+)[^"]*">(.*?)</a>', r, re.S)
                 if m:
