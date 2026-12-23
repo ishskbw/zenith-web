@@ -1219,7 +1219,7 @@ export default function ZenithHub() {
                 org: L("창업진흥원", "KISED", "創業振興院", "创业振兴院"),
                 title: L("창업사업 패키지", "K-Startup Programs", "スタートアップ育成事業", "创业育成项目"),
                 sub: L("심사위원", "Program Evaluator", "審査委員", "评审委员"),
-                desc: L("예비창업, 초기창업, 도약패키지 등 주요 지원 사업 심사 담당.", "Evaluate applications for Pre-Startup, Early-Stage, and Leap Package programs.", "予備創業・初期創業・跳躍パッケージ等、主要支援事業の審査を担当。", "负责预备创业·初期创业·跳跃项目等主要扶持事业的评审。"),
+                desc: L("예비창업, 초기창업, 도약패키지, 모두의 창업 등 주요 지원 사업 심사 담당.", "Evaluate applications for the Pre-Startup, Early-Stage, and Leap Package programs and the Startup for All project.", "予備創業・初期創業・跳躍パッケージ、「みんなの創業」等、主要支援事業の審査を担当。", "负责预备创业、初期创业、跳跃项目、“全民创业”等主要扶持事业的评审。"),
               },
             ].map((p) => (
               <div key={p.title} className="z-cred">
