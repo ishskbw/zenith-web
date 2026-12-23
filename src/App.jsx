@@ -1394,7 +1394,7 @@ export default function ZenithHub() {
               ["22+", L("년 업력", "years in practice", "年の実績", "年经验"), L("특허, 상표, 디자인의 심사, 심판, 소송 실적", "Patent, trademark and design prosecution, trials and litigation", "特許、商標、デザインの審査、審判、訴訟の実績", "专利、商标、设计的审查、审判与诉讼实绩")],
               ["40+", L("개국 해외 파트너", "countries with partner firms", "カ国の海外パートナー", "国海外合作伙伴"), L("변리사 전원 영어 커뮤니케이션 가능", "Every attorney works in English", "弁理士全員が英語で対応", "全体专利代理人可用英语沟通")],
               ["9", L("명의 변리사", "patent attorneys", "名の弁理士", "名专利代理人"), L("제약, 바이오, 전자, 기계, 건설, 상표 전문", "Pharma, biotech, electronics, mechanical, civil and trademarks", "製薬、バイオ、電子、機械、建設、商標の専門", "制药、生物、电子、机械、建设、商标专业")],
-              ["18,000+", L("건 처리", "cases handled", "件の案件", "件案件"), L("창업 초기부터 코스닥 상장까지 지원", "From early-stage startups to KOSDAQ listing", "創業初期からKOSDAQ上場まで支援", "从创业初期到KOSDAQ上市")],
+              ["15,000+", L("건 처리", "cases handled", "件の案件", "件案件"), L("창업 초기부터 코스닥 상장까지 지원", "From early-stage startups to KOSDAQ listing", "創業初期からKOSDAQ上場まで支援", "从创业初期到KOSDAQ上市")],
             ].map(([num, label, note]) => (
               <div key={num}><dt><b>{num}</b> {label}</dt><dd>{note}</dd></div>
             ))}
