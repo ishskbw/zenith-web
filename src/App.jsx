@@ -1314,7 +1314,7 @@ export default function ZenithHub() {
       <section className="z-hero">
         <Scenery large={readingLarge} small={readingSmall} />
         <div className="z-wrap z-hero-in">
-          <h1>{L(<>제니스,<br />지식재산의 정점</>, <>Zenith.<br />The high point of IP.</>, <>Zenith、<br />知的財産の頂点</>, <>Zenith，<br />知识产权的顶点</>)}</h1>
+          <h1>{L(<>아이디어가<br />자산이 되는 곳</>, <>Where ideas<br />become assets</>, <>アイデアが<br />資産になる場所</>, <>让创意<br />成为资产</>)}</h1>
           <p className="z-hero-def"><b>Zenith</b>{L("하늘의 가장 높은 점, 천정(天頂)을 뜻합니다.", "The point in the sky directly overhead.", "天頂、空の最も高い点を意味します。", "意为天顶，即天空的最高点。")}</p>
           <div className="z-hero-cta">
             <button className="z-btn light" onClick={() => setShowEmail(true)}>{contactLabel}</button>
