@@ -32,6 +32,7 @@ import photo11 from "./photos/kim-sungwon.jpg";
 import photo11s from "./photos/kim-sungwon-sm.jpg";
 import photo12 from "./photos/jeon-kwangchul.jpg";
 import photo12s from "./photos/jeon-kwangchul-sm.jpg";
+import USER_PROFILES from "./userProfiles.json"; // api/grants.py 도 이 명단으로 접근을 허용한다
 
 // 구성원 사진: 원본(상세 창)과 작은 크기(목록)
 const PHOTOS = {
@@ -67,21 +68,7 @@ const PHOTOS_SM = {
 // Key is the email used to sign in. After successful Firebase Auth, we look up
 // the user's display name and role here. To add a new user:
 //   1. Firebase Console → Authentication → Users → Add user (email/password)
-//   2. Add a matching entry below with { name, role }
-const USER_PROFILES = {
-  "bwkong@ipzenith.com":  { name: "공병욱", role: "admin" },
-  "hyahn@ipzenith.com":   { name: "안효영", role: "admin" },
-  "dkkim@ipzenith.com":   { name: "김도경", role: "admin" },
-  "gyseong@ipzenith.com": { name: "성가영", role: "admin" },
-  "hrkim@ipzenith.com":   { name: "김혜리", role: "admin" },
-  "whlee@ipzenith.com":   { name: "이원휘", role: "admin" },
-  "yejeong@ipzenith.com": { name: "정예은", role: "admin" },
-  "mjkim@ipzenith.com":   { name: "김문정", role: "admin" },
-  "helee@ipzenith.com":   { name: "이혜은", role: "admin" },
-  "hyseo@ipzenith.com":   { name: "서혜영", role: "admin" },
-  "jmbaek@ipzenith.com":  { name: "백장미", role: "admin" },
-};
-
+//   2. Add a matching entry to src/userProfiles.json with { name, role }
 // 업무 분야 페이지의 내용
 const SERVICES_LEAD = {
   ko: "특허, 상표, 디자인의 출원부터 분쟁과 기술이전까지 맡습니다.",
@@ -1318,6 +1305,7 @@ export default function ZenithHub() {
     <div className="z-staff">
       <span>{account.name}</span>
       <a {...linkTo("board")}>{t.tabs.board}</a>
+      <a href="/grants.html">지원사업</a>
       <button onClick={() => { setMenuOpen(false); setPwMsg({ type: "", text: "" }); setShowChangePw(true); }}>{t.changePw}</button>
       <button onClick={logoutAccount}>{t.logout}</button>
     </div>

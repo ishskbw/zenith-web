@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>지원사업 모니터 | 제니스특허법률사무소</title>
+<style>
+:root{--bg:#f7f5f5;--card:#fff;--ink:#1c191a;--sub:#665e5d;--line:#dcd6d5;--main:#6b1d2e;--soft:#f5e9ec;--red:#b3261e;--redbg:#fbe9e7;--amber:#855300;--amberbg:#fdf1d8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Pretendard Variable",Pretendard,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:7px;padding:6px 12px}
+button:hover{border-color:var(--main)}
+button.go{background:var(--main);border-color:var(--main);color:#fff;font-weight:600}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:2px solid var(--main);outline-offset:2px}
+a{color:var(--main)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px 60px}
+header{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:20px 0 12px}
+h1{font-size:21px;margin:0;margin-right:auto}
+#when{color:var(--sub);font-size:13px}
+nav{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line);margin-bottom:16px}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:9px 12px;color:var(--sub)}
+nav button[aria-selected=true]{color:var(--ink);font-weight:700;border-color:var(--main)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.bar input[type=search]{flex:1 1 220px;border:1px solid var(--line);border-radius:7px;padding:7px 11px;background:var(--card)}
+.chip{border-radius:99px;padding:5px 13px;font-size:14px}
+.chip[aria-pressed=true]{background:var(--soft);border-color:var(--main);font-weight:600}
+.lead{color:var(--sub);margin:0 0 14px;max-width:75ch}
+h2{font-size:16px;margin:26px 0 8px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:9px;margin-bottom:7px}
+.top{display:grid;grid-template-columns:92px 1fr auto;gap:14px;align-items:center;padding:12px 14px}
+.dday{font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
+.dday small{display:block;font-weight:400;font-size:12.5px;color:var(--sub)}
+.dday.hot{color:var(--red)}.dday.ask{color:var(--amber)}.dday.off{color:var(--sub)}
+.title{background:none;border:0;padding:0;text-align:left;font-weight:600;border-radius:3px}
+.title:hover{text-decoration:underline}
+.meta{color:var(--sub);font-size:13px;margin-top:2px}
+.tag{display:inline-block;border-radius:5px;padding:0 7px;font-size:12.5px;background:var(--soft);color:var(--main);margin-right:6px}
+.tag.new{background:var(--redbg);color:var(--red)}.tag.pool{background:var(--amberbg);color:var(--amber)}
+.act{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.due{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--amber)}
+input[type=date]{border:1px solid var(--line);border-radius:7px;padding:5px 7px;background:var(--card)}
+select{border:1px solid var(--line);border-radius:7px;padding:6px;background:var(--card)}
+.more{border-top:1px solid var(--line);padding:14px;display:grid;grid-template-columns:1.3fr 1fr;gap:22px}
+.more h3{font-size:14px;margin:0 0 6px}.more section{min-width:0}
+.body{white-space:pre-wrap;max-height:300px;overflow:auto;font-size:14px;background:var(--bg);border-radius:7px;padding:11px}
+.more ul{margin:4px 0 12px;padding-left:18px}.more label{display:block;font-size:14px;padding:2px 0}
+textarea{width:100%;min-height:70px;border:1px solid var(--line);border-radius:7px;padding:8px;background:var(--card)}
+.warn{background:var(--amberbg);color:var(--amber);border-radius:7px;padding:8px 11px;font-size:14px;margin:0 0 10px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:14px 16px;margin-bottom:9px}
+.box p{margin:4px 0}.box b.n{font-size:15.5px}
+table{border-collapse:collapse;width:100%;background:var(--card);font-size:14px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+.month{display:grid;grid-template-columns:70px 1fr;gap:14px;border-top:1px solid var(--line);padding:12px 0}
+.month>b{font-size:17px}.month ul{margin:0;padding-left:18px}.month li{margin-bottom:3px}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:9px;padding:11px 18px;max-width:min(640px,92vw);white-space:pre-line}
+.home{font-size:14px;text-decoration:none}
+.login{max-width:360px;margin:9vh auto 0}.login label{display:block;margin:12px 0 4px;font-size:14px}.login input{width:100%;border:1px solid var(--line);border-radius:7px;padding:9px 11px;background:var(--card)}.login button{width:100%;margin-top:18px;padding:10px}
+[hidden]{display:none!important}
+@media(max-width:760px){.top{grid-template-columns:1fr}.more{grid-template-columns:1fr}.month{grid-template-columns:1fr;gap:4px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>지원사업 모니터</h1><span id="when" aria-live="polite"></span><button id="refresh" hidden>공고 새로 모으기</button><button id="out" hidden>로그아웃</button><a class="home" href="/">홈페이지로</a></header>
+<nav role="tablist" id="tabs"></nav>
+<main id="main"><p class="lead">불러오는 중…</p></main>
+</div>
+<div id="toast" role="status" hidden></div>
+<script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
+// 홈페이지(src/App.jsx)와 같은 설정이라 홈페이지에서 로그인했으면 여기서도 로그인되어 있다
+const auth=getAuth(initializeApp({apiKey:'AIzaSyDRP0yiJKsIvGCZdt_-EopgaesGJ7aIKAI',authDomain:'zenith-web-e048f.firebaseapp.com',projectId:'zenith-web-e048f',appId:'1:602810714152:web:5f11b6a4248c21086ecd1d'}));
+const TYPES={firm:'전담 특허사무소',partner:'협력·수행기관',bid:'용역 입찰',expert:'위원·전문가',client:'고객사용'};
+const DIRECT=['firm','partner','bid','expert'];
+const TABS=[['now','지금 지원 가능'],['mine','내 지원 현황'],['year','연간 일정'],['reg','등록·지정 제도'],['client','고객사 안내용'],['set','수집 상태']];
+let D=null,tab='now',type='',q='',open=null,limit=60;
+const $=s=>document.querySelector(s);
+function el(t,a={},...k){const e=document.createElement(t);for(const[n,v]of Object.entries(a)){if(v==null||v===false)continue;if(n.startsWith('on'))e[n]=v;else if(n==='class')e.className=v;else e.setAttribute(n,v===true?'':v)}for(const c of k.flat())if(c!=null&&c!==false)e.append(c);return e}
+function link(u,t){return /^https?:\/\//.test(u||'')?el('a',{href:u,target:'_blank',rel:'noopener noreferrer'},t):t}
+async function api(b){const t=await auth.currentUser.getIdToken();const r=await fetch('/api/grants',{method:b?'POST':'GET',headers:{Authorization:'Bearer '+t,...(b?{'Content-Type':'application/json'}:{})},body:b?JSON.stringify(b):undefined});
+ let j;try{j=await r.json()}catch{throw Error(r.status===504?'시간이 초과됐습니다. 잠시 뒤 새로고침해 주세요.':'서버 응답을 읽지 못했습니다')}
+ if(!r.ok)throw Object.assign(Error(j.error||'오류'),{code:r.status});return j}
+let tt;function toast(m,ms=5000){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,ms)}
+const fail=e=>toast(e instanceof TypeError?'인터넷 연결을 확인하고 다시 시도해 주세요.':'처리하지 못했습니다: '+e.message,8000);
+const endOf=x=>x.mine.end||x.end;
+const stateOf=x=>x.mine.end?(x.mine.end<D.today?'closed':'open'):x.state;
+const days=d=>Math.round((new Date(d)-new Date(D.today))/864e5);
+const hit=x=>!q||(x.title+x.org+x.agency+(x.summary||'')).toLowerCase().includes(q.toLowerCase());
+function dday(x){const s=stateOf(x),e=endOf(x);
+ if(s==='closed')return el('div',{class:'dday off'},'마감',el('small',{},e||x.posted||''));
+ if(s==='always')return el('div',{class:'dday'},'상시',el('small',{},'수시 접수'));
+ if(s==='check')return el('div',{class:'dday ask'},'확인 필요',el('small',{},x.end_note||'마감일 못 찾음'));
+ const n=days(e);return el('div',{class:'dday'+(n<=7?' hot':'')},n===0?'오늘 마감':'D-'+n,el('small',{},e.slice(5).replace('-','/')+(x.end_guess&&!x.mine.end?' 추정':'')))}
+async function setMine(x,b){try{x.mine={...x.mine,...await api({action:'mine',id:x.id,...b})};return true}catch(e){fail(e);return false}}
+// 연도를 치는 도중(0002년 등)에는 저장하지 않는다
+function endBox(x){return el('input',{type:'date',value:x.mine.end||'','aria-label':'마감일 직접 입력',onchange:async e=>{const v=e.target.value;if(v&&v<'2020')return;if(await setMine(x,{end:v})){draw();toast(v?`마감일을 ${v}로 저장했습니다. 고치려면 제목을 눌러 펼치세요.`:'직접 입력한 마감일을 지웠습니다')}}})}
+function row(x){
+ const isNew=x.first_seen===D.today&&D.items.some(i=>i.first_seen<D.today);
+ const sel=el('select',{'aria-label':'진행 상태','onchange':async e=>{if(await setMine(x,{state:e.target.value}))draw()}},D.states.map(s=>el('option',{value:s,selected:(x.mine.state||'')===s},s||'상태 없음')));
+ const top=el('div',{class:'top'},dday(x),el('div',{},el('button',{class:'title','aria-expanded':String(open===x.id),onclick:()=>{open=open===x.id?null:x.id;draw()}},x.title),
+  el('div',{class:'meta'},el('span',{class:'tag'},TYPES[x.type]||'기타'),isNew&&el('span',{class:'tag new'},'새 공고'),x.pool&&el('span',{class:'tag pool'},'풀 등록 필요'),x.law&&el('span',{class:'tag pool'},'변리사업 업종'),[x.org,x.price&&'추정 '+x.price,x.posted&&x.posted+' 등록',x.mine.memo&&'메모 있음',x.mine.by&&`${x.mine.by} ${x.mine.updated.slice(5).replace('-','/')} 수정`].filter(Boolean).join(' · '))),
+  el('div',{class:'act'},stateOf(x)==='check'&&el('label',{class:'due'},'마감일 입력',endBox(x)),sel));
+ return el('div',{class:'row'},top,open===x.id&&more(x))}
+function more(x){
+ const files=x.files||[],checks=new Set(x.mine.checks||[]);
+ return el('div',{class:'more'},el('section',{},
+  x.end_guess&&!x.mine.end&&el('p',{class:'warn'},(x.end_from?`마감일은 첨부 '${x.end_from}'에서`:'마감일은 공고 글에서')+' 자동으로 읽은 값입니다. 원문에서 확인하세요.'),
+  stateOf(x)==='check'&&el('p',{class:'warn'},'마감일을 찾지 못했습니다. 첨부 공고문을 확인하고 마감일을 직접 입력해 주세요.'),
+  el('h3',{},'공고 내용'),x.summary?el('div',{class:'body',tabindex:0},x.summary):el('p',{},'본문은 원문에서 확인하세요.'),
+  el('p',{},link(x.url,'원문 열기'),x.also.map(a=>[' · ',link(a.url,a.agency+'에도 등록됨')])),
+  files.length>0&&[el('h3',{},'첨부파일'),el('ul',{},files.map(f=>el('li',{},link(f.post?x.url:f.url,f.name+(f.post?' (원문에서 받기)':'')))))]),
+ el('section',{},el('h3',{},'준비 체크리스트'),el('p',{class:'meta'},'일반적인 항목입니다. 공고문의 제출서류가 우선입니다.'),
+  x.checklist.map((t,i)=>el('label',{},el('input',{type:'checkbox',checked:checks.has(i),onchange:e=>{e.target.checked?checks.add(i):checks.delete(i);setMine(x,{checks:[...checks]})}}),' '+t,(x.fresh[i]||[]).length?el('span',{class:'meta'},' 새로 발급: ',x.fresh[i].flatMap(([n,u],j)=>[j?', ':'',link(u,n)])):'')),
+  el('h3',{style:'margin-top:14px'},'마감일 직접 입력'),endBox(x),
+  el('h3',{style:'margin-top:14px'},'메모'),memo(x)))}
+function memo(x){const t=el('textarea',{'aria-label':'메모',onchange:async e=>{if(await setMine(x,{memo:e.target.value}))toast('메모를 저장했습니다',1800)}});t.value=x.mine.memo||'';return t}
+function list(xs,empty){if(!xs.length)return el('p',{class:'lead'},empty);const out=xs.slice(0,limit).map(row);
+ if(xs.length>limit)out.push(el('button',{onclick:()=>{limit+=100;draw()}},`더 보기 (${xs.length-limit}건)`));return out}
+const byEnd=(a,b)=>(endOf(a)||'9')<(endOf(b)||'9')?-1:1, byNew=(a,b)=>(a.posted||'')<(b.posted||'')?1:-1;
+function bar(types){return el('div',{class:'bar'},types&&['',...types].map(t=>el('button',{class:'chip','aria-pressed':String(type===t),onclick:()=>{type=t;draw()}},t?TYPES[t]:'전체')),
+ el('input',{type:'search',placeholder:'공고명, 기관 검색',value:q,'aria-label':'검색',id:'q',oninput:e=>{q=e.target.value;clearTimeout(bar.t);bar.t=setTimeout(()=>{draw();const i=$('#q');i.focus();i.setSelectionRange(q.length,q.length)},250)}}))}
+const V={
+now(){const base=D.items.filter(x=>DIRECT.includes(x.type)&&stateOf(x)!=='closed'&&x.mine.state!=='제외'&&(!type||x.type===type)&&hit(x));
+ const g=s=>base.filter(x=>stateOf(x)===s);
+ const sec=(h,xs,e)=>[el('h2',{},`${h} ${xs.length}건`),list(xs,e)];
+ return[el('p',{class:'lead'},'사무소가 직접 신청할 수 있는 공고입니다. 진행 상태와 메모는 로그인한 직원 모두에게 보입니다. 제목을 누르면 내용과 첨부파일이 나옵니다.'),bar(DIRECT),
+ sec('접수 중',g('open').sort(byEnd),'지금 마감일이 확인된 공고가 없습니다.'),
+ sec('마감일 확인 필요',g('check').sort(byNew),'없습니다.'),sec('상시 모집',g('always').sort(byNew),'없습니다.')]},
+mine(){const xs=D.items.filter(x=>x.mine.state&&hit(x));
+ return[bar(),D.states.slice(1).map(s=>{const a=xs.filter(x=>x.mine.state===s).sort(byEnd);return a.length?[el('h2',{},`${s} ${a.length}건`),list(a)]:null}),!xs.length&&el('p',{class:'lead'},'아직 기록이 없습니다. 공고에서 상태를 고르면 여기에 모입니다.')]},
+year(){const from=new Date(D.today);from.setFullYear(from.getFullYear()-1);const f=from.toISOString().slice(0,10);
+ const xs=D.items.filter(x=>DIRECT.includes(x.type)&&x.posted&&x.posted>=f&&(!type||x.type===type)&&hit(x));
+ const now=+D.today.slice(5,7);
+ return[el('p',{class:'lead'},'최근 1년간 올라온 공고를 월별로 모았습니다. 매년 비슷한 시기에 다시 나오는 경우가 많아 다음 일정을 짐작할 수 있습니다. 이번 달부터 표시합니다.'),bar(DIRECT),
+ [...Array(12)].map((_,i)=>{const m=(now-1+i)%12+1,a=xs.filter(x=>+x.posted.slice(5,7)===m).sort(byNew);
+  return el('div',{class:'month'},el('b',{},m+'월'),a.length?el('ul',{},a.map(x=>el('li',{},el('span',{class:'tag'},TYPES[x.type]),link(x.url,x.title),el('span',{class:'meta'},` ${x.agency} · ${x.posted}`)))):el('span',{class:'meta'},'확인된 공고 없음'))})]},
+reg(){const gs=[...new Set(D.programs.map(p=>p.group))];
+ return[el('p',{class:'lead'},'한 번 등록하거나 지정받으면 이후 과제에 지원할 자격이 생기는 제도입니다. 요건은 2026년 12월에 각 기관 자료에서 확인한 내용이며, 신청 전 최신 공고를 확인하세요.'),
+ gs.map(g=>[el('h2',{},g),D.programs.filter(p=>p.group===g).map(p=>{let r=[];try{const re=new RegExp(p.match);r=D.items.filter(x=>DIRECT.includes(x.type)&&re.test(x.title)).sort(byNew).slice(0,3)}catch{}
+  return el('div',{class:'box'},el('b',{class:'n'},p.name),el('span',{class:'meta'},'  '+p.org),el('p',{},p.what),el('p',{},el('b',{},'요건: '),p.need),p.note&&el('p',{},el('b',{},'참고: '),p.note),el('p',{},link(p.url,'바로가기')),
+   r.length>0&&el('ul',{},r.map(x=>el('li',{},link(x.url,x.title),el('span',{class:'meta'},' '+(x.posted||''))))))})])]},
+client(){const xs=D.items.filter(x=>x.type==='client'&&stateOf(x)!=='closed'&&x.mine.state!=='제외'&&hit(x)).sort((a,b)=>stateOf(a)===stateOf(b)?(stateOf(a)==='open'?byEnd(a,b):byNew(a,b)):stateOf(a)==='open'?-1:1);
+ return[el('p',{class:'lead'},'기업이 신청하는 특허·상표 지원사업입니다. 고객사에 알려 출원 수임으로 이어갈 때 활용하세요.'),bar(),list(xs,'없습니다.')]},
+set(){return[el('p',{class:'lead'},'매일 아침 6시쯤 자동으로 모읍니다. 읽지 못한 기관은 직접 확인해 주세요.'),el('table',{},el('tr',{},['기관','게시판','결과','시각'].map(h=>el('th',{},h))),D.sources.map(s=>el('tr',{},el('td',{},s.agency),el('td',{},s.board),el('td',{},s.ok?s.count+'건':s.skipped?'인증키 필요':s.msg?'읽지 못함: '+s.msg:'아직 수집 안 함'),el('td',{},(s.at||'').replace('T',' ')))))]}
+};
+function draw(){const y=scrollY;
+ $('#tabs').replaceChildren(...TABS.map(([k,n])=>el('button',{role:'tab','aria-selected':String(tab===k),onclick:()=>{tab=k;type='';q='';open=null;limit=60;draw();scrollTo(0,0)}},n)));
+ const bad=D.sources.filter(s=>s.at&&!s.ok&&!s.skipped);
+ $('#main').replaceChildren(...[bad.length>0&&tab!=='set'&&el('p',{class:'warn'},`이번에 읽지 못한 곳: ${bad.map(s=>s.agency+' '+s.board).join(', ')}. 해당 기관은 직접 확인해 주세요.`),...[V[tab]()].flat(9)].filter(Boolean));
+ scrollTo(0,y)}
+function stamp(){$('#when').textContent=D.collected_at?'마지막 수집 '+D.collected_at.slice(0,16).replace('T',' '):'아직 수집 전'}
+async function load(){D=await api();stamp();draw()}
+const refresh=$('#refresh');
+refresh.onclick=async()=>{refresh.disabled=true;try{for(let i=0;i<6;i++){$('#when').textContent='공고 모으는 중… 몇 분 걸릴 수 있습니다';const r=await api({action:'collect'});await load();if(!r.left)break}
+ toast('새 공고를 확인했습니다')}catch(e){fail(e);if(D)stamp()}refresh.disabled=false};
+$('#out').onclick=()=>signOut(auth);
+function login(){D=null;$('#tabs').replaceChildren();$('#when').textContent='';refresh.hidden=$('#out').hidden=true;
+ const id=el('input',{type:'email',id:'lid',autocomplete:'username',required:true}),pw=el('input',{type:'password',id:'lpw',autocomplete:'current-password',required:true}),err=el('p',{class:'warn',role:'alert',hidden:true}),go=el('button',{class:'go',type:'submit'},'로그인');
+ $('#main').replaceChildren(el('form',{class:'login',onsubmit:async e=>{e.preventDefault();go.disabled=true;err.hidden=true;
+  try{await signInWithEmailAndPassword(auth,id.value.trim(),pw.value)}catch(x){err.textContent=x.code==='auth/network-request-failed'?'인터넷 연결을 확인해 주세요.':x.code==='auth/too-many-requests'?'시도가 많아 잠시 막혔습니다. 몇 분 뒤 다시 해 주세요.':'이메일 또는 비밀번호가 맞지 않습니다.';err.hidden=false;go.disabled=false}}},
+  el('p',{class:'lead'},'직원 전용 페이지입니다. 홈페이지 사내게시판과 같은 계정으로 로그인하세요.'),err,el('label',{for:'lid'},'이메일'),id,el('label',{for:'lpw'},'비밀번호'),pw,go));id.focus()}
+onAuthStateChanged(auth,async u=>{if(!u)return login();$('#out').hidden=false;$('#main').replaceChildren(el('p',{class:'lead'},'불러오는 중…'));
+ try{await load();refresh.hidden=false}catch(e){refresh.hidden=true;$('#main').replaceChildren(el('p',{class:'warn'},e instanceof TypeError?'인터넷 연결을 확인하고 새로고침해 주세요.':e.message))}});
+</script>
+</body>
+</html>
