@@ -564,7 +564,7 @@ const Scenery = ({ large, small }) => (
   </picture>
 );
 
-// 첫 화면 문구: 두 문구를 번갈아 보여 준다. 영문은 모든 언어에서 같고 아래 한 줄만 언어별로 바뀐다.
+// 첫 화면 문구: 네 문구를 차례로 보여 준다. 영문은 모든 언어에서 같고 아래 한 줄만 언어별로 바뀐다.
 const HERO_LINES = [
   {
     head: ["Beyond Protection,", "Toward Greater Value."],
@@ -572,6 +572,20 @@ const HERO_LINES = [
     en: "We secure your rights, then help you make more of them.",
     ja: "権利の保護を超えて、より大きな価値へ。",
     zh: "超越权利保护，迈向更大价值。",
+  },
+  {
+    head: ["Deep in Technology.", "Strategic in IP."],
+    ko: "기술을 깊이 이해하고, 지식재산을 전략적으로 설계합니다.",
+    en: "We understand the technology before we plan its protection.",
+    ja: "技術を深く理解し、知的財産を戦略的に設計します。",
+    zh: "深入理解技术，战略布局知识产权。",
+  },
+  {
+    head: ["Your Innovation.", "Our Expertise."],
+    ko: "당신의 혁신에 제니스의 전문성을 더합니다.",
+    en: "You bring the idea. We bring the experience to protect it.",
+    ja: "お客様の革新に、ゼニスの専門性を。",
+    zh: "以我们的专业，成就您的创新。",
   },
   {
     head: ["Elevating Innovation.", "Maximizing Value."],
@@ -610,7 +624,8 @@ function HeroLines({ lang }) {
           return (
             <div key={n} className={n === shown ? "on" : ""} aria-hidden={n !== shown}>
               <Head className="z-hero-head" lang="en">{line.head[0]}<br />{line.head[1]}</Head>
-              <p className="z-hero-sub">{line[lang]}</p>
+              {/* 좁은 화면에서는 쉼표 자리에서 줄이 바뀐다 */}
+              <p className="z-hero-sub">{line[lang].replace(/([,、，]) ?/g, "$1\n").split("\n").map((part) => <span key={part}>{part}{lang === "ko" || lang === "en" ? " " : ""}</span>)}</p>
             </div>
           );
         })}
@@ -1088,6 +1103,7 @@ export default function ZenithHub() {
   const canSend = emailSubject.trim() && emailFrom.trim() && emailBody.trim();
   // Pick the copy for the current language
   const L = (ko, en, ja, zh) => ({ ko, en, ja, zh }[lang]);
+  const firmLabel = lang === "ko" ? "제니스특허법률사무소" : "Patent & Law Firm"; // 로고 아래 상호
 
   // ── Navigation helpers ──
   const [menuOpen, setMenuOpen] = useState(false);
@@ -1312,8 +1328,8 @@ export default function ZenithHub() {
     <header className={`z-header${overHero ? " over" : ""}`}>
       {account && <div className="z-staffbar"><div className="z-wrap">{staffControls}</div></div>}
       <div className="z-wrap z-header-in">
-        <a className="z-logo" {...linkTo("about")} aria-label="Zenith Patent & Law Firm">
-          <b><i>Z</i>ENITH</b><span>Patent &amp; Law Firm</span>
+        <a className="z-logo" {...linkTo("about")} aria-label={L("제니스특허법률사무소", "Zenith Patent & Law Firm", "Zenith Patent & Law Firm", "Zenith Patent & Law Firm")}>
+          <b><i>Z</i>ENITH</b><span>{firmLabel}</span>
         </a>
         <nav className="z-nav">
           {tabKeys.map((k) => <a key={k} {...linkTo(k)} aria-current={tab === k ? "page" : undefined}>{t.tabs[k]}</a>)}
@@ -1753,7 +1769,7 @@ export default function ZenithHub() {
             {account ? <button onClick={logoutAccount}>{t.logout}</button> : <button onClick={() => setShowLogin(true)}>{t.login}</button>}
           </div>
           <div className="z-foot-id">
-            <span className="z-logo"><b><i>Z</i>ENITH</b><span>Patent &amp; Law Firm</span></span>
+            <span className="z-logo"><b><i>Z</i>ENITH</b><span>{firmLabel}</span></span>
             <p>{L("대표자", "Representative", "代表者", "代表人")}: {L("공병욱", "Byung-wook Kong", "Byung-wook Kong", "Byung-wook Kong")}<br />© {new Date().getFullYear()} {t.siteTitle}. All rights reserved.<br />{L("사진", "Photos", "写真", "图片")}: Alexandre Van Thuan, Debby Hudson, Dariusz Sankowski</p>
           </div>
         </div>
