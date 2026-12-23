@@ -1311,7 +1311,7 @@ export default function ZenithHub() {
     </div>
   );
 
-  const overHero = tab === "about" && !rv && !account && !scrolled;
+  const overHero = tab === "about" && !rv && !scrolled;
   const header = (
     <header className={`z-header${overHero ? " over" : ""}`}>
       {account && <div className="z-staffbar"><div className="z-wrap">{staffControls}</div></div>}
@@ -1766,7 +1766,7 @@ export default function ZenithHub() {
   );
 
   return (
-    <div className={`z-site${account ? " signed" : ""}`} lang={lang === "zh" ? "zh-CN" : lang}>
+    <div className="z-site" lang={lang === "zh" ? "zh-CN" : lang}>
       {header}
       <main>{rv ? articlePage : <>{aboutPage}{servicesPage}
         {teamPage}
