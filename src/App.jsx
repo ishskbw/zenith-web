@@ -840,9 +840,8 @@ export default function ZenithHub() {
     const body = encodeURIComponent(`${emailBody}\n\n---\nFrom: ${emailFrom}`);
     if (type === "gmail") window.open(`https://mail.google.com/mail/?view=cm&to=${to}&su=${subj}&body=${body}`, "_blank");
     else if (type === "outlook") window.open(`https://outlook.live.com/mail/0/deeplink/compose?to=${to.replace(",",";")}&subject=${subj}&body=${body}`, "_blank");
-    else window.open(`mailto:${to}?subject=${subj}&body=${body}`, "_blank");
+    else window.location.href = `mailto:${to}?subject=${subj}&body=${body}`;
     setEmailSent(true);
-    setTimeout(() => { setShowEmail(false); setEmailSubject(""); setEmailBody(""); setEmailFrom(""); setEmailFiles([]); setEmailSent(false); }, 2000);
   };
   const copyEmail = () => {
     const text = `To: zenith@ipzenith.com, bwkong@ipzenith.com\nFrom: ${emailFrom}\nSubject: ${emailSubject}\n\n${emailBody}`;
@@ -1169,9 +1168,12 @@ body{background:${ivory}}
     <div className="mz-modal-bg" onClick={() => { setShowEmail(false); setEmailSent(false); }}>
       <div className="mz-modal" onClick={(e) => e.stopPropagation()} style={{ width: 480, maxWidth: "92vw" }}>
         {emailSent ? (
-          <div style={{ textAlign: "center", padding: "32px 0" }}>
-            <div style={{ fontSize: 48, color: oxblood, marginBottom: 16 }}>✓</div>
-            <p style={{ color: dark, fontSize: 16 }}>{lang==="ja"?"メールアプリが起動しました":lang==="en"?"Email client opened":lang==="zh"?"邮件客户端已打开":"메일 앱이 실행되었습니다"}</p>
+          <div style={{ padding: "8px 0", wordBreak: lang==="ko"||lang==="en"?"keep-all":"normal", overflowWrap: "anywhere" }}>
+            <h3 style={{ fontSize: 22, fontWeight: 500, marginBottom: 12, color: dark }}>{lang==="ja"?"メール作成画面を開きました":lang==="en"?"Your draft is open":lang==="zh"?"已打开邮件撰写窗口":"메일 작성 창을 열었습니다"}</h3>
+            <p style={{ color: dark, fontSize: 15, fontWeight: 600, lineHeight: 1.7, marginBottom: 10 }}>{lang==="ja"?"まだ送信されていません。開いた画面で送信ボタンを押してください。":lang==="en"?"Your inquiry has not been sent yet. Please press Send in the window that opened.":lang==="zh"?"邮件尚未发送。请在打开的窗口中点击发送。":"아직 접수된 것은 아닙니다. 열린 창에서 보내기를 눌러야 문의가 전달됩니다."}</p>
+            <p style={{ color: "#6a6560", fontSize: 14, lineHeight: 1.7, marginBottom: 20 }}>{lang==="ja"?"画面が開かない場合は、内容をコピーして zenith@ipzenith.com へお送りいただくか、+82-2-888-3066 までお電話ください。":lang==="en"?"If nothing opened, copy your message and email it to zenith@ipzenith.com, or call +82-2-888-3066.":lang==="zh"?"如果窗口没有打开，请复制内容发送至 zenith@ipzenith.com，或致电 +82-2-888-3066。":"창이 열리지 않았다면 내용을 복사해 zenith@ipzenith.com으로 보내 주시거나 02-888-3066으로 전화해 주세요."}</p>
+            <button className="mz-btn" onClick={copyEmail} style={{ width: "100%", marginBottom: 8 }}>{emailCopied?(lang==="ja"?"✓ コピー完了":lang==="en"?"✓ Copied!":lang==="zh"?"✓ 已复制":"✓ 복사 완료"):(lang==="ja"?"内容をコピー":lang==="en"?"Copy content":lang==="zh"?"复制内容":"내용 복사하기")}</button>
+            <button className="mz-btn-ghost" onClick={() => setEmailSent(false)} style={{ width: "100%" }}>{lang==="ja"?"入力画面に戻る":lang==="en"?"Back to the form":lang==="zh"?"返回填写":"다시 작성하기"}</button>
           </div>
         ) : (
           <>
