@@ -82,13 +82,129 @@ const USER_PROFILES = {
   "jmbaek@ipzenith.com":  { name: "백장미", role: "admin" },
 };
 
+// 업무 분야 페이지의 내용
+const SERVICES_LEAD = {
+  ko: "특허, 상표, 디자인의 출원부터 분쟁과 기술이전까지 맡습니다.",
+  en: "From filing patents, trademarks and designs to disputes and technology transfer.",
+  ja: "特許、商標、デザインの出願から紛争、技術移転まで対応します。",
+  zh: "从专利、商标、设计申请到纠纷处理与技术转让。",
+};
+const SERVICES = {
+  ko: [
+    { name: "출원과 등록", lead: "발명과 디자인, 브랜드를 국내외에서 권리로 만들고 등록 후에도 유지되도록 관리합니다.", items: [
+      ["특허와 실용신안 출원", "발명 내용을 듣고 명세서와 청구범위를 작성해 출원합니다. 심사 중 받는 의견제출통지에도 대응합니다."],
+      ["상표와 디자인 출원", "사용할 상품과 서비스에 맞춰 지정상품을 정하고, 제품의 외관은 디자인으로 출원합니다."],
+      ["해외 출원", "진출할 국가와 일정에 맞춰 PCT 국제출원이나 국가별 출원 가운데 경로를 정하고, 40개국 이상의 해외 파트너와 함께 진행합니다."],
+      ["등록과 연차 관리", "등록료와 연차료의 납부 기한을 챙겨 권리가 유지되도록 합니다."],
+    ] },
+    { name: "조사와 분석", lead: "출원하거나 제품을 내놓기 전에 먼저 나온 기술과 다른 사람의 권리를 확인합니다.", items: [
+      ["선행기술 조사", "같거나 비슷한 기술이 이미 공개되었는지 찾아 등록 가능성을 검토합니다."],
+      ["FTO 분석과 유효성 분석", "제품이 다른 사람의 특허를 침해할 우려가 있는지, 문제가 되는 특허가 유효한지 살펴봅니다."],
+      ["특허맵 작성", "해당 기술 분야의 특허를 모아 기술의 흐름과 권리 현황을 정리합니다."],
+      ["IP-R&D와 전략 컨설팅", "연구개발 단계부터 특허 정보를 활용해 개발 방향과 출원 전략을 세웁니다. 정부 사업과 과제도 진행합니다."],
+    ] },
+    { name: "분쟁과 소송", lead: "권리를 침해당했거나 침해 주장을 받았을 때 심판과 소송, 서면 대응을 맡습니다.", items: [
+      ["무효심판과 권리범위확인심판", "등록된 권리의 유효성을 다투거나, 제품이 권리범위에 속하는지 특허심판원의 판단을 구합니다."],
+      ["특허법원과 대법원", "심판 결과에 불복할 때 특허법원에 소를 제기하고, 대법원 상고까지 진행합니다."],
+      ["경고장과 답변서", "경고장을 보내거나 받았을 때 쟁점을 검토하고 필요한 서면을 작성합니다."],
+      ["계약서 검토와 작성", "지식재산권과 관련된 계약서를 검토하고 작성합니다."],
+    ] },
+    { name: "기술사업화", lead: "보유한 기술의 수요처를 찾고, 필요한 기술을 찾아 이전 계약까지 연결합니다.", items: [
+      ["기술수요자 발굴", "보유 기술을 필요로 하는 기업을 찾습니다."],
+      ["수요 기술 발굴", "고객 기업이 필요로 하는 기술을 찾습니다."],
+      ["기술이전 중개", "기술을 가진 쪽과 필요로 하는 쪽 사이에서 이전 조건을 조율합니다."],
+      ["기술이전 계약", "기술이전 계약서를 검토하고 작성합니다."],
+    ] },
+  ],
+  en: [
+    { name: "Filing and registration", lead: "We secure rights to inventions, designs and brands in Korea and abroad, and keep them in force after registration.", items: [
+      ["Patents and utility models", "We discuss your invention, draft the specification and claims, file the application and respond to office actions during examination."],
+      ["Trademarks and designs", "We select the goods and services that match your use of a mark, and file design applications for the appearance of your products."],
+      ["Overseas filing", "We choose between a PCT application and direct national filings to suit your markets and timing, and work with partner firms in more than 40 countries."],
+      ["Registration and annuities", "We track registration fees and annuity deadlines so that your rights stay in force."],
+    ] },
+    { name: "Search and analysis", lead: "We check earlier technology and other parties' rights before you file or launch.", items: [
+      ["Prior art search", "We look for identical or similar technology that is already public and assess the chances of registration."],
+      ["FTO and validity analysis", "We review whether a product may infringe another party's patent, and whether the patent in question is valid."],
+      ["Patent maps", "We collect the patents in a technical field and set out its trends and the rights already held."],
+      ["IP-R&D and strategy consulting", "We use patent information from the R&D stage to shape development and filing strategy. We also work on government programs and projects."],
+    ] },
+    { name: "Disputes and litigation", lead: "We handle trials, litigation and written responses when your rights are infringed or you are accused of infringement.", items: [
+      ["Invalidation and scope confirmation trials", "We contest the validity of registered rights, or ask the IP Trial and Appeal Board whether a product falls within their scope."],
+      ["Patent Court and Supreme Court", "We challenge trial decisions before the Patent Court and take appeals to the Supreme Court."],
+      ["Warning letters and responses", "We review the issues and prepare the documents you need when you send or receive a warning letter."],
+      ["Contracts", "We review and draft agreements that involve intellectual property."],
+    ] },
+    { name: "Technology commercialization", lead: "We find users for your technology, or the technology you need, and see it through to a transfer agreement.", items: [
+      ["Finding users for your technology", "We look for companies that need the technology you own."],
+      ["Finding the technology you need", "We look for technology that meets your company's needs."],
+      ["Technology transfer brokerage", "We coordinate terms between the owner of a technology and the company that needs it."],
+      ["Technology transfer agreements", "We review and draft technology transfer agreements."],
+    ] },
+  ],
+  ja: [
+    { name: "出願と登録", lead: "発明、デザイン、ブランドを韓国内外で権利化し、登録後も維持できるよう管理します。", items: [
+      ["特許、実用新案の出願", "発明の内容を伺い、明細書と請求の範囲を作成して出願します。審査中の意見提出通知にも対応します。"],
+      ["商標、デザインの出願", "使用する商品やサービスに合わせて指定商品を定め、製品の外観はデザインとして出願します。"],
+      ["海外出願", "進出する国と日程に合わせてPCT国際出願や国別出願などの経路を選び、40カ国以上の海外パートナーと進めます。"],
+      ["登録と年次管理", "登録料と年金の納付期限を管理し、権利が維持されるようにします。"],
+    ] },
+    { name: "調査と分析", lead: "出願や発売の前に、先行技術と他者の権利を確認します。", items: [
+      ["先行技術調査", "同一または類似の技術がすでに公開されていないかを調べ、登録の可能性を検討します。"],
+      ["FTO分析と有効性分析", "製品が他者の特許を侵害するおそれがあるか、問題となる特許が有効かを検討します。"],
+      ["特許マップの作成", "対象技術分野の特許を集め、技術の流れと権利の状況を整理します。"],
+      ["IP-R&Dと戦略コンサルティング", "研究開発の段階から特許情報を活用し、開発の方向と出願戦略を立てます。政府事業や課題も進めます。"],
+    ] },
+    { name: "紛争と訴訟", lead: "権利を侵害されたとき、または侵害を主張されたときに、審判、訴訟、書面対応を行います。", items: [
+      ["無効審判と権利範囲確認審判", "登録された権利の有効性を争い、または製品が権利範囲に属するかについて特許審判院の判断を求めます。"],
+      ["特許法院と大法院", "審決に不服がある場合は特許法院に提訴し、大法院への上告まで進めます。"],
+      ["警告状と答弁書", "警告状を送る場合や受け取った場合に争点を検討し、必要な書面を作成します。"],
+      ["契約書の検討と作成", "知的財産権に関する契約書を検討し、作成します。"],
+    ] },
+    { name: "技術事業化", lead: "保有技術の需要先や必要な技術を探し、移転契約までつなげます。", items: [
+      ["技術需要者の発掘", "保有技術を必要とする企業を探します。"],
+      ["需要技術の発掘", "お客様の企業が必要とする技術を探します。"],
+      ["技術移転の仲介", "技術を持つ側と必要とする側の間で、移転の条件を調整します。"],
+      ["技術移転契約", "技術移転契約書を検討し、作成します。"],
+    ] },
+  ],
+  zh: [
+    { name: "申请与注册", lead: "在韩国及海外将发明、设计和品牌转化为权利，并在注册后持续维护。", items: [
+      ["专利与实用新型申请", "了解发明内容后撰写说明书和权利要求书并提交申请，审查过程中的意见通知也由我们答复。"],
+      ["商标与设计申请", "根据实际使用的商品和服务确定指定商品，产品外观则申请设计保护。"],
+      ["海外申请", "根据目标国家和时间安排选择PCT国际申请或各国直接申请，并与40多个国家的海外合作伙伴共同推进。"],
+      ["注册与年费管理", "管理注册费和年费的缴纳期限，确保权利持续有效。"],
+    ] },
+    { name: "检索与分析", lead: "在申请或产品上市之前，确认现有技术和他人的权利。", items: [
+      ["现有技术检索", "查找是否已有相同或近似的技术公开，评估获得注册的可能性。"],
+      ["FTO分析与有效性分析", "分析产品是否可能侵犯他人专利，以及相关专利是否有效。"],
+      ["专利地图编制", "汇总相关技术领域的专利，梳理技术发展脉络和权利现状。"],
+      ["IP-R&D与战略咨询", "从研发阶段起利用专利信息，制定开发方向和申请策略，也参与推进政府项目和课题。"],
+    ] },
+    { name: "纠纷与诉讼", lead: "在权利受到侵犯或被指侵权时，负责审判、诉讼和书面应对。", items: [
+      ["无效审判与权利范围确认审判", "对已注册权利的有效性提出争议，或请求专利审判院判断产品是否属于权利范围。"],
+      ["专利法院与大法院", "不服审判结果时，向专利法院提起诉讼，直至向大法院上诉。"],
+      ["警告函与答辩书", "发出或收到警告函时，分析争议焦点并撰写所需文件。"],
+      ["合同审查与起草", "审查和起草与知识产权相关的合同。"],
+    ] },
+    { name: "技术商业化", lead: "为持有的技术寻找需求方，或寻找所需技术，直至签订转让合同。", items: [
+      ["寻找技术需求方", "寻找需要您所持有技术的企业。"],
+      ["寻找所需技术", "寻找客户企业所需要的技术。"],
+      ["技术转让中介", "在技术持有方与需求方之间协调转让条件。"],
+      ["技术转让合同", "审查和起草技术转让合同。"],
+    ] },
+  ],
+};
+// 지도 검색에 쓰는 주소 (건물 이름과 호수는 뺀다)
+const MAP_ADDRESS = "서울특별시 관악구 남부순환로 1922";
+
 const i18n = {
   ko: {
     siteTitle: "제니스특허법률사무소",
     seoTitle: "제니스특허법률사무소 | Zenith Patent & Law Firm",
     seoDesc: "바이오·전자·기계 전 분야의 지식재산 전문가 그룹. 특허·상표·디자인 출원·심판·소송·기술거래까지 원스톱 IP 서비스. 코스닥 기술특례상장·NET 인증 심사위원 보유. Since 2003.",
     since: "Since 2003",
-    tabs: { about: "회사 소개", team: "구성원", newsletter: "인사이트", board: "사내게시판" },
+    tabs: { about: "회사 소개", services: "업무 분야", team: "구성원", newsletter: "인사이트", location: "오시는 길", board: "사내게시판" },
     login: "로그인",
     logout: "로그아웃",
     loginTitle: "로그인",
@@ -150,7 +266,7 @@ const i18n = {
     seoTitle: "Zenith Patent & Law Firm | Korean IP Experts",
     seoDesc: "Korea's leading IP firm specializing in patents, trademarks, and designs across pharma, biotech, electronics, and engineering. End-to-end IP services from prosecution to litigation and technology transactions. Since 2003.",
     since: "Since 2003",
-    tabs: { about: "About", team: "Our Team", newsletter: "Insights", board: "Board" },
+    tabs: { about: "About", services: "Services", team: "Our Team", newsletter: "Insights", location: "Location", board: "Board" },
     login: "Login",
     logout: "Logout",
     loginTitle: "Login",
@@ -212,7 +328,7 @@ const i18n = {
     seoTitle: "Zenithパテント・ローファーム | 韓国の特許・知財専門事務所",
     seoDesc: "製薬・バイオ・電子・機械分野の知的財産専門家グループ。特許・商標・デザイン出願から審判・訴訟・技術取引までワンストップ対応。2003年設立。",
     since: "2003年設立",
-    tabs: { about: "事務所紹介", team: "メンバー", newsletter: "インサイト", board: "掲示板" },
+    tabs: { about: "事務所紹介", services: "業務分野", team: "メンバー", newsletter: "インサイト", location: "アクセス", board: "掲示板" },
     login: "ログイン",
     logout: "ログアウト",
     loginTitle: "ログイン",
@@ -274,7 +390,7 @@ const i18n = {
     seoTitle: "Zenith专利法律事务所 | 韩国知识产权专业机构",
     seoDesc: "制药·生物·电子·机械领域知识产权专家团队。从专利·商标·设计申请到审判·诉讼·技术交易提供一站式服务。创立于2003年。",
     since: "创立于2003年",
-    tabs: { about: "公司介绍", team: "团队成员", newsletter: "洞察", board: "内部公告" },
+    tabs: { about: "公司介绍", services: "业务领域", team: "团队成员", newsletter: "洞察", location: "交通指南", board: "内部公告" },
     login: "登录",
     logout: "退出",
     loginTitle: "登录",
@@ -504,6 +620,8 @@ export default function ZenithHub() {
   const pathToTab = (p) => {
     const clean = (p || "/").replace(/\/$/, "") || "/";
     if (clean === "/team") return "team";
+    if (clean === "/services") return "services";
+    if (clean === "/location") return "location";
     if (clean === "/insights" || clean === "/newsletter" || clean.startsWith("/insights/")) return "newsletter";
     if (clean === "/board") return "board";
     return "about";
@@ -660,6 +778,8 @@ export default function ZenithHub() {
       about:      { ko: "회사 소개", en: "About",     ja: "事務所紹介",     zh: "公司介绍" },
       team:       { ko: "구성원",    en: "Our Team",  ja: "メンバー",       zh: "团队成员" },
       newsletter: { ko: "인사이트",  en: "Insights",ja: "インサイト",  zh: "洞察" },
+      services:   { ko: "업무 분야", en: "Services",  ja: "業務分野",       zh: "业务领域" },
+      location:   { ko: "오시는 길", en: "Location",  ja: "アクセス",       zh: "交通指南" },
       board:      { ko: "게시판",    en: "Board",     ja: "掲示板",         zh: "内部公告" },
     };
     const tabLabel = (tabLabels[tab] && tabLabels[tab][lang]) || "";
@@ -667,7 +787,10 @@ export default function ZenithHub() {
     const fullTitle = rv && rv.id ? `${rv.title} | ${t.seoTitle || t.siteTitle}` : baseTitle;
     document.title = fullTitle;
     const currentUrl = rv && rv.id ? insightUrl(rv) : `https://www.ipzenith.com${tabToPath(tab)}`;
-    const pageDesc = rv && rv.summary && rv.summary !== "Uploaded" ? rv.summary : t.seoDesc;
+    const pageDesc = rv && rv.summary && rv.summary !== "Uploaded" ? rv.summary : ({
+      services: SERVICES_LEAD[lang],
+      location: `${t.siteTitle}, ${t.contactAddr}, +82-2-888-3066`,
+    }[tab] || t.seoDesc);
     const setMeta = (selector, attr, value) => {
       let el = document.querySelector(selector);
       if (!el) {
@@ -863,7 +986,7 @@ export default function ZenithHub() {
   const getCareer = (m) => lang==="en"?(m.careerEn||m.career):lang==="ja"?(m.careerJa||m.careerEn||m.career):lang==="zh"?(m.careerZh||m.careerEn||m.career):m.career;
   const getName = (m) => lang==="ko"?m.name:m.nameEn;
   const getNameSub = (m) => lang==="ko"?m.nameEn:m.name;
-  const tabKeys = ["about", "team", "newsletter"];
+  const tabKeys = ["about", "services", "team", "newsletter", "location"];
 
   const openWith = (type) => {
     const to = "zenith@ipzenith.com,bwkong@ipzenith.com";
@@ -897,6 +1020,10 @@ export default function ZenithHub() {
   const copyEmail = () => {
     const text = `To: zenith@ipzenith.com, bwkong@ipzenith.com\nFrom: ${emailFrom}\nSubject: ${emailSubject}\n\n${emailBody}`;
     navigator.clipboard.writeText(text).then(() => { setEmailCopied(true); setTimeout(() => setEmailCopied(false), 2000); });
+  };
+  const [addrCopied, setAddrCopied] = useState(false);
+  const copyAddress = () => {
+    navigator.clipboard.writeText(i18n.ko.contactAddr).then(() => { setAddrCopied(true); setTimeout(() => setAddrCopied(false), 2000); });
   };
   const canSend = emailSubject.trim() && emailFrom.trim() && emailBody.trim();
   // Pick the copy for the current language
@@ -1220,6 +1347,7 @@ export default function ZenithHub() {
               <source media="(max-width: 900px)" srcSet={booksWide} />
               <img src={booksPhoto} alt="" loading="lazy" />
             </picture>
+            <a className="z-arrow" {...linkTo("services")}>{L("업무 분야 자세히 보기", "All services in detail", "業務分野を詳しく見る", "查看业务领域详情")}</a>
           </div>
           <div className="z-areas">
             {t.areas.map((a, i) => (
@@ -1292,6 +1420,55 @@ export default function ZenithHub() {
       <Scenery large={libraryLarge} small={librarySmall} />
       <div className="z-wrap"><h1>{title}</h1><p>{lead}</p></div>
     </div>
+  );
+
+  const jumpTo = (id) => (e) => { e.preventDefault(); document.getElementById(id).scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); };
+  const servicesPage = tab === "services" && (
+    <section className="z-page flush">
+      {pageHead(t.tabs.services, SERVICES_LEAD[lang])}
+      <nav className="z-wrap z-jump" aria-label={t.tabs.services}>
+        {SERVICES[lang].map((s, i) => <a key={s.name} href={`#service-${i + 1}`} onClick={jumpTo(`service-${i + 1}`)}>{s.name}</a>)}
+      </nav>
+      {SERVICES[lang].map((s, i) => (
+        <section key={s.name} id={`service-${i + 1}`} className={`z-service${i % 2 ? " paper" : ""}`}>
+          <div className="z-wrap z-service-in">
+            <div className="z-service-head">
+              <h2>{s.name}</h2>
+              <p>{s.lead}</p>
+            </div>
+            <dl>
+              {s.items.map(([name, desc]) => <div key={name}><dt>{name}</dt><dd>{desc}</dd></div>)}
+            </dl>
+          </div>
+        </section>
+      ))}
+    </section>
+  );
+
+  const locationPage = tab === "location" && (
+    <section className="z-page">
+      {pageHead(t.tabs.location, L("서울 관악구, 지하철 2호선 낙성대역 가까이에 있습니다.", "In Gwanak-gu, Seoul, close to Nakseongdae Station on Subway Line 2.", "ソウル市冠岳区、地下鉄2号線の落星垈（ナクソンデ）駅の近くです。", "位于首尔冠岳区，邻近地铁2号线落星垈站。"))}
+      <div className="z-wrap z-location">
+        <div className="z-map">
+          <p>{L("지도를 불러오지 못하면 아래 지도 앱 버튼을 눌러 주세요.", "If the map does not load, use one of the map links.", "地図が表示されない場合は、地図アプリのボタンをご利用ください。", "如地图无法显示，请使用地图应用按钮。")}</p>
+          <iframe title={L("제니스특허법률사무소 지도", "Map to Zenith Patent & Law Firm", "ゼニス特許法律事務所の地図", "事务所地图")} loading="lazy" referrerPolicy="no-referrer-when-downgrade" src={`https://www.google.com/maps?q=${encodeURIComponent(MAP_ADDRESS)}&z=17&hl=${lang === "zh" ? "zh-CN" : lang}&output=embed`} />
+        </div>
+        <div className="z-place">
+          <h2>{t.siteTitle}</h2>
+          <dl>
+            <div><dt>{L("주소", "Address", "住所", "地址")}</dt><dd>{t.contactAddr}{lang !== "ko" && <span lang="ko">{i18n.ko.contactAddr}</span>}</dd></div>
+            <div><dt>{L("지하철", "Subway", "地下鉄", "地铁")}</dt><dd>{L("2호선 낙성대역", "Line 2, Nakseongdae Station", "2号線 落星垈（ナクソンデ）駅", "2号线 落星垈站")}</dd></div>
+            <div><dt>{L("전화", "Tel", "電話", "电话")}</dt><dd><a href="tel:+82-2-888-3066">{L("02-888-3066", "+82-2-888-3066", "+82-2-888-3066", "+82-2-888-3066")}</a></dd></div>
+          </dl>
+          <div className="z-map-links">
+            <a className="z-btn" href={`https://map.naver.com/p/search/${encodeURIComponent(MAP_ADDRESS)}`} target="_blank" rel="noopener noreferrer">{L("네이버 지도", "Naver Map", "NAVER地図", "NAVER地图")}</a>
+            <a className="z-btn" href={`https://map.kakao.com/link/search/${encodeURIComponent(MAP_ADDRESS)}`} target="_blank" rel="noopener noreferrer">{L("카카오맵", "KakaoMap", "KakaoMap", "KakaoMap")}</a>
+            <a className="z-btn" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(MAP_ADDRESS)}`} target="_blank" rel="noopener noreferrer">{L("구글 지도", "Google Maps", "Googleマップ", "谷歌地图")}</a>
+          </div>
+          <button className="z-btn ghost wide" onClick={copyAddress}>{addrCopied ? L("복사 완료", "Copied", "コピー完了", "已复制") : L("주소 복사하기", "Copy Korean address", "韓国語の住所をコピー", "复制韩文地址")}</button>
+        </div>
+      </div>
+    </section>
   );
 
   const teamPage = tab === "team" && (
@@ -1528,7 +1705,9 @@ export default function ZenithHub() {
   return (
     <div className={`z-site${account ? " signed" : ""}`} lang={lang === "zh" ? "zh-CN" : lang}>
       {header}
-      <main>{rv ? articlePage : <>{aboutPage}{teamPage}{insightsPage}{boardPage}</>}</main>
+      <main>{rv ? articlePage : <>{aboutPage}{servicesPage}
+        {teamPage}
+        {locationPage}{insightsPage}{boardPage}</>}</main>
       {footer}
       {mobileMenu}{loginModal}{resetPwModal}{changePwModal}{emailModal}{memberModal}
     </div>
