@@ -1,7 +1,15 @@
 import { useState, useRef, useEffect } from "react";
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "./site.css";
-import ZenithSky from "./sky";
+import lakeLarge from "./photos/lake.jpg";
+import lakeSmall from "./photos/lake-sm.jpg";
+import cloudsLarge from "./photos/clouds.jpg";
+import cloudsSmall from "./photos/clouds-sm.jpg";
+import booksPhoto from "./photos/books.jpg";
+import booksWide from "./photos/books-wide.jpg";
+import walkwayPhoto from "./photos/walkway.jpg";
+import valleyLarge from "./photos/valley.jpg";
+import valleySmall from "./photos/valley-sm.jpg";
 import photo1 from "./photos/kong-byungwook.jpg";
 import photo1s from "./photos/kong-byungwook-sm.jpg";
 import photo2 from "./photos/ahn-hyoyoung.jpg";
@@ -117,14 +125,13 @@ const i18n = {
     heroTitle: "Zenith",
     heroSub: "Zenith represents the highest point in the sky — the peak of light, vision, and aspiration.",
     introTitle: "제니스특허법률사무소",
-    introP1: "는 제약·바이오, 전자, 기계·건설, 상표·디자인 분야의 변리사들로 구성된 국내 최상위 수준의 전문성을 갖춘 IP 법률 그룹입니다.",
+    introP1: "는 제약, 바이오, 전자, 기계, 건설, 상표, 디자인 분야의 변리사들로 구성된 국내 최상위 수준의 전문성을 갖춘 IP 법률 그룹입니다.",
     introP2: "2003년 설립 이래, 국내 지식재산 업무는 물론 국외 다양한 IP 업무를 수행하며 고객과 함께 꾸준히 성장해 왔습니다.",
     strengthsTitle: "Our Strengths",
     areasTitle: "Areas of Practice",
     contactTitle: "Contact",
     contactAddr: "서울특별시 관악구 남부순환로 1922, 청동빌딩 301호",
     teamDesc: "제니스의 전문 인력을 소개합니다.",
-    siteSub: "전문가 인사이트를 블로그처럼 열람하세요",
     strengths: [
       "20년 이상 경력의 신뢰받는 IP 전문성",
       "특허·상표·디자인 심사, 심판, 소송 분야의 검증된 실적",
@@ -187,7 +194,6 @@ const i18n = {
     contactTitle: "Contact",
     contactAddr: "Suite 301, Cheongdong Building, 1922 Nambusunhwan-ro, Gwanak-gu, Seoul, South Korea",
     teamDesc: "Meet the professionals of Zenith.",
-    siteSub: "Read expert insights from our attorneys",
     strengths: [
       "Trusted IP expertise backed by over 20 years of experience",
       "Proven track record in patent, trademark, and design prosecution, trials, and litigation",
@@ -250,7 +256,6 @@ const i18n = {
     contactTitle: "お問い合わせ",
     contactAddr: "ソウル特別市冠岳区南部循環路1922、青銅ビル301号",
     teamDesc: "Zenithの専門チームをご紹介します。",
-    siteSub: "専門家のインサイトをブログのように閲覧できます",
     strengths: [
       "20年以上の経験に裏打ちされた信頼のIP専門性",
       "特許・商標・デザインの審査、審判、訴訟における実証済みの実績",
@@ -313,7 +318,6 @@ const i18n = {
     contactTitle: "联系我们",
     contactAddr: "首尔特别市冠岳区南部循环路1922号，青铜大厦301室",
     teamDesc: "介绍Zenith的专业团队。",
-    siteSub: "像博客一样浏览专家洞察",
     strengths: [
       "20年以上经验的值得信赖的IP专业能力",
       "在专利·商标·设计审查、审判、诉讼领域的验证实绩",
@@ -438,7 +442,22 @@ const insightNo = (x) => (x && (x.no || LEGACY_INSIGHT_NO[x.id])) || null;
 const insightSlug = (x) => String(insightNo(x) || x.id);
 const matchInsight = (list, pid) => list.find(x => insightSlug(x) === pid || x.id === pid);
 
+// Sources and licences of every background photo are listed in src/photos/CREDITS.md
+const Scenery = ({ large, small, lazy, position }) => (
+  <picture className="z-scenery">
+    <source media="(max-width: 720px)" srcSet={small} />
+    <img src={large} alt="" loading={lazy ? "lazy" : undefined} style={{ objectPosition: position }} />
+  </picture>
+);
+
 export default function ZenithHub() {
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   // Ensure mobile viewport meta tag is set
   useEffect(() => {
     let m = document.querySelector('meta[name="viewport"]');
@@ -1062,8 +1081,9 @@ export default function ZenithHub() {
     </div>
   );
 
+  const overHero = tab === "about" && !rv && !account && !scrolled;
   const header = (
-    <header className="z-header">
+    <header className={`z-header${overHero ? " over" : ""}`}>
       {account && <div className="z-staffbar"><div className="z-wrap">{staffControls}</div></div>}
       <div className="z-wrap z-header-in">
         <a className="z-logo" {...linkTo("about")} aria-label="Zenith Patent & Law Firm">
@@ -1126,7 +1146,7 @@ export default function ZenithHub() {
   const aboutPage = tab === "about" && (
     <>
       <section className="z-hero">
-        <ZenithSky />
+        <Scenery large={lakeLarge} small={lakeSmall} />
         <div className="z-wrap z-hero-in">
           <h1>{L(<>제니스,<br />지식재산의 정점</>, <>Zenith.<br />The high point of IP.</>, <>Zenith、<br />知的財産の頂点</>, <>Zenith，<br />知识产权的顶点</>)}</h1>
           <p className="z-hero-def"><b>Zenith</b>{L("하늘의 가장 높은 점, 천정(天頂)을 뜻합니다.", "The point in the sky directly overhead.", "天頂、空の最も高い点を意味します。", "意为天顶，即天空的最高点。")}</p>
@@ -1135,12 +1155,17 @@ export default function ZenithHub() {
             <a className="z-arrow" href="#services">{L("업무 분야 보기", "See our services", "業務分野を見る", "查看业务领域")}</a>
           </div>
         </div>
-        <p className="z-wrap z-sky-note">{L("배경: 서울 천정 부근의 별자리", "Background: constellations around the zenith over Seoul", "背景：ソウルの天頂付近の星座", "背景：首尔天顶附近的星座")}</p>
       </section>
 
       <section className="z-sec paper">
         <div className="z-wrap">
-          <p className="z-statement"><b>{t.introTitle}</b>{t.introP1} {t.introP2}</p>
+          <div className="z-intro">
+            <p className="z-statement"><b>{t.introTitle}</b>{t.introP1} {t.introP2}</p>
+            <picture>
+              <source media="(max-width: 720px)" srcSet={cloudsSmall} />
+              <img src={cloudsLarge} alt="" loading="lazy" />
+            </picture>
+          </div>
           <dl className="z-facts">
             {[
               ["22+", L("년 업력", "years in practice", "年の実績", "年经验"), L("특허, 상표, 디자인의 심사, 심판, 소송 실적", "Patent, trademark and design prosecution, trials and litigation", "特許、商標、デザインの審査、審判、訴訟の実績", "专利、商标、设计的审查、审判与诉讼实绩")],
@@ -1155,8 +1180,14 @@ export default function ZenithHub() {
       </section>
 
       <section className="z-sec" id="services">
-        <div className="z-wrap">
-          <h2>{L("무엇을 도와드릴까요?", "How can we help?", "どのようなご用件ですか", "我们能为您做什么？")}</h2>
+        <div className="z-wrap z-services">
+          <div className="z-services-head">
+            <h2>{L("무엇을 도와드릴까요?", "How can we help?", "どのようなご用件ですか", "我们能为您做什么？")}</h2>
+            <picture>
+              <source media="(max-width: 900px)" srcSet={booksWide} />
+              <img src={booksPhoto} alt="" loading="lazy" />
+            </picture>
+          </div>
           <div className="z-areas">
             {t.areas.map((a, i) => (
               <div key={a.num} className="z-area">
@@ -1171,11 +1202,12 @@ export default function ZenithHub() {
         </div>
       </section>
 
-      <section className="z-sec dusk">
-        <div className="z-wrap">
+      <section className="z-split">
+        <img src={walkwayPhoto} alt="" loading="lazy" />
+        <div className="z-split-text">
           <div className="z-cred-head">
             <h2>{L("정부가 심사를 맡기는 전문성", "Credentials the government trusts", "政府が審査を任せる専門性", "政府所委托的专业资质")}</h2>
-            <p>{L("당소 변리사들은 국내 주요 정부 프로그램의 공식 심사위원으로 활동중입니다. 정확한 심사 기준을 기준으로 지원사업 선정을 위한 핵심을 짚어드립니다.", "Our attorneys serve as official evaluators for key Korean government programs. Because we sit on the panels that decide, we know exactly what it takes for our clients to pass.", "当事務所の弁理士は、韓国政府機関の公式審査委員として活動しています。審査基準を熟知しているため、クライアントの採択・認証・上場を的確にサポートできます。", "本所专利代理人担任韩国政府机构的官方评审委员。由于熟知评审标准,能够精准支持客户通过认证、评选与上市审查。")}</p>
+            <p>{L("당소 변리사들은 국내 주요 정부 프로그램의 공식 심사위원으로 활동하고 있습니다. 실제 심사 기준을 바탕으로 지원사업 선정을 위한 핵심을 짚어드립니다.", "Our attorneys serve as official evaluators for key Korean government programs. Because we sit on the panels that decide, we know exactly what it takes for our clients to pass.", "当事務所の弁理士は、韓国政府機関の公式審査委員として活動しています。審査基準を熟知しているため、クライアントの採択・認証・上場を的確にサポートできます。", "本所专利代理人担任韩国政府机构的官方评审委员。由于熟知评审标准,能够精准支持客户通过认证、评选与上市审查。")}</p>
           </div>
           <div className="z-creds">
             {[
@@ -1183,19 +1215,19 @@ export default function ZenithHub() {
                 org: L("보건산업진흥원", "KHIDI", "保健産業振興院", "保健产业振兴院"),
                 title: L("코스닥 기술특례상장", "KOSDAQ Tech-Based Listing", "KOSDAQ技術特例上場", "KOSDAQ技术特例上市"),
                 sub: L("기술성 평가위원", "Technology Evaluator", "技術性評価委員", "技术性评审委员"),
-                desc: L("바이오·딥테크 기업의 상장 심사에 직접 참여. 준비 전략을 꿰뚫고 있습니다.", "Sit on the panel evaluating biotech and deep-tech firms for KOSDAQ listing.", "バイオ・ディープテック企業の上場審査に参加。上場準備戦略を熟知。", "参与生物科技和深科技企业的上市评审,熟悉上市准备策略。"),
+                desc: L("바이오와 딥테크 기업의 상장 심사에 직접 참여. 준비 전략을 꿰뚫고 있습니다.", "Sit on the panel evaluating biotech and deep-tech firms for KOSDAQ listing.", "バイオ・ディープテック企業の上場審査に参加。上場準備戦略を熟知。", "参与生物科技和深科技企业的上市评审,熟悉上市准备策略。"),
               },
               {
                 org: L("보건산업진흥원", "KHIDI", "保健産業振興院", "保健产业振兴院"),
                 title: L("보건신기술(NET)", "NET Certification", "保健新技術(NET)", "保健新技术(NET)"),
                 sub: L("인증 심사위원", "Certification Reviewer", "認証審査委員", "认证审查委员"),
-                desc: L("의료·바이오 분야 신기술 인증 심사 담당. 통과 포인트를 정확히 압니다.", "Review medical and bio new-technology certifications — know exactly what passes.", "医療・バイオ分野の新技術認証審査を担当。認証取得のポイントを把握。", "负责医疗·生物领域新技术认证审查,掌握获证关键要点。"),
+                desc: L("의료와 바이오 분야 신기술 인증 심사 담당. 통과 포인트를 정확히 압니다.", "Review medical and bio new-technology certifications — know exactly what passes.", "医療・バイオ分野の新技術認証審査を担当。認証取得のポイントを把握。", "负责医疗·生物领域新技术认证审查,掌握获证关键要点。"),
               },
               {
                 org: L("창업진흥원", "KISED", "創業振興院", "创业振兴院"),
                 title: L("창업사업 패키지", "K-Startup Programs", "スタートアップ育成事業", "创业育成项目"),
                 sub: L("심사위원", "Program Evaluator", "審査委員", "评审委员"),
-                desc: L("예비창업·초기창업·도약패키지 등 주요 지원 사업 심사 담당.", "Evaluate applications for Pre-Startup, Early-Stage, and Leap Package programs.", "予備創業・初期創業・跳躍パッケージ等、主要支援事業の審査を担当。", "负责预备创业·初期创业·跳跃项目等主要扶持事业的评审。"),
+                desc: L("예비창업, 초기창업, 도약패키지 등 주요 지원 사업 심사 담당.", "Evaluate applications for Pre-Startup, Early-Stage, and Leap Package programs.", "予備創業・初期創業・跳躍パッケージ等、主要支援事業の審査を担当。", "负责预备创业·初期创业·跳跃项目等主要扶持事业的评审。"),
               },
             ].map((p) => (
               <div key={p.title} className="z-cred">
@@ -1222,16 +1254,16 @@ export default function ZenithHub() {
     </>
   );
 
-  const pageHead = (title, lead) => (
+  const pageHead = (title, lead, photo) => (
     <div className="z-page-head">
-      <ZenithSky />
+      <Scenery {...photo} />
       <div className="z-wrap"><h1>{title}</h1><p>{lead}</p></div>
     </div>
   );
 
   const teamPage = tab === "team" && (
     <section className="z-page">
-      {pageHead(L("구성원", "Our Team", "メンバー", "团队成员"), t.teamDesc)}
+      {pageHead(L("구성원", "Our Team", "メンバー", "团队成员"), t.teamDesc, { large: lakeLarge, small: lakeSmall })}
       <div className="z-wrap">
         <div className="z-members">
           {members.map(memberCard)}
@@ -1242,7 +1274,7 @@ export default function ZenithHub() {
 
   const insightsPage = tab === "newsletter" && (
     <section className="z-page">
-      {pageHead(L("인사이트", "Insights", "インサイト", "洞察"), t.siteSub)}
+      {pageHead(L("인사이트", "Insights", "インサイト", "洞察"), L("특허와 상표 실무에 필요한 판례와 제도 소식을 전합니다.", "Case law and practice updates on patents and trademarks.", "特許と商標の実務に役立つ判例や制度情報をお届けします。", "分享专利与商标实务所需的判例和制度动态。"), { large: cloudsLarge, small: cloudsSmall, position: "50% 30%" })}
       <div className="z-wrap">
 
         {isAdmin && (showNlWrite ? (
@@ -1421,6 +1453,7 @@ export default function ZenithHub() {
 
   const footer = (
     <footer className="z-footer">
+      <Scenery large={valleyLarge} small={valleySmall} lazy />
       <div className="z-wrap">
         <div className="z-contact">
           <div>
@@ -1453,7 +1486,7 @@ export default function ZenithHub() {
           </div>
           <div className="z-foot-id">
             <span className="z-logo"><b><i>Z</i>ENITH</b><span>Patent &amp; Law Firm</span></span>
-            <p>{L("대표자", "Representative", "代表者", "代表人")}: {L("공병욱", "Byung-wook Kong", "Byung-wook Kong", "Byung-wook Kong")}<br />© {new Date().getFullYear()} {t.siteTitle}. All rights reserved.</p>
+            <p>{L("대표자", "Representative", "代表者", "代表人")}: {L("공병욱", "Byung-wook Kong", "Byung-wook Kong", "Byung-wook Kong")}<br />© {new Date().getFullYear()} {t.siteTitle}. All rights reserved.<br />{L("사진", "Photos", "写真", "图片")}: Jacob W. Frank, Pasquale Vitiello, Debby Hudson, Mitul Shah, Pitchanok</p>
           </div>
         </div>
       </div>
@@ -1461,7 +1494,7 @@ export default function ZenithHub() {
   );
 
   return (
-    <div className="z-site" lang={lang === "zh" ? "zh-CN" : lang}>
+    <div className={`z-site${account ? " signed" : ""}`} lang={lang === "zh" ? "zh-CN" : lang}>
       {header}
       <main>{rv ? articlePage : <>{aboutPage}{teamPage}{insightsPage}{boardPage}</>}</main>
       {footer}
