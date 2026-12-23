@@ -200,6 +200,7 @@ body{background:#fff}
 textarea.z-input{resize:vertical}
 .z-field{display:block;margin-bottom:18px}
 .z-field>span{display:block;font-size:15px;font-weight:600;color:var(--ink);margin-bottom:6px}
+.z-mail-next{margin:12px 0 10px;font-weight:600;color:var(--ink)}
 .z-field-note{font-size:15px;color:var(--mute);margin-bottom:12px}
 .z-msg{font-size:15px;margin:8px 0}
 .z-msg.err{color:#a62626}.z-msg.ok{color:#22663f}

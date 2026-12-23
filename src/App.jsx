@@ -869,9 +869,8 @@ export default function ZenithHub() {
     const body = encodeURIComponent(`${emailBody}\n\n---\nFrom: ${emailFrom}`);
     if (type === "gmail") window.open(`https://mail.google.com/mail/?view=cm&to=${to}&su=${subj}&body=${body}`, "_blank");
     else if (type === "outlook") window.open(`https://outlook.live.com/mail/0/deeplink/compose?to=${to.replace(",",";")}&subject=${subj}&body=${body}`, "_blank");
-    else window.open(`mailto:${to}?subject=${subj}&body=${body}`, "_blank");
+    else window.location.href = `mailto:${to}?subject=${subj}&body=${body}`;
     setEmailSent(true);
-    setTimeout(() => { setShowEmail(false); setEmailSubject(""); setEmailBody(""); setEmailFrom(""); setEmailFiles([]); setEmailSent(false); }, 2000);
   };
   const copyEmail = () => {
     const text = `To: zenith@ipzenith.com, bwkong@ipzenith.com\nFrom: ${emailFrom}\nSubject: ${emailSubject}\n\n${emailBody}`;
@@ -1022,7 +1021,13 @@ export default function ZenithHub() {
   ));
 
   const emailModal = showEmail && modal(contactLabel, closeEmail, "mid", emailSent ? (
-    <p className="z-modal-done">{L("메일 앱이 실행되었습니다", "Email client opened", "メールアプリが起動しました", "邮件客户端已打开")}</p>
+    <>
+      <h2>{L("메일 작성 창을 열었습니다", "Your draft is open", "メール作成画面を開きました", "已打开邮件撰写窗口")}</h2>
+      <p className="z-mail-next">{L("아직 접수된 것은 아닙니다. 열린 창에서 보내기를 눌러야 문의가 전달됩니다.", "Your inquiry has not been sent yet. Please press Send in the window that opened.", "まだ送信されていません。開いた画面で送信ボタンを押してください。", "邮件尚未发送。请在打开的窗口中点击发送。")}</p>
+      <p className="z-field-note">{L("창이 열리지 않았다면 내용을 복사해 zenith@ipzenith.com으로 보내 주시거나 02-888-3066으로 전화해 주세요.", "If nothing opened, copy your message and email it to zenith@ipzenith.com, or call +82-2-888-3066.", "画面が開かない場合は、内容をコピーして zenith@ipzenith.com へお送りいただくか、+82-2-888-3066 までお電話ください。", "如果窗口没有打开，请复制内容发送至 zenith@ipzenith.com，或致电 +82-2-888-3066。")}</p>
+      <button className="z-btn wide" onClick={copyEmail}>{emailCopied ? L("복사 완료", "Copied", "コピー完了", "已复制") : L("내용 복사하기", "Copy content", "内容をコピー", "复制内容")}</button>
+      <button className="z-btn ghost wide" onClick={() => setEmailSent(false)}>{L("다시 작성하기", "Back to the form", "入力画面に戻る", "返回填写")}</button>
+    </>
   ) : (
     <>
       <h2>{contactLabel}</h2>
