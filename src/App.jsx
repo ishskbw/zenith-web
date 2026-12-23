@@ -1,15 +1,11 @@
 import { useState, useRef, useEffect } from "react";
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "./site.css";
-import lakeLarge from "./photos/lake.jpg";
-import lakeSmall from "./photos/lake-sm.jpg";
-import cloudsLarge from "./photos/clouds.jpg";
-import cloudsSmall from "./photos/clouds-sm.jpg";
+import libraryLarge from "./photos/library.jpg";
+import librarySmall from "./photos/library-sm.jpg";
+import reviewPhoto from "./photos/review.jpg";
 import booksPhoto from "./photos/books.jpg";
 import booksWide from "./photos/books-wide.jpg";
-import walkwayPhoto from "./photos/walkway.jpg";
-import valleyLarge from "./photos/valley.jpg";
-import valleySmall from "./photos/valley-sm.jpg";
 import photo1 from "./photos/kong-byungwook.jpg";
 import photo1s from "./photos/kong-byungwook-sm.jpg";
 import photo2 from "./photos/ahn-hyoyoung.jpg";
@@ -443,10 +439,10 @@ const insightSlug = (x) => String(insightNo(x) || x.id);
 const matchInsight = (list, pid) => list.find(x => insightSlug(x) === pid || x.id === pid);
 
 // Sources and licences of every background photo are listed in src/photos/CREDITS.md
-const Scenery = ({ large, small, lazy, position }) => (
+const Scenery = ({ large, small }) => (
   <picture className="z-scenery">
     <source media="(max-width: 720px)" srcSet={small} />
-    <img src={large} alt="" loading={lazy ? "lazy" : undefined} style={{ objectPosition: position }} />
+    <img src={large} alt="" />
   </picture>
 );
 
@@ -1146,7 +1142,7 @@ export default function ZenithHub() {
   const aboutPage = tab === "about" && (
     <>
       <section className="z-hero">
-        <Scenery large={lakeLarge} small={lakeSmall} />
+        <Scenery large={libraryLarge} small={librarySmall} />
         <div className="z-wrap z-hero-in">
           <h1>{L(<>제니스,<br />지식재산의 정점</>, <>Zenith.<br />The high point of IP.</>, <>Zenith、<br />知的財産の頂点</>, <>Zenith，<br />知识产权的顶点</>)}</h1>
           <p className="z-hero-def"><b>Zenith</b>{L("하늘의 가장 높은 점, 천정(天頂)을 뜻합니다.", "The point in the sky directly overhead.", "天頂、空の最も高い点を意味します。", "意为天顶，即天空的最高点。")}</p>
@@ -1158,14 +1154,8 @@ export default function ZenithHub() {
       </section>
 
       <section className="z-sec paper">
-        <div className="z-wrap">
-          <div className="z-intro">
-            <p className="z-statement"><b>{t.introTitle}</b>{t.introP1} {t.introP2}</p>
-            <picture>
-              <source media="(max-width: 720px)" srcSet={cloudsSmall} />
-              <img src={cloudsLarge} alt="" loading="lazy" />
-            </picture>
-          </div>
+        <div className="z-wrap z-intro">
+          <p className="z-statement"><b>{t.introTitle}</b>{t.introP1} {t.introP2}</p>
           <dl className="z-facts">
             {[
               ["22+", L("년 업력", "years in practice", "年の実績", "年经验"), L("특허, 상표, 디자인의 심사, 심판, 소송 실적", "Patent, trademark and design prosecution, trials and litigation", "特許、商標、デザインの審査、審判、訴訟の実績", "专利、商标、设计的审查、审判与诉讼实绩")],
@@ -1203,7 +1193,7 @@ export default function ZenithHub() {
       </section>
 
       <section className="z-split">
-        <img src={walkwayPhoto} alt="" loading="lazy" />
+        <img src={reviewPhoto} alt="" loading="lazy" />
         <div className="z-split-text">
           <div className="z-cred-head">
             <h2>{L("정부가 심사를 맡기는 전문성", "Credentials the government trusts", "政府が審査を任せる専門性", "政府所委托的专业资质")}</h2>
@@ -1254,16 +1244,16 @@ export default function ZenithHub() {
     </>
   );
 
-  const pageHead = (title, lead, photo) => (
+  const pageHead = (title, lead) => (
     <div className="z-page-head">
-      <Scenery {...photo} />
+      <Scenery large={libraryLarge} small={librarySmall} />
       <div className="z-wrap"><h1>{title}</h1><p>{lead}</p></div>
     </div>
   );
 
   const teamPage = tab === "team" && (
     <section className="z-page">
-      {pageHead(L("구성원", "Our Team", "メンバー", "团队成员"), t.teamDesc, { large: lakeLarge, small: lakeSmall })}
+      {pageHead(L("구성원", "Our Team", "メンバー", "团队成员"), t.teamDesc)}
       <div className="z-wrap">
         <div className="z-members">
           {members.map(memberCard)}
@@ -1274,7 +1264,7 @@ export default function ZenithHub() {
 
   const insightsPage = tab === "newsletter" && (
     <section className="z-page">
-      {pageHead(L("인사이트", "Insights", "インサイト", "洞察"), L("특허와 상표 실무에 필요한 판례와 제도 소식을 전합니다.", "Case law and practice updates on patents and trademarks.", "特許と商標の実務に役立つ判例や制度情報をお届けします。", "分享专利与商标实务所需的判例和制度动态。"), { large: cloudsLarge, small: cloudsSmall, position: "50% 30%" })}
+      {pageHead(L("인사이트", "Insights", "インサイト", "洞察"), L("특허와 상표 실무에 필요한 판례와 제도 소식을 전합니다.", "Case law and practice updates on patents and trademarks.", "特許と商標の実務に役立つ判例や制度情報をお届けします。", "分享专利与商标实务所需的判例和制度动态。"))}
       <div className="z-wrap">
 
         {isAdmin && (showNlWrite ? (
@@ -1453,7 +1443,6 @@ export default function ZenithHub() {
 
   const footer = (
     <footer className="z-footer">
-      <Scenery large={valleyLarge} small={valleySmall} lazy />
       <div className="z-wrap">
         <div className="z-contact">
           <div>
@@ -1486,7 +1475,7 @@ export default function ZenithHub() {
           </div>
           <div className="z-foot-id">
             <span className="z-logo"><b><i>Z</i>ENITH</b><span>Patent &amp; Law Firm</span></span>
-            <p>{L("대표자", "Representative", "代表者", "代表人")}: {L("공병욱", "Byung-wook Kong", "Byung-wook Kong", "Byung-wook Kong")}<br />© {new Date().getFullYear()} {t.siteTitle}. All rights reserved.<br />{L("사진", "Photos", "写真", "图片")}: Jacob W. Frank, Pasquale Vitiello, Debby Hudson, Mitul Shah, Pitchanok</p>
+            <p>{L("대표자", "Representative", "代表者", "代表人")}: {L("공병욱", "Byung-wook Kong", "Byung-wook Kong", "Byung-wook Kong")}<br />© {new Date().getFullYear()} {t.siteTitle}. All rights reserved.<br />{L("사진", "Photos", "写真", "图片")}: Alexandre Van Thuan, Debby Hudson, Dariusz Sankowski</p>
           </div>
         </div>
       </div>

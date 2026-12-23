@@ -1,10 +1,7 @@
 # 배경 사진 출처와 이용 조건 (2026-12-23 확인)
 
-| 파일 | 사진 | 촬영 | 이용 조건 | 출처 |
+| 파일 | 사진 | 촬영 | 이용 조건 | 확인한 자료 |
 |---|---|---|---|---|
-| lake.jpg, lake-sm.jpg | 미국 글레이셔 국립공원 셔번 호수 | Jacob W. Frank | CC0 1.0 | budgie-backgrounds 3.0 (LICENSE, README) |
-| clouds.jpg, clouds-sm.jpg | 구름과 해안 | Pasquale Vitiello | CC0 1.0 | https://magdeleine.co/photo-by-pasquale-vitiello-n-1201/ |
-| walkway.jpg | 아치형 보행 통로 | Mitul Shah | CC0 1.0 | https://magdeleine.co/photo-by-mitul-shah-n-1639/ |
-| valley.jpg, valley-sm.jpg | 산과 호수 | Pitchanok | CC0 1.0 | https://skitterphoto.com/photos/8323/trakking |
-| books.jpg, books-wide.jpg | 책과 노트 | Debby Hudson | Unsplash License (상업적 이용 가능, 표시 의무 없음) | edubuntu-wallpapers 24.04.26 (debian/copyright) |
-
+| library.jpg, library-sm.jpg | 도서관 (일부 잘라 씀) | Alexandre Van Thuan | Unsplash License (상업적 이용 가능, 표시 의무 없음) | edubuntu-wallpapers 24.04.26 저작권 문서 |
+| books.jpg, books-wide.jpg | 책과 노트 (일부 잘라 씀) | Debby Hudson | Unsplash License | edubuntu-wallpapers 24.04.26 저작권 문서 |
+| review.jpg | 책과 안경 (일부 잘라 씀) | Dariusz Sankowski | 2015년 등록 당시 CC0, 현재 표기는 Pixabay Content License (둘 다 상업적 이용 가능) | budgie-wallpapers 24.04 저작권 문서, https://pixabay.com/en/knowledge-book-library-glasses-1052010/ |
