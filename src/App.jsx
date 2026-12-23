@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "./site.css";
-import { AntibodyFigure, ChipFigure, GearFigure, MarkFigure } from "./figures";
+import ZenithSky from "./sky";
 import photo1 from "./photos/kong-byungwook.jpg";
 import photo1s from "./photos/kong-byungwook-sm.jpg";
 import photo2 from "./photos/ahn-hyoyoung.jpg";
@@ -838,7 +838,6 @@ export default function ZenithHub() {
 
   const langBtns = ["ko", "en", "ja", "zh"];
   const langLabels = { ko: "KO", en: "EN", ja: "JP", zh: "CN" };
-  const getGroupName = (g) => lang==="en"?g.groupEn:lang==="ja"?g.groupJa:lang==="zh"?g.groupZh:g.groupKo;
   const getRole = (m) => lang==="en"?m.roleEn:lang==="ja"?m.roleJa:lang==="zh"?m.roleZh:m.role;
   const getEdu = (m) => lang==="en"?m.eduEn:lang==="ja"?m.eduJa:lang==="zh"?(m.eduZh||m.eduEn):m.edu;
   const getCareer = (m) => lang==="en"?(m.careerEn||m.career):lang==="ja"?(m.careerJa||m.careerEn||m.career):lang==="zh"?(m.careerZh||m.careerEn||m.career):m.career;
@@ -866,7 +865,6 @@ export default function ZenithHub() {
 
   // ── Navigation helpers ──
   const [menuOpen, setMenuOpen] = useState(false);
-  const [teamFilter, setTeamFilter] = useState([]); // indexes into teamData; empty = everyone
   const listScrollRef = useRef(0);
   const prevRvRef = useRef(null);
   // Articles open at the top; closing one returns to where the reader was in the list
@@ -930,14 +928,7 @@ export default function ZenithHub() {
 
   const views = L("조회", "Views", "閲覧", "浏览");
   const contactLabel = L("문의하기", "Contact us", "お問い合わせ", "联系我们");
-  const everyone = teamData.flatMap((g, gi) => g.members.map(m => ({ m, g, gi })));
-  // Practice fields on the home page; each opens the team page filtered to its group(s)
-  const fields = [
-    { Figure: AntibodyFigure, groups: [0, 1], name: L("제약, 바이오", "Pharma & biotech", "製薬、バイオ", "制药、生物") },
-    { Figure: ChipFigure, groups: [2], name: L("전자", "Electronics", "電子", "电子") },
-    { Figure: GearFigure, groups: [3], name: L("기계, 건설", "Mechanical & civil", "機械、建設", "机械、建设") },
-    { Figure: MarkFigure, groups: [4], name: L("상표, 디자인", "Trademarks & designs", "商標、デザイン", "商标、设计") },
-  ];
+  const members = teamData.flatMap(g => g.members);
   // Lead each service with the question a client would ask
   const areaQuestions = [
     L("기술이나 브랜드를 권리로 만들고 싶으신가요?", "Want to turn a technology or brand into a right?", "技術やブランドを権利にしたい方へ", "希望将技术或品牌转化为权利？"),
@@ -1120,47 +1111,34 @@ export default function ZenithHub() {
     );
   };
 
-  const memberCard = (m, groupName) => (
+  const memberCard = (m) => (
     <button key={m.name} className="z-member" onClick={() => setSelMember(m)}>
       <span className="z-member-photo">
         {PHOTOS_SM[m.name] ? <img src={PHOTOS_SM[m.name]} alt="" loading="lazy" width="540" height="720" /> : m.name[0]}
       </span>
       <span className="z-member-name">{getName(m)} <small>{getNameSub(m)}</small></span>
       <span className="z-member-role">{getRole(m)}</span>
-      <span className="z-member-team">{groupName}</span>
     </button>
   );
 
   const aboutPage = tab === "about" && (
     <>
       <section className="z-hero">
+        <ZenithSky />
         <div className="z-wrap z-hero-in">
-          <h1>{L(<>기술을<br />가장 높은 권리로</>, <>Your technology,<br />at its highest point</>, <>技術を、<br />最も高い権利へ</>, <>让技术<br />成为最高的权利</>)}</h1>
-          <div className="z-hero-side">
-            <p><strong>{t.introTitle}</strong>{t.introP1}</p>
-            <div className="z-hero-cta">
-              <button className="z-btn" onClick={() => setShowEmail(true)}>{contactLabel}</button>
-              <a className="z-arrow" href="#services">{L("업무 분야 보기", "See our services", "業務分野を見る", "查看业务领域")}</a>
-            </div>
+          <h1>{L(<>기술이<br />가장 높이<br />빛나는 곳</>, <>Where your<br />technology<br />shines highest</>, <>技術が、<br />最も高く<br />輝く場所</>, <>让技术<br />在最高处<br />闪耀</>)}</h1>
+          <p className="z-hero-def"><b>Zenith</b>{L("하늘에서 가장 높은 점. 빛과 비전과 열망의 정점을 뜻합니다.", "The highest point in the sky: the peak of light, vision and aspiration.", "空の最も高い点。光とビジョン、志の頂点を意味します。", "天空的最高点，象征光明、远见与志向的巅峰。")}</p>
+          <div className="z-hero-cta">
+            <button className="z-btn light" onClick={() => setShowEmail(true)}>{contactLabel}</button>
+            <a className="z-arrow" href="#services">{L("업무 분야 보기", "See our services", "業務分野を見る", "查看业务领域")}</a>
           </div>
         </div>
-        <div className="z-wrap">
-          <div className="z-fields">
-            {fields.map(({ Figure, groups, name }, i) => (
-              <a key={i} {...linkTo("team")} onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); setTeamFilter(groups); goTab("team"); }}>
-                <Figure />
-                <span className="z-fig-no">{L(`도 ${i + 1}`, `FIG. ${i + 1}`, `図${i + 1}`, `图${i + 1}`)}</span>
-                <span className="z-field-name">{name}</span>
-                <span className="z-arrow">{L("담당 구성원", "Our team", "担当メンバー", "负责团队")}</span>
-              </a>
-            ))}
-          </div>
-        </div>
+        <p className="z-wrap z-sky-note">{L("서울 하늘의 천정, 직녀성이 가장 높이 뜬 순간", "The sky over Seoul as Vega reaches the zenith", "ソウルの天頂、ベガが最も高く昇る瞬間", "首尔天顶，织女星升至最高的时刻")}</p>
       </section>
 
-      <section className="z-sec">
+      <section className="z-sec paper">
         <div className="z-wrap">
-          <p className="z-statement">{t.introP2}</p>
+          <p className="z-statement"><b>{t.introTitle}</b>{t.introP1} {t.introP2}</p>
           <dl className="z-facts">
             {[
               ["22+", L("년 업력", "years in practice", "年の実績", "年经验"), L("특허, 상표, 디자인의 심사, 심판, 소송 실적", "Patent, trademark and design prosecution, trials and litigation", "特許、商標、デザインの審査、審判、訴訟の実績", "专利、商标、设计的审查、审判与诉讼实绩")],
@@ -1174,7 +1152,7 @@ export default function ZenithHub() {
         </div>
       </section>
 
-      <section className="z-sec tint" id="services">
+      <section className="z-sec" id="services">
         <div className="z-wrap">
           <h2>{L("무엇을 도와드릴까요?", "How can we help?", "どのようなご用件ですか", "我们能为您做什么？")}</h2>
           <div className="z-areas">
@@ -1191,7 +1169,7 @@ export default function ZenithHub() {
         </div>
       </section>
 
-      <section className="z-sec">
+      <section className="z-sec dusk">
         <div className="z-wrap">
           <div className="z-cred-head">
             <h2>{L("정부가 심사를 맡기는 전문성", "Credentials the government trusts", "政府が審査を任せる専門性", "政府所委托的专业资质")}</h2>
@@ -1229,7 +1207,7 @@ export default function ZenithHub() {
       </section>
 
       {items.length > 0 && (
-        <section className="z-sec follow">
+        <section className="z-sec">
           <div className="z-wrap">
             <div className="z-row-head">
               <h2>{t.recentNl}</h2>
@@ -1242,17 +1220,19 @@ export default function ZenithHub() {
     </>
   );
 
+  const pageHead = (title, lead) => (
+    <div className="z-page-head">
+      <ZenithSky />
+      <div className="z-wrap"><h1>{title}</h1><p>{lead}</p></div>
+    </div>
+  );
+
   const teamPage = tab === "team" && (
     <section className="z-page">
+      {pageHead(L("구성원", "Our Team", "メンバー", "团队成员"), t.teamDesc)}
       <div className="z-wrap">
-        <h1>{L("구성원", "Our Team", "メンバー", "团队成员")}</h1>
-        <p className="z-page-lead">{t.teamDesc}</p>
-        <div className="z-filter" role="group" aria-label={L("팀별 보기", "Filter by team", "チームで絞り込む", "按团队筛选")}>
-          <button aria-pressed={teamFilter.length === 0} onClick={() => setTeamFilter([])}>{L("전체", "All", "すべて", "全部")}</button>
-          {teamData.map((g, gi) => <button key={gi} aria-pressed={teamFilter.includes(gi)} onClick={() => setTeamFilter([gi])}>{getGroupName(g)}</button>)}
-        </div>
         <div className="z-members">
-          {everyone.filter(x => teamFilter.length === 0 || teamFilter.includes(x.gi)).map(x => memberCard(x.m, getGroupName(x.g)))}
+          {members.map(memberCard)}
         </div>
       </div>
     </section>
@@ -1260,9 +1240,8 @@ export default function ZenithHub() {
 
   const insightsPage = tab === "newsletter" && (
     <section className="z-page">
+      {pageHead(L("인사이트", "Insights", "インサイト", "洞察"), t.siteSub)}
       <div className="z-wrap">
-        <h1>{L("인사이트", "Insights", "インサイト", "洞察")}</h1>
-        <p className="z-page-lead">{t.siteSub}</p>
 
         {isAdmin && (showNlWrite ? (
           <div className="z-editor">
@@ -1363,7 +1342,7 @@ export default function ZenithHub() {
   };
 
   const boardPage = tab === "board" && (
-    <section className="z-page">
+    <section className="z-page plain">
       <div className="z-wrap narrow">
         {!isLoggedIn ? (
           <>

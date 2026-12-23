@@ -68,40 +68,33 @@ body{background:#fff}
 .z-site .z-menu .z-lang button{color:var(--on-wine);min-width:42px}
 .z-site .z-menu .z-lang button[aria-pressed=true]{color:#fff;text-decoration:underline;text-underline-offset:5px}
 
-/* 첫 화면 */
-.z-hero{border-bottom:1px solid var(--line)}
-.z-hero-in{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,5vw,88px);align-items:end;padding-top:clamp(48px,6vw,96px);padding-bottom:clamp(36px,4.4vw,64px)}
-.z-site .z-hero h1{font-size:clamp(40px,6vw,88px);line-height:1.14;letter-spacing:-.045em;font-weight:700}
-.z-site .z-hero h1:lang(en){letter-spacing:-.035em;font-size:clamp(38px,5.4vw,80px)}
-.z-hero-side strong{color:var(--ink);font-weight:650}
-.z-hero-cta{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin-top:28px;color:var(--ink)}
-.z-fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink)}
-.z-fields>a{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;padding:20px 24px 24px;border-left:1px solid var(--line);transition:background .25s}
-.z-fields>a:first-child{border-left:0}
-.z-fields>a:hover{background:var(--tint)}
-.z-fig-no{position:absolute;top:18px;left:24px;font-size:15px;color:var(--mute)}
-.z-field-name{font-size:clamp(19px,1.6vw,23px);font-weight:650;letter-spacing:-.025em;color:var(--ink);line-height:1.35}
-.z-fields .z-arrow{font-size:0;gap:0;color:var(--wine)}
-.z-fig-svg{grid-column:1/-1;width:100%;max-width:300px;margin:20px auto 12px;stroke:var(--ink);stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round;overflow:visible}
-.z-fig-svg rect,.z-fig-svg circle,.z-fig-svg path{fill:#fff;transition:fill .25s}
-.z-fig-svg path.thin,.z-fig-svg path.lead,.z-fig-svg path.dash,.z-fig-svg .dash,.z-fig-svg .ring path,.z-fig-svg path:not([d$=Z]){fill:none}
-.z-fig-svg .thin{stroke-width:.8}
-.z-fig-svg .lead{stroke-width:.9}
-.z-fig-svg .dash{stroke-width:.8;stroke-dasharray:7 4 1.5 4}
-.z-fig-svg .dot{fill:var(--ink);stroke:none}
-.z-fig-svg .accent{fill:#ead9dc;stroke:var(--wine)}
-.z-fig-svg .accent~.thin{stroke:var(--wine)}
-.z-fig-svg text{font:italic 15px Georgia,'Times New Roman',serif;fill:var(--ink);stroke:none}
-.z-fig-svg .spin{animation:z-spin 36s linear infinite}
-.z-fig-svg .planet{animation-duration:54s;animation-direction:reverse}
-.z-fig-svg .ring{animation-duration:144s;animation-direction:reverse}
-@keyframes z-spin{to{transform:rotate(360deg)}}
+/* 첫 화면: 서울 천정의 밤하늘. 위는 밤, 아래는 버건디 노을 */
+.z-hero,.z-page-head,.z-sec.dusk{position:relative;overflow:hidden;isolation:isolate;color:#e6d9dc}
+.z-hero{background:linear-gradient(180deg,#10121d 0%,#1a1524 38%,#3d1828 72%,#6B1D2E 100%)}
+.z-hero-in{display:flex;flex-direction:column;justify-content:center;min-height:clamp(560px,calc(100svh - 150px),780px);padding-top:56px;padding-bottom:72px}
+.z-site .z-hero h1{color:#fff;font-size:clamp(46px,6.9vw,104px);line-height:1.12;letter-spacing:-.045em;font-weight:700}
+.z-site .z-hero h1:lang(en){letter-spacing:-.035em;font-size:clamp(42px,6.2vw,92px)}
+.z-hero-def{max-width:30em;margin-top:28px;font-size:clamp(17px,1.4vw,20px);line-height:1.65}
+.z-hero-def b{font-family:var(--display);font-weight:400;font-size:1.25em;color:#fff;margin-right:.55em}
+.z-hero-cta{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin-top:32px;color:#fff}
+.z-sky-note{position:absolute;left:0;right:0;bottom:22px;text-align:right;font-size:14px;color:#cfb3ba}
+.z-sky{position:absolute;z-index:-1;pointer-events:none;width:max(1500px,122vw);aspect-ratio:1;left:69%;top:41%;transform:translate(-50%,-50%)}
+.z-sky .grid{stroke:#fff;stroke-opacity:.11;stroke-width:1.2}
+.z-sky .line{stroke:#fff;stroke-opacity:.38;stroke-width:1.5}
+.z-sky .star{fill:#fff}
+.z-sky .vega path,.z-sky .vega circle:last-child{fill:#fff}
+.z-hero .z-sky{mask-image:linear-gradient(100deg,rgba(0,0,0,.16) 34%,#000 52%),linear-gradient(180deg,#000 62%,rgba(0,0,0,.12) 71%);mask-composite:intersect}
+.z-hero :focus-visible{outline-color:#fff}
 
 /* 본문 구역 */
 .z-sec{padding:var(--sec) 0}
-.z-sec.tint{background:var(--tint)}
+.z-sec.paper{background:#f1ebe9}
+.z-sec.dusk{background:linear-gradient(180deg,#4a1826,#6B1D2E)}
+.z-site .z-sec.dusk :is(h2,h3,.z-cred-sub){color:#fff}
+.z-sec.dusk .z-cred{border-color:#fff}
 .z-sec h2{font-size:clamp(30px,3.5vw,50px);line-height:1.22}
-.z-statement{font-size:clamp(23px,2.5vw,36px);line-height:1.5;letter-spacing:-.025em;font-weight:550;color:var(--ink);text-wrap:pretty;max-width:26em}
+.z-statement{font-size:clamp(21px,2.1vw,30px);line-height:1.5;letter-spacing:-.025em;font-weight:550;color:var(--ink);text-wrap:pretty;max-width:30em}
+.z-statement b{font-weight:700}
 .z-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,2.4vw,36px);margin-top:clamp(40px,5vw,72px)}
 .z-facts dt{font-weight:600;color:var(--ink);line-height:1.4}
 .z-facts b{display:block;font-weight:700;font-size:clamp(40px,4.4vw,64px);line-height:1.1;letter-spacing:-.045em;color:var(--wine);margin-bottom:6px}
@@ -133,17 +126,19 @@ body{background:#fff}
 .z-post:hover h3{color:var(--wine)}
 
 /* 하위 페이지 공통 */
-.z-page{padding:clamp(48px,6vw,96px) 0 var(--sec);min-height:60vh}
+.z-page{padding-bottom:var(--sec);min-height:60vh}
+.z-page.plain{padding-top:clamp(48px,6vw,96px)}
 .z-page h1{font-size:clamp(36px,4.6vw,64px);line-height:1.15}
 .z-page-lead{margin:16px 0 clamp(32px,4vw,56px);font-size:18px}
+.z-page-head{background:linear-gradient(180deg,#1a1524,#5a1b2b);padding:clamp(48px,6vw,92px) 0;margin-bottom:clamp(28px,3.4vw,48px)}
+.z-site .z-page-head h1{color:#fff}
+.z-page-head p{margin-top:12px;font-size:18px}
+.z-page-head .z-sky{left:78%;top:60%;mask-image:linear-gradient(90deg,rgba(0,0,0,.1) 40%,#000 58%)}
+.z-posts.large>.z-post:first-child{border-top:0;padding-top:12px}
 .z-row-head h1{margin-bottom:0}
 .z-empty{padding:72px 0;text-align:center;color:var(--mute)}
 
 /* 구성원 */
-.z-filter{display:flex;flex-wrap:wrap;gap:4px 28px;border-bottom:1px solid var(--line);margin-bottom:40px}
-.z-site .z-filter button{min-height:48px;font-size:17px;font-weight:550;color:var(--mute);margin-bottom:-1px;border-bottom:3px solid transparent}
-.z-site .z-filter button:hover{color:var(--ink)}
-.z-site .z-filter button[aria-pressed=true]{color:var(--wine);border-color:var(--wine)}
 .z-members{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(32px,4vw,56px) clamp(16px,2vw,28px)}
 .z-member{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start}
 .z-member>span{display:block}
@@ -153,7 +148,6 @@ body{background:#fff}
 .z-member-name{font-size:21px;font-weight:650;color:var(--ink);letter-spacing:-.02em;line-height:1.4}
 .z-member-name small{font-size:15px;font-weight:400;color:var(--mute);letter-spacing:0;margin-left:4px;white-space:nowrap}
 .z-member-role{color:var(--wine);font-weight:550;font-size:16px;line-height:1.5;margin-top:2px}
-.z-member-team{font-size:15px;color:var(--mute)}
 
 /* 인사이트 본문 */
 .z-article{max-width:848px;margin:0 auto;padding:clamp(32px,4vw,56px) clamp(20px,4.5vw,44px) var(--sec)}
@@ -258,11 +252,7 @@ textarea.z-input{resize:vertical}
   .z-header-in{min-height:68px}
   .z-logo b{font-size:28px}
   .z-logo span{font-size:10.5px}
-  .z-hero-in,.z-cred-head,.z-contact{grid-template-columns:minmax(0,1fr)}
-  .z-hero-side{max-width:640px}
-  .z-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .z-fields>a:nth-child(odd){border-left:0}
-  .z-fields>a:nth-child(n+3){border-top:1px solid var(--line)}
+  .z-cred-head,.z-contact{grid-template-columns:minmax(0,1fr)}
   .z-facts{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}
   .z-members{grid-template-columns:repeat(3,minmax(0,1fr))}
   .z-footlinks{grid-template-columns:repeat(3,1fr)}
@@ -271,14 +261,12 @@ textarea.z-input{resize:vertical}
 /* 휴대폰 */
 @media (max-width:720px){
   .z-site{font-size:16px}
-  .z-fields>a{padding:14px 10px 16px}
-  .z-fields>a:nth-child(odd){padding-left:0}
-  .z-fields>a:nth-child(even){padding-right:0}
-  .z-fig-no{top:10px;left:10px;font-size:14px}
-  .z-fields>a:nth-child(odd) .z-fig-no{left:0}
-  .z-fig-svg text{font-size:18px}
-  .z-field-name{font-size:17px}
-  .z-fields .z-arrow{min-height:0}
+  .z-hero-in{min-height:0;padding-top:min(74vw,330px);padding-bottom:64px}
+  .z-site .z-hero h1{font-size:12vw}
+  .z-site .z-hero h1:lang(en){font-size:11vw}
+  .z-sky{width:1080px}
+  .z-hero .z-sky{left:56%;top:170px;mask-image:linear-gradient(180deg,#000 610px,rgba(0,0,0,.14) 700px)}
+  .z-sky-note{text-align:left;font-size:13px;bottom:18px}
   .z-area{grid-template-columns:minmax(0,1fr);gap:14px}
   .z-creds{grid-template-columns:minmax(0,1fr);gap:36px}
   .z-post{grid-template-columns:1fr auto;padding:26px 0}
@@ -288,9 +276,6 @@ textarea.z-input{resize:vertical}
   .z-member-name{font-size:18px}
   .z-member-name small{display:block;margin:0;font-size:14px;white-space:normal}
   .z-member-role{font-size:15px}
-  .z-member-team{font-size:14px}
-  .z-filter{gap:0 22px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-20px;margin-bottom:28px}
-  .z-site .z-filter button{flex:none;font-size:16px;margin-bottom:0}
   .z-modal.profile{display:block;overflow-y:auto;height:auto}
   .z-profile-photo{height:auto;aspect-ratio:1/1}
   .z-profile-info{padding:28px 24px 36px;overflow:visible}
