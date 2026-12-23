@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "./site.css";
+import { AntibodyFigure, ChipFigure, GearFigure, MarkFigure } from "./figures";
 import photo1 from "./photos/kong-byungwook.jpg";
 import photo1s from "./photos/kong-byungwook-sm.jpg";
 import photo2 from "./photos/ahn-hyoyoung.jpg";
@@ -865,7 +866,7 @@ export default function ZenithHub() {
 
   // ── Navigation helpers ──
   const [menuOpen, setMenuOpen] = useState(false);
-  const [teamFilter, setTeamFilter] = useState(-1); // -1 = everyone, otherwise index into teamData
+  const [teamFilter, setTeamFilter] = useState([]); // indexes into teamData; empty = everyone
   const listScrollRef = useRef(0);
   const prevRvRef = useRef(null);
   // Articles open at the top; closing one returns to where the reader was in the list
@@ -929,8 +930,21 @@ export default function ZenithHub() {
 
   const views = L("조회", "Views", "閲覧", "浏览");
   const contactLabel = L("문의하기", "Contact us", "お問い合わせ", "联系我们");
-  const attorneys = teamData.flatMap(g => g.members).filter(m => m.role.includes("변리사"));
   const everyone = teamData.flatMap((g, gi) => g.members.map(m => ({ m, g, gi })));
+  // Practice fields on the home page; each opens the team page filtered to its group(s)
+  const fields = [
+    { Figure: AntibodyFigure, groups: [0, 1], name: L("제약, 바이오", "Pharma & biotech", "製薬、バイオ", "制药、生物") },
+    { Figure: ChipFigure, groups: [2], name: L("전자", "Electronics", "電子", "电子") },
+    { Figure: GearFigure, groups: [3], name: L("기계, 건설", "Mechanical & civil", "機械、建設", "机械、建设") },
+    { Figure: MarkFigure, groups: [4], name: L("상표, 디자인", "Trademarks & designs", "商標、デザイン", "商标、设计") },
+  ];
+  // Lead each service with the question a client would ask
+  const areaQuestions = [
+    L("기술이나 브랜드를 권리로 만들고 싶으신가요?", "Want to turn a technology or brand into a right?", "技術やブランドを権利にしたい方へ", "希望将技术或品牌转化为权利？"),
+    L("출원이나 출시 전에 확인할 것이 있으신가요?", "Need to check something before you file or launch?", "出願や発売の前に確認したい方へ", "申请或上市前需要确认？"),
+    L("분쟁이 생겼거나 경고장을 받으셨나요?", "In a dispute, or received a warning letter?", "紛争や警告状にお困りの方へ", "遇到纠纷或收到警告函？"),
+    L("보유한 기술을 사업으로 연결하고 싶으신가요?", "Want to bring your technology to market?", "保有技術を事業につなげたい方へ", "希望将自有技术商业化？"),
+  ];
 
   const langSwitch = (
     <div className="z-lang" role="group" aria-label="Language">
@@ -1121,58 +1135,63 @@ export default function ZenithHub() {
     <>
       <section className="z-hero">
         <div className="z-wrap z-hero-in">
-          <h1>The <span>forward-looking</span><br />IP firm.</h1>
+          <h1>{L(<>기술을<br />가장 높은 권리로</>, <>Your technology,<br />at its highest point</>, <>技術を、<br />最も高い権利へ</>, <>让技术<br />成为最高的权利</>)}</h1>
           <div className="z-hero-side">
             <p><strong>{t.introTitle}</strong>{t.introP1}</p>
             <div className="z-hero-cta">
-              <button className="z-btn light" onClick={() => setShowEmail(true)}>{contactLabel}</button>
-              <a className="z-arrow" {...linkTo("team")}>{L("구성원 보기", "Meet our team", "メンバーを見る", "查看团队")}</a>
+              <button className="z-btn" onClick={() => setShowEmail(true)}>{contactLabel}</button>
+              <a className="z-arrow" href="#services">{L("업무 분야 보기", "See our services", "業務分野を見る", "查看业务领域")}</a>
             </div>
           </div>
         </div>
-        <div className="z-strip">
-          {attorneys.map((m) => (
-            <button key={m.name} onClick={() => setSelMember(m)} aria-label={`${getName(m)}, ${getRole(m)}`}>
-              <img src={PHOTOS_SM[m.name]} alt="" width="540" height="720" />
-              <span>{getName(m)}</span>
-            </button>
-          ))}
+        <div className="z-wrap">
+          <div className="z-fields">
+            {fields.map(({ Figure, groups, name }, i) => (
+              <a key={i} {...linkTo("team")} onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); setTeamFilter(groups); goTab("team"); }}>
+                <Figure />
+                <span className="z-fig-no">{L(`도 ${i + 1}`, `FIG. ${i + 1}`, `図${i + 1}`, `图${i + 1}`)}</span>
+                <span className="z-field-name">{name}</span>
+                <span className="z-arrow">{L("담당 구성원", "Our team", "担当メンバー", "负责团队")}</span>
+              </a>
+            ))}
+          </div>
         </div>
       </section>
 
       <section className="z-sec">
-        <div className="z-wrap z-intro">
+        <div className="z-wrap">
           <p className="z-statement">{t.introP2}</p>
           <dl className="z-facts">
-            <div><dt>{L("업력", "Years", "年の実績", "年经验")}</dt><dd>22+</dd></div>
-            <div><dt>{L("해외 파트너", "Global partners", "海外パートナー", "海外合作伙伴")}</dt><dd>40+</dd></div>
-            <div><dt>{L("변리사", "Attorneys", "弁理士", "专利代理人")}</dt><dd>9</dd></div>
-            <div><dt>{L("처리 건수", "Cases", "案件", "案件")}</dt><dd>5,000+</dd></div>
+            {[
+              ["22+", L("년 업력", "years in practice", "年の実績", "年经验"), L("특허, 상표, 디자인의 심사, 심판, 소송 실적", "Patent, trademark and design prosecution, trials and litigation", "特許、商標、デザインの審査、審判、訴訟の実績", "专利、商标、设计的审查、审判与诉讼实绩")],
+              ["40+", L("개국 해외 파트너", "countries with partner firms", "カ国の海外パートナー", "国海外合作伙伴"), L("변리사 전원 영어 커뮤니케이션 가능", "Every attorney works in English", "弁理士全員が英語で対応", "全体专利代理人可用英语沟通")],
+              ["9", L("명의 변리사", "patent attorneys", "名の弁理士", "名专利代理人"), L("제약, 바이오, 전자, 기계, 건설, 상표 전문", "Pharma, biotech, electronics, mechanical, civil and trademarks", "製薬、バイオ、電子、機械、建設、商標の専門", "制药、生物、电子、机械、建设、商标专业")],
+              ["5,000+", L("건 처리", "cases handled", "件の案件", "件案件"), L("창업 초기부터 코스닥 상장까지 지원", "From early-stage startups to KOSDAQ listing", "創業初期からKOSDAQ上場まで支援", "从创业初期到KOSDAQ上市")],
+            ].map(([num, label, note]) => (
+              <div key={num}><dt><b>{num}</b> {label}</dt><dd>{note}</dd></div>
+            ))}
           </dl>
         </div>
       </section>
 
-      <section className="z-sec ruled">
-        <div className="z-wrap z-split">
-          <div className="z-split-head">
-            <h2>{L("업무 분야", "Areas of Practice", "業務分野", "业务领域")}</h2>
-            <p>{L("지식재산권 라이프사이클의 모든 단계에 걸친 종합적 서비스를 제공합니다.", "Comprehensive services covering every aspect of your intellectual property lifecycle.", "知的財産のライフサイクル全般をカバーする包括的なサービスを提供します。", "提供涵盖知识产权生命周期各个方面的全面服务。")}</p>
-          </div>
+      <section className="z-sec tint" id="services">
+        <div className="z-wrap">
+          <h2>{L("무엇을 도와드릴까요?", "How can we help?", "どのようなご用件ですか", "我们能为您做什么？")}</h2>
           <div className="z-areas">
-            {t.areas.map((a) => (
+            {t.areas.map((a, i) => (
               <div key={a.num} className="z-area">
+                <h3>{areaQuestions[i]}</h3>
                 <div>
-                  <h3>{lang === "en" ? a.title : a.titleLocal}</h3>
-                  <p>{lang === "en" ? (a.titleLocal !== a.title && a.titleLocal) : a.title}</p>
+                  <h4>{lang === "en" ? a.title : a.titleLocal}</h4>
+                  <ul>{a.items.map((it) => <li key={it}>{it}</li>)}</ul>
                 </div>
-                <ul>{a.items.map((it) => <li key={it}>{it}</li>)}</ul>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="z-sec wine">
+      <section className="z-sec">
         <div className="z-wrap">
           <div className="z-cred-head">
             <h2>{L("정부가 심사를 맡기는 전문성", "Credentials the government trusts", "政府が審査を任せる専門性", "政府所委托的专业资质")}</h2>
@@ -1209,39 +1228,8 @@ export default function ZenithHub() {
         </div>
       </section>
 
-      <section className="z-sec">
-        <div className="z-wrap">
-          <h2 className="z-h2-wide">{L("지식재산의 모든 단계를 함께합니다", "We work at every stage of the IP lifecycle", "知的財産のあらゆる段階を支えます", "陪伴知识产权的每一个阶段")}</h2>
-          <ol className="z-stages">
-            {[
-              { title: L("보호", "Protect", "保護", "保护"), items: L(["출원·등록 절차", "선행기술조사", "포트폴리오 관리", "연차료·EP검증"], ["Drafting, Filing, Prosecution", "Searching & Watching", "Portfolio Management", "Renewals & EP Validations"], ["出願・登録手続き", "先行技術調査", "ポートフォリオ管理", "年金管理・EP検証"], ["申请·注册手续", "现有技术检索", "组合管理", "年费管理·EP确认"]) },
-              { title: L("방어", "Defend", "防御", "防御"), items: L(["사전 법률 자문", "이의·심판", "소송", "대체 분쟁 해결"], ["Pre-action Advice", "Oppositions & Appeals", "Litigation", "Alternative Dispute Resolution"], ["訴訟前アドバイス", "異議申立・審判", "訴訟", "代替的紛争解決"], ["诉前咨询", "异议·上诉", "诉讼", "替代性纠纷解决"]) },
-              { title: L("활용", "Exploit", "活用", "活用"), items: L(["전략적 자문", "상업적 이슈", "거래 업무", "기업 지원"], ["Strategic Advice", "Commercial Issues", "Transactions", "Corporate Support"], ["戦略的アドバイス", "商業的問題", "取引業務", "企業サポート"], ["战略咨询", "商业问题", "交易", "企业支持"]) },
-            ].map((p) => (
-              <li key={p.title}>
-                <h3>{p.title}</h3>
-                <ul>{p.items.map((it) => <li key={it}>{it}</li>)}</ul>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <section className="z-sec tint">
-        <div className="z-wrap z-split">
-          <div className="z-split-head"><h2>{L("제니스의 강점", "Our Strengths", "Zenithの強み", "我们的优势")}</h2></div>
-          <div className="z-why">
-            {[
-              { title: L("검증된 전문성", "Proven expertise", "実証された専門性", "经过验证的专业"), desc: L("20년 이상의 IP 전문성. 특허·상표·디자인 심사, 심판, 소송 분야의 검증된 실적.", "Over 20 years of IP expertise. Verified track record in patent, trademark, and design prosecution, trials, and litigation.", "20年以上のIP専門性。特許・商標・デザインの審査、審判、訴訟分野で検証された実績。", "20年以上IP专业能力。在专利·商标·设计审查、审判、诉讼领域拥有验证的业绩。") },
-              { title: L("글로벌 네트워크", "Global network", "グローバルネットワーク", "全球网络"), desc: L("40개국 이상 해외 파트너 네트워크. 변리사 전원 영어 커뮤니케이션 가능.", "Partners in 40+ countries. All attorneys capable of global communication in English.", "40カ国以上の海外パートナーネットワーク。弁理士全員が英語コミュニケーション可能。", "40多个国家海外合作伙伴网络。全体专利代理人均可进行英语沟通。") },
-              { title: L("엔드투엔드 지원", "End-to-end support", "エンドツーエンドサポート", "端到端支持"), desc: L("창업 초기부터 코스닥 상장까지. 기술특례상장, NET 인증, 창업사업 평가위원 보유.", "From startup to KOSDAQ listing. Our attorneys serve as evaluators for technology-based special listing, NET certification, and startup programs.", "創業初期からKOSDAQ上場まで。技術特例上場、NET認証、創業事業評価委員を擁する。", "从创业初期到KOSDAQ上市。拥有技术特例上市、NET认证、创业项目评委。") },
-            ].map((p) => <div key={p.title}><h3>{p.title}</h3><p>{p.desc}</p></div>)}
-          </div>
-        </div>
-      </section>
-
       {items.length > 0 && (
-        <section className="z-sec">
+        <section className="z-sec follow">
           <div className="z-wrap">
             <div className="z-row-head">
               <h2>{t.recentNl}</h2>
@@ -1260,11 +1248,11 @@ export default function ZenithHub() {
         <h1>{L("구성원", "Our Team", "メンバー", "团队成员")}</h1>
         <p className="z-page-lead">{t.teamDesc}</p>
         <div className="z-filter" role="group" aria-label={L("팀별 보기", "Filter by team", "チームで絞り込む", "按团队筛选")}>
-          <button aria-pressed={teamFilter === -1} onClick={() => setTeamFilter(-1)}>{L("전체", "All", "すべて", "全部")}</button>
-          {teamData.map((g, gi) => <button key={gi} aria-pressed={teamFilter === gi} onClick={() => setTeamFilter(gi)}>{getGroupName(g)}</button>)}
+          <button aria-pressed={teamFilter.length === 0} onClick={() => setTeamFilter([])}>{L("전체", "All", "すべて", "全部")}</button>
+          {teamData.map((g, gi) => <button key={gi} aria-pressed={teamFilter.includes(gi)} onClick={() => setTeamFilter([gi])}>{getGroupName(g)}</button>)}
         </div>
         <div className="z-members">
-          {everyone.filter(x => teamFilter === -1 || x.gi === teamFilter).map(x => memberCard(x.m, getGroupName(x.g)))}
+          {everyone.filter(x => teamFilter.length === 0 || teamFilter.includes(x.gi)).map(x => memberCard(x.m, getGroupName(x.g)))}
         </div>
       </div>
     </section>
