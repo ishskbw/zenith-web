@@ -90,10 +90,16 @@ body{background:#fff}
 .z-page-head .z-scenery::after{background:linear-gradient(90deg,rgba(18,11,8,.9) 0%,rgba(18,11,8,.76) 34%,rgba(18,11,8,.2) 72%)}
 .z-hero .z-scenery::before{content:"";position:absolute;inset:0 0 auto;height:230px;z-index:1;background:linear-gradient(180deg,rgba(18,11,8,.84),rgba(18,11,8,.5) 45%,rgba(18,11,8,0))}
 .z-hero-in{display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(560px,calc(100svh - 44px),980px);padding-top:140px;padding-bottom:clamp(48px,5vw,76px)}
-.z-site .z-hero h1{color:#fff;font-size:clamp(46px,6.9vw,104px);line-height:1.12;letter-spacing:-.045em;font-weight:700}
-.z-site .z-hero h1:lang(en){letter-spacing:-.035em;font-size:clamp(42px,6.2vw,92px)}
-.z-hero-def{max-width:30em;margin-top:28px;font-size:clamp(17px,1.4vw,20px);line-height:1.65}
-.z-hero-def b{font-family:var(--display);font-weight:400;font-size:1.25em;color:#fff;margin-right:.55em}
+.z-hero-eyebrow{display:flex;align-items:center;gap:14px;margin-bottom:24px;font-size:14px;font-weight:500;letter-spacing:.13em;line-height:1.4;color:rgba(255,255,255,.86)}
+.z-hero-eyebrow i{width:1px;height:13px;background:rgba(255,255,255,.5)}
+/* 두 문구를 같은 칸에 겹쳐 두어 바뀔 때 아래 배치가 움직이지 않는다 */
+.z-hero-lines{display:grid}
+.z-hero-lines>div{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s .7s}
+.z-hero-lines>.on{opacity:1;visibility:visible;transition:opacity 1s ease .6s,visibility 0s .6s}
+.z-site .z-hero-head{font-family:'Pretendard Variable',Pretendard,sans-serif;font-size:clamp(44px,5.9vw,92px);line-height:1.1;letter-spacing:-.035em;font-weight:600;color:#fff}
+.z-hero-sub{margin-top:28px;font-size:clamp(18px,1.6vw,24px);font-weight:500;line-height:1.6;letter-spacing:-.015em;text-wrap:balance}
+.z-site .z-hero-pause{position:absolute;right:max(clamp(20px,4.5vw,64px),calc(50% - 616px));bottom:clamp(48px,5vw,76px);width:44px;height:44px;display:grid;place-items:center;color:rgba(255,255,255,.72)}
+.z-site .z-hero-pause:hover{color:#fff}
 .z-hero-cta{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin-top:32px;color:#fff}
 .z-hero :focus-visible{outline-color:#fff}
 
@@ -330,9 +336,10 @@ textarea.z-input{resize:vertical}
   .z-page-head .z-scenery::after{background:rgba(18,11,8,.68)}
   .z-hero{margin-top:-69px}
   .z-hero-in{min-height:min(calc(100svh - 28px),760px);padding-top:min(94vw,390px);padding-bottom:64px}
-  .z-site .z-hero h1{font-size:12vw}
-  .z-site .z-hero h1:lang(en){font-size:9.4vw}
-  .z-hero-def b{display:block;margin-bottom:2px}
+  .z-hero-eyebrow{gap:10px;margin-bottom:16px;font-size:11.5px;letter-spacing:.1em}
+  .z-site .z-hero-head{font-size:8.9vw;line-height:1.16}
+  .z-hero-sub{margin-top:18px;font-size:clamp(16px,4.5vw,18px)}
+  .z-site .z-hero-pause{right:10px;bottom:12px}
   .z-area{grid-template-columns:minmax(0,1fr);gap:14px}
   .z-post{grid-template-columns:1fr auto;padding:26px 0}
   .z-post>div{grid-column:1/-1;grid-row:1}

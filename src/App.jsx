@@ -564,6 +564,66 @@ const Scenery = ({ large, small }) => (
   </picture>
 );
 
+// 첫 화면 문구: 두 문구를 번갈아 보여 준다. 영문은 모든 언어에서 같고 아래 한 줄만 언어별로 바뀐다.
+const HERO_LINES = [
+  {
+    head: ["Beyond Protection,", "Toward Greater Value."],
+    ko: "권리의 보호를 넘어, 더 큰 가치를 향합니다.",
+    en: "We secure your rights, then help you make more of them.",
+    ja: "権利の保護を超えて、より大きな価値へ。",
+    zh: "超越权利保护，迈向更大价值。",
+  },
+  {
+    head: ["Elevating Innovation.", "Maximizing Value."],
+    ko: "혁신의 가치를 한 단계 더 높입니다.",
+    en: "We help your innovation reach its full value.",
+    ja: "イノベーションの価値を、さらに高みへ。",
+    zh: "让创新的价值更上一层楼。",
+  },
+];
+const HERO_INTERVAL = 7000;
+
+function HeroLines({ lang }) {
+  const [shown, setShown] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [still, setStill] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const onChange = () => { setStill(mq.matches); if (mq.matches) setShown(0); };
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+  useEffect(() => {
+    if (paused || still) return;
+    const id = setInterval(() => { if (!document.hidden) setShown((n) => (n + 1) % HERO_LINES.length); }, HERO_INTERVAL);
+    return () => clearInterval(id);
+  }, [paused, still]);
+  const label = paused
+    ? { ko: "문구 전환 다시 시작", en: "Resume changing text", ja: "文言の切り替えを再開", zh: "继续切换文案" }[lang]
+    : { ko: "문구 전환 멈추기", en: "Pause changing text", ja: "文言の切り替えを停止", zh: "暂停切换文案" }[lang];
+  return (
+    <>
+      <p className="z-hero-eyebrow" lang="en"><span>ZENITH PATENT &amp; LAW FIRM</span><i /><span>EST. 2003</span></p>
+      <div className="z-hero-lines">
+        {HERO_LINES.map((line, n) => {
+          const Head = n === 0 ? "h1" : "p";
+          return (
+            <div key={n} className={n === shown ? "on" : ""} aria-hidden={n !== shown}>
+              <Head className="z-hero-head" lang="en">{line.head[0]}<br />{line.head[1]}</Head>
+              <p className="z-hero-sub">{line[lang]}</p>
+            </div>
+          );
+        })}
+      </div>
+      {!still && (
+        <button type="button" className="z-hero-pause" onClick={() => setPaused(!paused)} aria-label={label} title={label}>
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">{paused ? <path d="M2 0l10 6-10 6z" /> : <path d="M1 0h3v12H1zM8 0h3v12H8z" />}</svg>
+        </button>
+      )}
+    </>
+  );
+}
+
 export default function ZenithHub() {
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
@@ -1314,8 +1374,7 @@ export default function ZenithHub() {
       <section className="z-hero">
         <Scenery large={readingLarge} small={readingSmall} />
         <div className="z-wrap z-hero-in">
-          <h1>{L(<>아이디어가<br />자산이 되는 곳</>, <>Where ideas<br />become assets</>, <>アイデアが<br />資産になる場所</>, <>让创意<br />成为资产</>)}</h1>
-          <p className="z-hero-def"><b>Zenith</b>{L("하늘의 가장 높은 점, 천정(天頂)을 뜻합니다.", "The point in the sky directly overhead.", "天頂、空の最も高い点を意味します。", "意为天顶，即天空的最高点。")}</p>
+          <HeroLines lang={lang} />
           <div className="z-hero-cta">
             <button className="z-btn light" onClick={() => setShowEmail(true)}>{contactLabel}</button>
             <a className="z-arrow" href="#services">{L("업무 분야 보기", "See our services", "業務分野を見る", "查看业务领域")}</a>
