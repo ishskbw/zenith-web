@@ -1128,14 +1128,14 @@ export default function ZenithHub() {
       <section className="z-hero">
         <ZenithSky />
         <div className="z-wrap z-hero-in">
-          <h1>{L(<>기술이<br />가장 높이<br />빛나는 곳</>, <>Where your<br />technology<br />shines highest</>, <>技術が、<br />最も高く<br />輝く場所</>, <>让技术<br />在最高处<br />闪耀</>)}</h1>
-          <p className="z-hero-def"><b>Zenith</b>{L("하늘에서 가장 높은 점. 빛과 비전과 열망의 정점을 뜻합니다.", "The highest point in the sky: the peak of light, vision and aspiration.", "空の最も高い点。光とビジョン、志の頂点を意味します。", "天空的最高点，象征光明、远见与志向的巅峰。")}</p>
+          <h1>{L(<>제니스,<br />지식재산의 정점</>, <>Zenith.<br />The high point of IP.</>, <>Zenith、<br />知的財産の頂点</>, <>Zenith，<br />知识产权的顶点</>)}</h1>
+          <p className="z-hero-def"><b>Zenith</b>{L("하늘의 가장 높은 점, 천정(天頂)을 뜻합니다.", "The point in the sky directly overhead.", "天頂、空の最も高い点を意味します。", "意为天顶，即天空的最高点。")}</p>
           <div className="z-hero-cta">
             <button className="z-btn light" onClick={() => setShowEmail(true)}>{contactLabel}</button>
             <a className="z-arrow" href="#services">{L("업무 분야 보기", "See our services", "業務分野を見る", "查看业务领域")}</a>
           </div>
         </div>
-        <p className="z-wrap z-sky-note">{L("서울 하늘의 천정, 직녀성이 가장 높이 뜬 순간", "The sky over Seoul as Vega reaches the zenith", "ソウルの天頂、ベガが最も高く昇る瞬間", "首尔天顶，织女星升至最高的时刻")}</p>
+        <p className="z-wrap z-sky-note">{L("배경: 서울 천정 부근의 별자리", "Background: constellations around the zenith over Seoul", "背景：ソウルの天頂付近の星座", "背景：首尔天顶附近的星座")}</p>
       </section>
 
       <section className="z-sec paper">
