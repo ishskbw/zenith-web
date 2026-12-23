@@ -5,11 +5,13 @@ GET   Authorization: Bearer <Firebase ID 토큰>  → 공고 목록
 GET   Authorization: Bearer <CRON_SECRET>       → 매일 아침 6시(한국 시각) 자동 수집 (vercel.json의 crons)
 POST  {"action": "mine", "id": …}               → 진행 상태·메모·체크 저장
 POST  {"action": "collect"}                     → 지금 수집
+POST  Authorization: Bearer <PC_UPLOAD_KEY>     → 사무소 컴퓨터가 읽은 KAUTM 공고 받기
 
 저장소가 공개되어 있으므로 키는 코드에 적지 않고 Vercel 환경 변수에서 읽는다.
   FIREBASE_SERVICE_ACCOUNT  Firebase 서비스 계정 키(JSON 전체)
   G2B_KEY                   공공데이터포털 나라장터 인증키
   CRON_SECRET               자동 수집용 임의의 긴 문자열
+  PC_UPLOAD_KEY             사무소 컴퓨터의 도구가 만든 업로드용 암호
 수집 코드(api/_grants)는 사무소 컴퓨터의 '사업 관련 모니터링/app'과 같은 파일이다.
 """
 import base64
@@ -20,9 +22,11 @@ import hmac
 import http.server
 import json
 import os
+import re
 import sys
 import threading
 import time
+from contextlib import contextmanager
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -42,6 +46,8 @@ SITE = 'https://www.ipzenith.com/'
 MAX_DOC = 1_000_000                                 # Firestore 문서 하나의 한도(1MiB)보다 조금 작게
 TIME_LIMIT = 170                                    # 이 시간이 지나면 새 묶음을 시작하지 않는다 (함수 한도 300초)
 RUN_LOCK = 300
+PC_SOURCES = ('kautm', 'kautm2')                    # 서버의 접속을 막아 사무소 컴퓨터가 읽어 올리는 게시판
+PC_LATE = 3                                         # 이 일수 넘게 안 올라오면 화면에 알린다
 _token = {'value': None, 'until': 0}
 _busy = threading.Lock()
 
@@ -181,6 +187,11 @@ def save_mine(q, name):
 # ── 화면에 보낼 목록 ─────────────────────────────────────────
 def listing():
     v = s.view(read_db(), read_mine())
+    late = (dt.datetime.now() - dt.timedelta(days=PC_LATE)).isoformat()
+    for x in v['sources']:
+        if x['id'] in PC_SOURCES and not (x.get('ok') and x['at'] >= late):
+            why = f"사무소 컴퓨터가 {x['at'][5:10].replace('-', '/')} 이후 올리지 않음" if x.get('ok') else '사무소 컴퓨터에서 아직 올리지 않음'
+            x.update(ok=False, msg=why, at=x.get('at') or '-')
     for x in v['items']:
         if x['state'] == 'closed' and not x['mine']:      # 지난 공고는 제목과 날짜만 (연간 일정용)
             x['summary'], x['files'], x['checklist'], x['fresh'] = '', [], [], {}
@@ -188,8 +199,9 @@ def listing():
 
 
 # ── 수집 ───────────────────────────────────────────────────
-def run():
-    """오래된 기관부터 묶음으로 수집하고, 묶음마다 저장한다. 남은 게시판 수를 돌려준다."""
+@contextmanager
+def locked():
+    """수집과 업로드가 서로의 저장을 덮지 않게 한 번에 하나만 한다."""
     if not _busy.acquire(blocking=False):
         raise Problem(409, '이미 수집하고 있습니다')
     try:
@@ -199,26 +211,72 @@ def run():
             raise Problem(409, '이미 수집하고 있습니다. 몇 분 뒤 새로고침해 주세요')
         fire('PATCH', 'grantMonitor/run', {'fields': {'at': {'stringValue': str(now)}}})
         try:
-            db = read_db()
-            agencies = {}
-            for x in c.SOURCES:
-                agencies.setdefault(x[1], []).append(x[0])
-            fresh = (dt.datetime.now() - dt.timedelta(minutes=30)).isoformat()
-            src = {i: db['sources'].get(i, {}) for ids in agencies.values() for i in ids}
-            # 못 읽은 곳은 방금 시도했더라도 다시 읽는다
-            at = {a: min((src[i].get('at') or '') if src[i].get('ok') else '' for i in ids) for a, ids in agencies.items()}
-            todo = sorted((a for a in agencies if at[a] < fresh), key=at.get)
-            while todo and time.time() - now < TIME_LIMIT:
-                part, todo = todo[:10], todo[10:]
-                c.save(c.DB, db)
-                c.collect(only=[i for a in part for i in agencies[a]])
-                db = c.load(c.DB, None)
-                write_db(db)
-            return {'ok': True, 'left': sum(len(agencies[a]) for a in todo)}
+            yield now
         finally:
             fire('PATCH', 'grantMonitor/run', {'fields': {'at': {'stringValue': '0'}}})
     finally:
         _busy.release()
+
+
+def run():
+    """오래된 기관부터 묶음으로 수집하고, 묶음마다 저장한다. 남은 게시판 수를 돌려준다."""
+    with locked() as now:
+        db = read_db()
+        agencies = {}
+        for x in c.SOURCES:
+            if x[0] not in PC_SOURCES:
+                agencies.setdefault(x[1], []).append(x[0])
+        fresh = (dt.datetime.now() - dt.timedelta(minutes=30)).isoformat()
+        src = {i: db['sources'].get(i, {}) for ids in agencies.values() for i in ids}
+        # 못 읽은 곳은 방금 시도했더라도 다시 읽는다
+        at = {a: min((src[i].get('at') or '') if src[i].get('ok') else '' for i in ids) for a, ids in agencies.items()}
+        todo = sorted((a for a in agencies if at[a] < fresh), key=at.get)
+        while todo and time.time() - now < TIME_LIMIT:
+            part, todo = todo[:10], todo[10:]
+            c.save(c.DB, db)
+            c.collect(only=[i for a in part for i in agencies[a]])
+            db = c.load(c.DB, None)
+            write_db(db)
+        return {'ok': True, 'left': sum(len(agencies[a]) for a in todo)}
+
+
+TEXT = ('title', 'org', 'agency', 'board', 'summary', 'end_note', 'end_from', 'key')
+DAY = re.compile(r'20\d\d-\d\d-\d\d')
+
+
+def clean(x):
+    """사무소 컴퓨터가 보낸 공고에서 아는 항목만, 알맞은 형식일 때만 받는다."""
+    if x['id'].split(':')[0] not in PC_SOURCES or x['type'] not in s.CHECK or not x['url'].startswith('http://www.kautm.net/'):
+        raise Problem(400, '받을 수 없는 공고입니다')
+    y = {k: str(x.get(k) or '')[:6000 if k == 'summary' else 300] for k in TEXT}
+    y.update(id=x['id'][:80], source=x['id'].split(':')[0], type=x['type'], url=x['url'][:500],
+             closed=bool(x.get('closed')), end_guess=bool(x.get('end_guess')), pool=bool(x.get('pool')), docs_read=True)
+    for k in ('posted', 'end', 'first_seen'):
+        y[k] = x[k] if DAY.fullmatch(str(x.get(k) or '')) else None
+    y['first_seen'] = y['first_seen'] or dt.date.today().isoformat()
+    y['files'] = [{'name': str(f['name'])[:300], 'url': f['url'][:1000]} for f in (x.get('files') or [])[:30]
+                  if str(f.get('url')).startswith(('http://', 'https://'))]
+    return y
+
+
+def receive(q):
+    got = {x['id']: x for x in map(clean, q['items'][:3000])}
+    seen = {x['source'] for x in got.values()}
+    if seen != set(PC_SOURCES):                     # 빈 목록으로 기존 공고를 지우지 않는다
+        raise Problem(400, '게시판 두 곳의 공고가 모두 있어야 합니다')
+    with locked():
+        db = read_db()
+        old = {k: v for k, v in db['items'].items() if v['source'] in PC_SOURCES}
+        for k, v in got.items():
+            if k in old:
+                v['first_seen'] = old[k]['first_seen']
+        db['items'] = {**{k: v for k, v in db['items'].items() if k not in old}, **got}
+        at = dt.datetime.now().isoformat(timespec='seconds')
+        for sid in PC_SOURCES:
+            ids = [k for k, v in got.items() if v['source'] == sid]
+            db['sources'][sid] = dict(ok=True, count=len(ids), new=sum(k not in old for k in ids), at=at, msg='')
+        write_db(db)
+    return {'ok': True, 'count': len(got), 'new': sum(k not in old for k in got)}
 
 
 class handler(http.server.BaseHTTPRequestHandler):
@@ -265,6 +323,9 @@ class handler(http.server.BaseHTTPRequestHandler):
 
     def do_POST(self):
         def work(t):
+            key = os.environ.get('PC_UPLOAD_KEY') or ''
+            if len(key) >= 32 and hmac.compare_digest(t.encode(), key.encode()):      # 이 암호로는 KAUTM 올리기만 된다
+                return receive(json.loads(self.rfile.read(min(int(self.headers.get('Content-Length') or 0), 4_000_000))))
             name = staff(t)
             q = json.loads(self.rfile.read(min(int(self.headers.get('Content-Length') or 0), 100_000)) or b'{}')
             if q.get('action') == 'mine':

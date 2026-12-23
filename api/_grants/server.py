@@ -112,7 +112,7 @@ def view(db=None, mine=None):
         x.pop('detailed', None)
         out.append(x)
     srcs = [dict(id=s[0], agency=s[1], board=s[2], **db['sources'].get(s[0], {})) for s in c.SOURCES]
-    return dict(items=out, sources=srcs, collected_at=db.get('collected_at'), today=today.isoformat(), states=STATES,
+    return dict(push=dict(c.load(os.path.join(c.DATA, 'push_status.json'), {}), key=bool(c.load(c.SETTINGS, {}).get('push_key'))), items=out, sources=srcs, collected_at=db.get('collected_at'), today=today.isoformat(), states=STATES,
                 has_key=bool(c.g2b_key()), programs=c.load(os.path.join(HERE, 'programs.json'), []))
 
 
@@ -326,6 +326,11 @@ class H(http.server.BaseHTTPRequestHandler):
             s['g2b_key'] = str(q.get('key', '')).strip()[:300]
             c.save(c.SETTINGS, s)
             return {'ok': True}
+        if p == '/api/pushkey':         # 홈페이지로 KAUTM 공고를 보낼 때 쓰는 암호를 새로 만든다
+            s = c.load(c.SETTINGS, {})
+            s['push_key'] = secrets.token_hex(32)
+            c.save(c.SETTINGS, s)
+            return {'key': s['push_key']}
         raise ValueError('없는 기능')
 
 

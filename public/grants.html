@@ -146,7 +146,7 @@ reg(){const gs=[...new Set(D.programs.map(p=>p.group))];
    r.length>0&&el('ul',{},r.map(x=>el('li',{},link(x.url,x.title),el('span',{class:'meta'},' '+(x.posted||''))))))})])]},
 client(){const xs=D.items.filter(x=>x.type==='client'&&stateOf(x)!=='closed'&&x.mine.state!=='제외'&&hit(x)).sort((a,b)=>stateOf(a)===stateOf(b)?(stateOf(a)==='open'?byEnd(a,b):byNew(a,b)):stateOf(a)==='open'?-1:1);
  return[el('p',{class:'lead'},'기업이 신청하는 특허·상표 지원사업입니다. 고객사에 알려 출원 수임으로 이어갈 때 활용하세요.'),bar(),list(xs,'없습니다.')]},
-set(){return[el('p',{class:'lead'},'매일 아침 6시쯤 자동으로 모읍니다. 읽지 못한 기관은 직접 확인해 주세요.'),el('table',{},el('tr',{},['기관','게시판','결과','시각'].map(h=>el('th',{},h))),D.sources.map(s=>el('tr',{},el('td',{},s.agency),el('td',{},s.board),el('td',{},s.ok?s.count+'건':s.skipped?'인증키 필요':s.msg?'읽지 못함: '+s.msg:'아직 수집 안 함'),el('td',{},(s.at||'').replace('T',' ')))))]}
+set(){return[el('p',{class:'lead'},'매일 아침 6시쯤 자동으로 모읍니다. 한국대학기술이전협회(KAUTM)는 서버 접속을 막고 있어 사무소 컴퓨터가 하루 한 번 읽어 올립니다. 읽지 못한 기관은 직접 확인해 주세요.'),el('table',{},el('tr',{},['기관','게시판','결과','시각'].map(h=>el('th',{},h))),D.sources.map(s=>el('tr',{},el('td',{},s.agency),el('td',{},s.board),el('td',{},s.ok?s.count+'건':s.skipped?'인증키 필요':s.msg?'읽지 못함: '+s.msg:'아직 수집 안 함'),el('td',{},(s.at||'').replace('T',' ')))))]}
 };
 function draw(){const y=scrollY;
  $('#tabs').replaceChildren(...TABS.map(([k,n])=>el('button',{role:'tab','aria-selected':String(tab===k),onclick:()=>{tab=k;type='';q='';open=null;limit=60;draw();scrollTo(0,0)}},n)));
