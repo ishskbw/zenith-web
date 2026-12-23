@@ -766,6 +766,7 @@ export default function ZenithHub() {
   const [emailSent, setEmailSent] = useState(false);
   const [emailFrom, setEmailFrom] = useState("");
   const [emailCopied, setEmailCopied] = useState(false);
+  const [emailCode, setEmailCode] = useState(""); // short failure code, no personal data
   const [emailTrap, setEmailTrap] = useState("");
   const [emailState, setEmailState] = useState(""); // "", sending, invalid, busy, failed
   const inputRef = useRef();
@@ -1009,11 +1010,15 @@ export default function ZenithHub() {
       });
       // Anything that is not our own JSON answer counts as a failure
       const data = await res.json().catch(() => ({}));
-      if (data.ok !== true) return setEmailState({ invalid: "invalid", too_many: "busy" }[data.error] || "failed");
+      if (data.ok !== true) {
+        setEmailCode(data.code || (typeof data.error === "string" ? data.error : `HTTP-${res.status}`));
+        return setEmailState({ invalid: "invalid", too_many: "busy" }[data.error] || "failed");
+      }
       setEmailState("");
       setEmailFrom(""); setEmailSubject(""); setEmailBody("");
       setEmailSent("done");
     } catch {
+      setEmailCode("NETWORK");
       setEmailState("failed");
     }
   };
@@ -1203,6 +1208,7 @@ export default function ZenithHub() {
       {emailState === "failed" && (
         <div className="z-mail-fallback" role="alert">
           <p className="z-msg err">{L("문의를 보내지 못했습니다. 아래에서 메일 서비스를 고르면 작성한 내용이 그대로 열립니다. 02-888-3066으로 전화하셔도 됩니다.", "We could not send your inquiry. Choose a mail service below to open your message there, or call +82-2-888-3066.", "送信できませんでした。下のメールサービスを選ぶと入力内容がそのまま開きます。お電話（+82-2-888-3066）でも承ります。", "发送失败。请在下方选择邮件服务，已填写的内容将自动打开，也可致电 +82-2-888-3066。")}</p>
+          <p className="z-field-note">{L("오류 코드", "Error code", "エラーコード", "错误代码")}: {emailCode}</p>
           <div className="z-mail-btns">
             <button type="button" className="z-btn" onClick={() => openWith("gmail")} disabled={!canSend}>Gmail</button>
             <button type="button" className="z-btn" onClick={() => openWith("outlook")} disabled={!canSend}>Outlook</button>

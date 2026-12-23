@@ -89,7 +89,8 @@ module.exports = async function handler(req, res) {
     return res.status(200).json({ ok: true });
   } catch (e) {
     // Never log the visitor's message or address.
-    console.error("inquiry mail failed", e.code, e.responseCode);
-    return res.status(502).json({ ok: false, error: "send_failed" });
+    const code = [e.code, e.responseCode].filter(Boolean).join("-") || "UNKNOWN";
+    console.error("inquiry mail failed", code, e.command || "", process.env.VERCEL_REGION || "");
+    return res.status(502).json({ ok: false, error: "send_failed", code });
   }
 };
