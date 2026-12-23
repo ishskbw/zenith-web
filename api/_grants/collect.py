@@ -778,6 +778,9 @@ def doc_ends(s, posted):
 
     spans, single = [], []
     for m in LABEL.finditer(s):
+        # 일정표에서 '12.18까지 … 접수 마감' 다음 칸의 날짜(결과 통보 등)를 마감일로 읽지 않는다
+        if not re.search('[:：]', m[0]) and ONE.search(s[max(0, m.start() - 50):m.start()]):
+            continue
         seg = s[m.end():m.end() + 70]
         r = RANGE.match(seg)
         if r:       # '접수 기간: 시작 ~ 끝'. 시작일이 공고일 무렵이어야 접수 기간으로 본다

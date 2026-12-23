@@ -6,7 +6,7 @@
   "functions": {
     "api/grants.py": {
       "maxDuration": 300,
-      "excludeFiles": "{public/**,build/**,node_modules/**,src/photos/**}"
+      "excludeFiles": "{public/**,build/**,node_modules/**,**/node_modules/**,.git/**,src/photos/**}"
     }
   },
   "crons": [
