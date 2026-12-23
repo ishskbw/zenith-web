@@ -56,8 +56,8 @@ body{background:#fff}
 .z-site .z-lang button[aria-pressed=true]{color:var(--ink);font-weight:700}
 .z-site .z-burger{display:none;width:48px;height:48px;margin-right:-11px;place-items:center;color:var(--ink)}
 .z-staffbar{background:var(--ink);color:#d8d1d0;font-size:14px}
-.z-staff{display:flex;justify-content:flex-end;gap:22px;align-items:center;min-height:40px;white-space:nowrap;overflow-x:auto}
-.z-staff span{color:#fff;font-weight:600}
+.z-staff{display:flex;gap:22px;align-items:center;min-height:40px;white-space:nowrap;overflow-x:auto}
+.z-staff span{color:#fff;font-weight:600;margin-left:auto}
 .z-staff a:hover,.z-site .z-staff button:hover{color:#fff}
 .z-menu{position:fixed;inset:0;z-index:60;background:var(--wine);color:#fff;display:flex;flex-direction:column;padding:16px 20px 32px;overflow-y:auto}
 .z-site .z-menu-x{align-self:flex-end;width:48px;height:48px;display:grid;place-items:center;margin-right:-11px}
@@ -80,7 +80,6 @@ body{background:#fff}
 /* 첫 화면과 사진 */
 .z-hero,.z-page-head,.z-footer{position:relative;overflow:hidden;isolation:isolate}
 .z-hero{margin-top:-85px}
-.z-site.signed .z-hero{margin-top:0}
 .z-hero,.z-page-head{color:#fff}
 .z-hero,.z-page-head{background:#1f1510}
 .z-scenery{position:absolute;inset:0;z-index:-1}
@@ -314,6 +313,8 @@ textarea.z-input{resize:vertical}
   .z-header .z-nav,.z-header .z-lang,.z-header .z-btn{display:none}
   .z-site .z-burger{display:grid}
   .z-header-in{min-height:68px}
+  .z-staffbar{font-size:13px}
+  .z-staff{gap:14px}
   .z-logo b{font-size:28px}
   .z-logo span{font-size:10.5px}
   .z-logo:lang(ko) span{font-size:12px;margin-top:4px}
