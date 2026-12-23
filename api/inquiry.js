@@ -3,6 +3,8 @@
 //   INQUIRY_SMTP_USER  보내는 메일 주소
 //   INQUIRY_SMTP_PASS  그 메일의 비밀번호
 //   INQUIRY_SMTP_HOST, INQUIRY_SMTP_PORT  생략하면 하이웍스
+// 하이웍스에서 그 계정의 메일 > 환경설정 > 기본 설정의 POP3/SMTP가 "사용함"이어야 한다.
+// 환경 변수를 바꾸면 다시 배포해야 적용된다. 메일은 서울(icn1)에서 보낸다 (vercel.json).
 const nodemailer = require("nodemailer");
 
 const TO = ["zenith@ipzenith.com", "bwkong@ipzenith.com"];
