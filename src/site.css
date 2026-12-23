@@ -232,6 +232,8 @@ textarea.z-input{resize:vertical}
 .z-modal.mid{max-width:540px}
 .z-modal h2{font-size:28px;padding-right:40px}
 .z-modal-lead{font-size:16px;margin:8px 0 28px;overflow-wrap:anywhere}
+.z-trap{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.z-mail-fallback{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
 .z-modal-done{padding:40px 0;text-align:center;font-size:19px;font-weight:600;color:var(--ink)}
 .z-site .z-modal-x{position:absolute;top:12px;right:12px;width:44px;height:44px;display:grid;place-items:center;z-index:2;color:var(--ink)}
 .z-site .z-link{display:block;margin:12px auto 0;min-height:44px;font-size:15px;color:var(--mute);text-decoration:underline;text-underline-offset:3px}

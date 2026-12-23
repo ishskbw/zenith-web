@@ -648,6 +648,8 @@ export default function ZenithHub() {
   const [emailSent, setEmailSent] = useState(false);
   const [emailFrom, setEmailFrom] = useState("");
   const [emailCopied, setEmailCopied] = useState(false);
+  const [emailTrap, setEmailTrap] = useState("");
+  const [emailState, setEmailState] = useState(""); // "", sending, invalid, busy, failed
   const inputRef = useRef();
   const t = i18n[lang];
   const isAdmin = account && account.role === "admin";
@@ -870,13 +872,33 @@ export default function ZenithHub() {
     if (type === "gmail") window.open(`https://mail.google.com/mail/?view=cm&to=${to}&su=${subj}&body=${body}`, "_blank");
     else if (type === "outlook") window.open(`https://outlook.live.com/mail/0/deeplink/compose?to=${to.replace(",",";")}&subject=${subj}&body=${body}`, "_blank");
     else window.location.href = `mailto:${to}?subject=${subj}&body=${body}`;
-    setEmailSent(true);
+    setEmailSent("opened");
+  };
+  const sendInquiry = async (e) => {
+    e.preventDefault();
+    if (emailState === "sending") return;
+    setEmailState("sending");
+    try {
+      const res = await fetch("/api/inquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ from: emailFrom, subject: emailSubject, message: emailBody, website: emailTrap }),
+      });
+      // Anything that is not our own JSON answer counts as a failure
+      const data = await res.json().catch(() => ({}));
+      if (data.ok !== true) return setEmailState({ invalid: "invalid", too_many: "busy" }[data.error] || "failed");
+      setEmailState("");
+      setEmailFrom(""); setEmailSubject(""); setEmailBody("");
+      setEmailSent("done");
+    } catch {
+      setEmailState("failed");
+    }
   };
   const copyEmail = () => {
     const text = `To: zenith@ipzenith.com, bwkong@ipzenith.com\nFrom: ${emailFrom}\nSubject: ${emailSubject}\n\n${emailBody}`;
     navigator.clipboard.writeText(text).then(() => { setEmailCopied(true); setTimeout(() => setEmailCopied(false), 2000); });
   };
-  const canSend = emailSubject.trim() && emailFrom.trim();
+  const canSend = emailSubject.trim() && emailFrom.trim() && emailBody.trim();
   // Pick the copy for the current language
   const L = (ko, en, ja, zh) => ({ ko, en, ja, zh }[lang]);
 
@@ -914,7 +936,7 @@ export default function ZenithHub() {
   const closeLogin = () => { setShowLogin(false); setLoginErr(""); };
   const closeReset = () => { setShowReset(false); setResetMsg({ type: "", text: "" }); };
   const closeChangePw = () => { setShowChangePw(false); setCurPw(""); setNewPw(""); setNewPw2(""); setPwMsg({ type: "", text: "" }); };
-  const closeEmail = () => { setShowEmail(false); setEmailSent(false); };
+  const closeEmail = () => { setShowEmail(false); setEmailSent(false); setEmailState((s) => (s === "sending" ? s : "")); };
   const anyOverlay = !!(showLogin || showReset || showChangePw || showEmail || selMember || menuOpen);
   useEffect(() => {
     if (!anyOverlay) return;
@@ -1020,7 +1042,13 @@ export default function ZenithHub() {
     </>
   ));
 
-  const emailModal = showEmail && modal(contactLabel, closeEmail, "mid", emailSent ? (
+  const emailModal = showEmail && modal(contactLabel, closeEmail, "mid", emailSent === "done" ? (
+    <>
+      <h2>{L("문의가 접수되었습니다", "Your inquiry has been sent", "お問い合わせを受け付けました", "您的咨询已发送")}</h2>
+      <p className="z-mail-next" role="status">{L("입력하신 이메일로 답변드리겠습니다.", "We will reply to the email address you entered.", "ご入力いただいたメールアドレスにご返信いたします。", "我们将回复至您填写的邮箱。")}</p>
+      <button className="z-btn wide" onClick={closeEmail}>{L("닫기", "Close", "閉じる", "关闭")}</button>
+    </>
+  ) : emailSent ? (
     <>
       <h2>{L("메일 작성 창을 열었습니다", "Your draft is open", "メール作成画面を開きました", "已打开邮件撰写窗口")}</h2>
       <p className="z-mail-next">{L("아직 접수된 것은 아닙니다. 열린 창에서 보내기를 눌러야 문의가 전달됩니다.", "Your inquiry has not been sent yet. Please press Send in the window that opened.", "まだ送信されていません。開いた画面で送信ボタンを押してください。", "邮件尚未发送。请在打开的窗口中点击发送。")}</p>
@@ -1029,26 +1057,34 @@ export default function ZenithHub() {
       <button className="z-btn ghost wide" onClick={() => setEmailSent(false)}>{L("다시 작성하기", "Back to the form", "入力画面に戻る", "返回填写")}</button>
     </>
   ) : (
-    <>
+    <form onSubmit={sendInquiry}>
       <h2>{contactLabel}</h2>
       <p className="z-modal-lead">{L("받는 사람", "To", "宛先", "收件人")}: zenith@ipzenith.com, bwkong@ipzenith.com</p>
       <label className="z-field"><span>{L("보내는 분 이메일", "Your email", "お客様のメールアドレス", "您的邮箱")} *</span>
-        <input className="z-input" type="email" autoComplete="email" value={emailFrom} onChange={(e) => setEmailFrom(e.target.value)} placeholder="your@email.com" />
+        <input className="z-input" type="email" autoComplete="email" required maxLength={200} value={emailFrom} onChange={(e) => setEmailFrom(e.target.value)} placeholder="your@email.com" />
       </label>
       <label className="z-field"><span>{L("제목", "Subject", "件名", "主题")} *</span>
-        <input className="z-input" value={emailSubject} onChange={(e) => setEmailSubject(e.target.value)} placeholder={L("제목을 입력하세요", "Enter subject", "件名を入力", "请输入主题")} />
+        <input className="z-input" required maxLength={200} value={emailSubject} onChange={(e) => setEmailSubject(e.target.value)} placeholder={L("제목을 입력하세요", "Enter subject", "件名を入力", "请输入主题")} />
       </label>
-      <label className="z-field"><span>{L("내용", "Message", "本文", "内容")}</span>
-        <textarea className="z-input" value={emailBody} onChange={(e) => setEmailBody(e.target.value)} rows={5} placeholder={L("내용을 입력하세요", "Write your message...", "メッセージを入力", "请输入内容")} />
+      <label className="z-field"><span>{L("내용", "Message", "本文", "内容")} *</span>
+        <textarea className="z-input" required maxLength={10000} value={emailBody} onChange={(e) => setEmailBody(e.target.value)} rows={5} placeholder={L("내용을 입력하세요", "Write your message...", "メッセージを入力", "请输入内容")} />
       </label>
-      <p className="z-field-note">{L("사용하시는 메일 서비스를 선택하면 작성한 내용이 그대로 열립니다.", "Choose your mail service and your message opens ready to send.", "ご利用のメールサービスを選ぶと、入力内容がそのまま開きます。", "选择您使用的邮件服务，已填写的内容将自动打开。")}</p>
-      <div className="z-mail-btns">
-        <button className="z-btn" onClick={() => openWith("gmail")} disabled={!canSend}>Gmail</button>
-        <button className="z-btn" onClick={() => openWith("outlook")} disabled={!canSend}>Outlook</button>
-        <button className="z-btn" onClick={() => openWith("default")} disabled={!canSend}>{L("기타", "Other", "その他", "其他")}</button>
-      </div>
-      <button className="z-btn ghost wide" onClick={copyEmail} disabled={!canSend}>{emailCopied ? L("복사 완료", "Copied", "コピー完了", "已复制") : L("내용 복사하기", "Copy content", "内容をコピー", "复制内容")}</button>
-    </>
+      <input className="z-trap" tabIndex={-1} autoComplete="off" aria-hidden="true" name="website" value={emailTrap} onChange={(e) => setEmailTrap(e.target.value)} />
+      {emailState === "invalid" && <p className="z-msg err" role="alert">{L("이메일 주소와 입력 내용을 확인해 주세요.", "Please check your email address and message.", "メールアドレスと入力内容をご確認ください。", "请检查邮箱地址和填写内容。")}</p>}
+      {emailState === "busy" && <p className="z-msg err" role="alert">{L("짧은 시간에 여러 번 보내셨습니다. 잠시 후 다시 시도해 주세요.", "Too many inquiries in a short time. Please try again later.", "短時間に複数回送信されました。しばらくしてから再度お試しください。", "短时间内发送次数过多，请稍后再试。")}</p>}
+      <button type="submit" className="z-btn wide" disabled={!canSend || emailState === "sending"}>{emailState === "sending" ? L("보내는 중", "Sending", "送信中", "发送中") : L("보내기", "Send", "送信する", "发送")}</button>
+      {emailState === "failed" && (
+        <div className="z-mail-fallback" role="alert">
+          <p className="z-msg err">{L("문의를 보내지 못했습니다. 아래에서 메일 서비스를 고르면 작성한 내용이 그대로 열립니다. 02-888-3066으로 전화하셔도 됩니다.", "We could not send your inquiry. Choose a mail service below to open your message there, or call +82-2-888-3066.", "送信できませんでした。下のメールサービスを選ぶと入力内容がそのまま開きます。お電話（+82-2-888-3066）でも承ります。", "发送失败。请在下方选择邮件服务，已填写的内容将自动打开，也可致电 +82-2-888-3066。")}</p>
+          <div className="z-mail-btns">
+            <button type="button" className="z-btn" onClick={() => openWith("gmail")} disabled={!canSend}>Gmail</button>
+            <button type="button" className="z-btn" onClick={() => openWith("outlook")} disabled={!canSend}>Outlook</button>
+            <button type="button" className="z-btn" onClick={() => openWith("default")} disabled={!canSend}>{L("기타", "Other", "その他", "其他")}</button>
+          </div>
+          <button type="button" className="z-btn ghost wide" onClick={copyEmail} disabled={!canSend}>{emailCopied ? L("복사 완료", "Copied", "コピー完了", "已复制") : L("내용 복사하기", "Copy content", "内容をコピー", "复制内容")}</button>
+        </div>
+      )}
+    </form>
   ));
 
   const memberModal = selMember && modal(getName(selMember), () => setSelMember(null), "profile", (
