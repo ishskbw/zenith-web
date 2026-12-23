@@ -3,7 +3,9 @@ import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "./site.css";
 import libraryLarge from "./photos/library.jpg";
 import librarySmall from "./photos/library-sm.jpg";
-import reviewPhoto from "./photos/review.jpg";
+import readingLarge from "./photos/reading.jpg";
+import readingSmall from "./photos/reading-sm.jpg";
+import shelvesPhoto from "./photos/shelves.jpg";
 import booksPhoto from "./photos/books.jpg";
 import booksWide from "./photos/books-wide.jpg";
 import photo1 from "./photos/kong-byungwook.jpg";
@@ -441,7 +443,7 @@ const matchInsight = (list, pid) => list.find(x => insightSlug(x) === pid || x.i
 // Sources and licences of every background photo are listed in src/photos/CREDITS.md
 const Scenery = ({ large, small }) => (
   <picture className="z-scenery">
-    <source media="(max-width: 720px)" srcSet={small} />
+    <source media="(max-width: 900px)" srcSet={small} />
     <img src={large} alt="" />
   </picture>
 );
@@ -1142,7 +1144,7 @@ export default function ZenithHub() {
   const aboutPage = tab === "about" && (
     <>
       <section className="z-hero">
-        <Scenery large={libraryLarge} small={librarySmall} />
+        <Scenery large={readingLarge} small={readingSmall} />
         <div className="z-wrap z-hero-in">
           <h1>{L(<>제니스,<br />지식재산의 정점</>, <>Zenith.<br />The high point of IP.</>, <>Zenith、<br />知的財産の頂点</>, <>Zenith，<br />知识产权的顶点</>)}</h1>
           <p className="z-hero-def"><b>Zenith</b>{L("하늘의 가장 높은 점, 천정(天頂)을 뜻합니다.", "The point in the sky directly overhead.", "天頂、空の最も高い点を意味します。", "意为天顶，即天空的最高点。")}</p>
@@ -1193,7 +1195,7 @@ export default function ZenithHub() {
       </section>
 
       <section className="z-split">
-        <img src={reviewPhoto} alt="" loading="lazy" />
+        <img src={shelvesPhoto} alt="" loading="lazy" />
         <div className="z-split-text">
           <div className="z-cred-head">
             <h2>{L("정부가 심사를 맡기는 전문성", "Credentials the government trusts", "政府が審査を任せる専門性", "政府所委托的专业资质")}</h2>

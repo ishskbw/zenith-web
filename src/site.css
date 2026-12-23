@@ -85,6 +85,7 @@ body{background:#fff}
 .z-scenery{position:absolute;inset:0;z-index:-1}
 .z-scenery img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;display:block}
 .z-scenery::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,11,8,.86) 0%,rgba(18,11,8,.7) 34%,rgba(18,11,8,.18) 68%,rgba(18,11,8,.06) 100%)}
+.z-hero .z-scenery img{object-position:100% 60%}
 .z-page-head .z-scenery img{object-position:50% 14%}
 .z-page-head .z-scenery::after{background:linear-gradient(90deg,rgba(18,11,8,.9) 0%,rgba(18,11,8,.76) 34%,rgba(18,11,8,.2) 72%)}
 .z-hero .z-scenery::before{content:"";position:absolute;inset:0 0 auto;height:230px;z-index:1;background:linear-gradient(180deg,rgba(18,11,8,.84),rgba(18,11,8,.5) 45%,rgba(18,11,8,0))}
@@ -279,6 +280,7 @@ textarea.z-input{resize:vertical}
   .z-foot-id{grid-column:1/-1;text-align:left}
 }
 @media (max-width:900px){
+  .z-hero .z-scenery img{object-position:50% 40%}
   .z-intro,.z-services,.z-split{grid-template-columns:minmax(0,1fr)}
   .z-services-head{position:static}
   .z-services-head img{aspect-ratio:16/10;max-height:none;min-height:0}
