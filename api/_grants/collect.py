@@ -537,6 +537,21 @@ def kpaa(w, pages):
             yield item(m[1], m[3], 'https://www.kpaa.or.kr/guest/bbs/viewForm.do?th0006MngNo=1', posted=d[-1] if d else None)
 
 
+def kpaa_office(w, pages):
+    """대한변리사회 구인정보 > 전담 사무소. 대학·기업이 전담 특허사무소를 모집하는 게시판"""
+    base = 'https://www.kpaa.or.kr/kpaa/info/'
+    for p in range(1, pages + 1):
+        for r in rows(w.get(f'{base}dpoList.do?pageIndex={p}')):
+            m = re.search(r"fnGoView\('(\d+)'\).*?class=\"text-truncate\">(.*?)</a>", r, re.S)
+            if m:
+                d = dates(r)
+                who = re.match(r'\s*\[([^\]]+)\]', text(m[2]))
+                dept = re.search(r'icon-bbs-dept"></i>(.*?)</span>', r, re.S)
+                dept = text(dept[1]) if dept else ''
+                yield item(m[1], m[2], f'{base}dpoView.do?th0902MngNo={m[1]}', posted=d[-1] if d else None,
+                           org=who[1].strip() if who else '' if dept == '회원지원실' else dept)
+
+
 G2B_WORDS = ['특허', '지식재산', '산업재산', '지재권', '선행기술', '상표', '기술가치평가', '기술이전', '기술사업화', 'IP-R&D', 'IP 컨설팅', 'FTO']
 G2B_LAW = ['4501', '4502']       # 참가 자격 업종이 '변리사업'인 입찰. 제목에 특허가 없어도 찾는다
 
@@ -645,6 +660,7 @@ SOURCES = [
     ('kautm', '한국대학기술이전협회(KAUTM)', '대학·연구소 소식', kautm('tlo_news'), 25, True),
     ('kautm2', '한국대학기술이전협회(KAUTM)', '협회 소식', kautm('kautm'), 3, True),
     ('kpaa', '대한변리사회', '공지사항', kpaa, 1, True),
+    ('kpaa_dpo', '대한변리사회', '전담 사무소', kpaa_office, 4, True),
     ('g2b', '나라장터', '용역 입찰', g2b, 8, False),
     ('khidi1108', '한국보건산업진흥원', '사업공고', linkid('https://www.khidi.or.kr', 'MENU01108'), 5, False),
     ('khidi101', '한국보건산업진흥원', '입찰정보', linkid('https://www.khidi.or.kr', 'MENU00101'), 5, False),
@@ -927,6 +943,8 @@ def kind_of(it, src_ip):
     k = FORCE.get(it['id']) or classify(it['title'], src_ip, it['board'])
     if it.get('law') and k not in DIRECT and not re.search(r'수의\s*시담|사전\s*규격', it['title']):
         return 'bid'                                    # 변리사업 업종을 요구하는 입찰은 제목과 상관없이 보여준다
+    if it['source'] == 'kpaa_dpo' and k != 'firm' and not NO.search(it['title']):
+        return 'firm'                                   # 전담 사무소만 모집하는 게시판
     return k
 
 
