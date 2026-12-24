@@ -138,6 +138,31 @@ def kista(bbs):
     return run
 
 
+def ippro(w, pages):
+    """KISTA IP통합지원포털의 협력기관 공고. 대표 홈페이지에 없는 후보군(풀)·연계 과제 모집도 올라온다."""
+    base = 'https://biz.kista.re.kr/ippro/com/iprndMain/selectBusinessAnnounce'
+    for p in range(1, pages + 1):
+        for r in rows(w.get(f'{base}List.do?bbsType=ac&pageIndex={p}')):
+            m = re.search(r"view\('(\d+)','(\d+)'\);?\"?>(.*?)</a>", r, re.S)
+            if m:
+                d = dates(text(r[m.end():]))
+                yield item(f'{m[1]}-{m[2]}', m[3], f'{base}View.do?annYy={m[1]}&annId={m[2]}&bbsType=ac',
+                           posted=d[0] if d else None, start=d[0] if d else None, end=d[-1] if d else None)
+
+
+def nst(w, pages):
+    """국가과학기술연구회 사업공고 (융합연구 권리·사업화 지원 수행기관 등)"""
+    base = 'https://www.nst.re.kr/www/selectBbsNtt'
+    for p in range(1, pages + 1):
+        for r in rows(w.get(f'{base}List.do?bbsNo=14&key=55&pageIndex={p}')):
+            m = re.search(r'nttNo=(\d+)[^>]*>(.*?)</a>', r, re.S)
+            if m:
+                d = dates(text(r[m.end():]))
+                title = re.sub(r'^(종료|진행중?|접수중?|예정)\s+|\s*(여러개의 )?파일 첨부$', '', text(m[2]))
+                yield item(m[1], title, f'{base}View.do?key=55&bbsNo=14&nttNo={m[1]}', posted=d[0] if d else None,
+                           start=d[0] if len(d) > 1 else None, end=d[-1] if len(d) > 1 else None, closed='종료' in text(r)[:14])
+
+
 def koipa(menu):
     def run(w, pages):
         t = w.get(f'https://www.koipa.re.kr/home/board/brdList.do?menu_cd={menu}')
@@ -643,6 +668,7 @@ SOURCES = [
     ('kista382', '한국특허전략개발원', '사업공고', kista(382), 10, True),
     ('kista442', '한국특허전략개발원', '입찰공고', kista(442), 5, True),
     ('kista532', '한국특허전략개발원', '공지사항', kista(532), 3, True),
+    ('ippro', '한국특허전략개발원', '포털 협력기관 공고', ippro, 6, True),
     ('koipa41', '한국지식재산보호원', '사업공고', koipa('000041'), 1, True),
     ('koipa42', '한국지식재산보호원', '입찰공고', koipa('000042'), 1, True),
     ('koipa45', '한국지식재산보호원', '공지사항', koipa('000045'), 1, True),
@@ -669,6 +695,7 @@ SOURCES = [
     ('compa', '과학기술사업화진흥원', '공고', compa, 1, False),
     ('kiat90', '한국산업기술진흥원(KIAT)', '사업공고', kiat(90), 8, False),
     ('kiat77', '한국산업기술진흥원(KIAT)', '입찰공고', kiat(77), 4, False),
+    ('nst', '국가과학기술연구회(NST)', '사업공고', nst, 30, False),
     ('ibs', '기초과학연구원(IBS)', '입찰공고', ibs, 1, False),
     ('kbsi', '한국기초과학지원연구원(KBSI)', '입찰공고', kbsi, 1, False),
     ('ev', '수출바우처', '공지사항', exportvoucher, 1, False),
@@ -695,7 +722,7 @@ IP_WORK = re.compile(r'특허|지식재산|지재권|산업재산|상표|선행�
                      r'(?<![A-Za-z])IP(?![A-Za-z])|FTO|R&BD', re.I)
 FIRM = re.compile(r'특허\s*협력\s*(제안|업체|사|사무소)|(특허|상표)\s*(업무|출원)\s*대행|특허\s*(법률)?\s*사무소|특허\s*법인|전담\s*대리인|전담대리|협약\s*사무소|전담\s*사무소|변리사\s*(모집|선정|공모)|대리인.{0,20}(모집|선정|공고)')
 PARTNER = re.compile(r'(협력|수행|공급|제공|교육|주관|운영|전문|참여|평가|진단|거래|조사|위탁)\s*기관.{0,14}(모집|선정|공모|지정|등록|신청)|'
-                     r'(수행사|공급기업|용역사|사업화\s*전문회사).{0,14}(모집|선정|공모|지정)|풀\s*\(?pool|pool\)?.{0,10}(모집|등록)|'
+                     r'(수행사|공급기업|용역사|사업화\s*전문회사).{0,14}(모집|선정|공모|지정)|풀\s*\(?pool|pool\)?.{0,10}(모집|등록)|지원\s*기관\s*\(컨소시엄\).{0,6}모집|'
                      r'(특허|상표|디자인|선행기술).{0,6}(조사\s*분석|심사\s*지원|선행기술조사).{0,8}사업\s*계획', re.I)
 STRONG = re.compile(r'(협력|수행|공급|교육|진단|평가|거래|조사|위탁)\s*기관|수행사|사업화\s*전문회사|풀\s*\(?pool', re.I)
 EXPERT = re.compile(r'(위원|전문가|멘토(?!링)|자문단|컨설턴트|강사|상담관|인재풀|심의위원단|국선대리인).{0,16}(모집|공모|위촉|등록|선발|참여|추천|신청)')
@@ -980,7 +1007,7 @@ def run_source(src, db, deep):
         recent = not it['posted'] or it['posted'] >= (now - dt.timedelta(days=60)).isoformat()
         live = not it['closed'] and (not it['end'] or it['end'] >= now.isoformat())
         # 나라장터는 API가 필요한 값을 다 주고, RIPC 게시판·변리사회는 상세 주소가 따로 없다
-        no_detail = sid in ('g2b', 'kpaa', 'ibs', 'ripc') or sid.startswith('ripcBD')
+        no_detail = sid in ('g2b', 'ippro', 'kpaa', 'ibs', 'ripc') or sid.startswith('ripcBD')
         want = it['type'] in DIRECT and (recent or iid in FORCE) or it['type'] == 'client' and recent and live
         if want and not no_detail and (deep or not it.get('detailed')):
             try:
