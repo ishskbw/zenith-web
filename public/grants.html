@@ -75,8 +75,8 @@ import {initializeApp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase
 import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
 // 홈페이지(src/App.jsx)와 같은 설정이라 홈페이지에서 로그인했으면 여기서도 로그인되어 있다
 const auth=getAuth(initializeApp({apiKey:'AIzaSyDRP0yiJKsIvGCZdt_-EopgaesGJ7aIKAI',authDomain:'zenith-web-e048f.firebaseapp.com',projectId:'zenith-web-e048f',appId:'1:602810714152:web:5f11b6a4248c21086ecd1d'}));
-const TYPES={firm:'전담 특허사무소',partner:'협력·수행기관',bid:'용역 입찰',expert:'위원·전문가',client:'고객사용'};
-const DIRECT=['firm','partner','bid','expert'];
+const TYPES={firm:'전담 특허사무소',partner:'협력·수행기관',bid:'용역 입찰',expert:'위원·전문가',org:'창업 지원기관',client:'고객사용'};
+const DIRECT=['firm','partner','bid','expert','org'];
 const TABS=[['now','지금 지원 가능'],['mine','내 지원 현황'],['year','연간 일정'],['reg','등록·지정 제도'],['client','고객사 안내용'],['set','수집 상태']];
 let D=null,tab='now',type='',q='',open=null,limit=60;
 const $=s=>document.querySelector(s);

@@ -383,8 +383,13 @@ def bizinfo(w, pages):
 
 
 def kstartup(w, pages):
-    for p in range(1, max(pages, 5) + 1):
+    seen = set()
+    for p in range(1, 21):                              # 모집 중인 공고만 있는 목록이라 끝까지 읽는다
         t = w.get(f'https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?page={p}')
+        ids = set(re.findall(r'go_view\((\d+)\)', t))
+        if ids <= seen:
+            break
+        seen |= ids
         for r in rows(t, 'li'):
             m = re.search(r"go_view\((\d+)\).*?class=\"tit\">(.*?)</p>", r, re.S)
             if not m:
@@ -733,11 +738,14 @@ NO = re.compile(r'채용|기간제|계약직|직원\s*모집|인턴|입주|합�
                 r'부고|경조|경진대회|공모전|수상|시상|낙찰|개찰|유찰|신입생|대학원|특별전형|우수\s*기관\s*선정|징계|장학|취소\s*공고|지정\s*취소|등록\s*취소|경력\s*변리사|위탁운용사|공동상표|심의\s*예정|접수\s*마감|마감\s*안내|한류|토지\s*매각|수의\s*시담|사전\s*규격|협상\s*우선\s*순위|특허\s*(공법|포함|제품)|IP\s*(전화|카메라|폰|기반\s*신호)|(스토리|콘텐츠|캐릭터|웹툰|방송)\s*IP|(최종)?보고서\s*발간|무료\s*(및\s*소액\s*)?나눔')
 EVENT = re.compile(r'세미나|포럼|설명회|컨퍼런스|콘퍼런스|교육생|수강|교육\s*(안내|신청)|교육과정\s*참여|참가자|워크숍|간담회|강연|심포지엄|박람회|전시회|페스티벌|관람|서포터즈')
 CLIENT = re.compile(r'지원|모집|공고|바우처|신청|접수')
-DIRECT = ('firm', 'partner', 'bid', 'expert')
+# 특허 사업은 아니지만 사무소도 신청해 볼 수 있는 창업·기업지원 사업의 운영기관 모집
+ORG = re.compile(r'(주관|운영|멘토|수행|전문|협력|보육|컨설팅|진단)\s*기관.{0,14}(모집|선정|공모|지정|등록)')
+ORG_FIELD = re.compile(r'창업|스타트업|벤처|액셀러레이|사업화|멘토|컨설팅|바우처|중소기업|소상공인|기술\s*보호')
+DIRECT = ('firm', 'partner', 'bid', 'expert', 'org')
 
 
 def classify(title, src_ip, board):
-    """firm 전담사무소 / partner 협력·수행기관 / bid 용역 / expert 위원·전문가 / client 고객사용 / other"""
+    """firm 전담사무소 / partner 협력·수행기관 / bid 용역 / expert 위원·전문가 / org 창업 지원기관 / client 고객사용 / other"""
     if NO.search(title):
         return 'other'
     if FIRM.search(title):
@@ -755,6 +763,8 @@ def classify(title, src_ip, board):
         return 'other'
     if '입찰' in board or EVENT.search(title):
         return 'other'
+    if ORG.search(title) and ORG_FIELD.search(title):
+        return 'org'
     if ip and CLIENT.search(title):
         return 'client'
     return 'other'
@@ -1074,6 +1084,9 @@ def collect(deep=False, only=None):
                     print(STATUS['log'][-1], flush=True)
         with cf.ThreadPoolExecutor(8) as p:
             list(p.map(work, groups.values()))
+        for x in db['items'].values():                  # 분류 기준이 바뀌기 전에 모은 공고
+            if x['type'] == 'other' and classify(x['title'], False, x['board']) == 'org':
+                x['type'] = 'org'
         catch_up(db)
         db['collected_at'] = dt.datetime.now().isoformat(timespec='seconds')
         old = (dt.date.today() - dt.timedelta(days=800)).isoformat()
