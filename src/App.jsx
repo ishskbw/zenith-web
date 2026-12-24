@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "./site.css";
+import INSIGHTS_EN from "./insights-en";
 import libraryLarge from "./photos/library.jpg";
 import librarySmall from "./photos/library-sm.jpg";
 import readingLarge from "./photos/reading.jpg";
@@ -670,7 +671,14 @@ export default function ZenithHub() {
     return () => { if (unsubscribeAuth) unsubscribeAuth(); };
   }, []);
 
-  const [lang, setLang] = useState(() => { try { return sessionStorage.getItem("zenith_lang") || "ko"; } catch(e) { return "ko"; } });
+  const [lang, setLang] = useState(() => {
+    try {
+      // A shared link can carry the language: /insights/12?lang=en
+      const fromUrl = new URLSearchParams(window.location.search).get("lang");
+      if (["ko", "en", "ja", "zh"].includes(fromUrl)) { sessionStorage.setItem("zenith_lang", fromUrl); return fromUrl; }
+      return sessionStorage.getItem("zenith_lang") || "ko";
+    } catch(e) { return "ko"; }
+  });
   const changeLang = (l) => { setLang(l); try { sessionStorage.setItem("zenith_lang", l); } catch(e){} };
   // Map tabs to URL paths for SEO (each tab gets its own URL)
   // Note: internal tab key stays "newsletter" for Firebase/state compatibility; only URL changes to /insights
@@ -748,6 +756,16 @@ export default function ZenithHub() {
   const [nlLoaded, setNlLoaded] = useState(false);
   const [linkCopied, setLinkCopied] = useState(false);
   const [rv, _setRv] = useState(null);
+  // English article bodies are fetched only when one is opened: { [postId]: html, or false if it could not be loaded }
+  const [enBodies, setEnBodies] = useState({});
+  const rvEn = rv && lang !== "ko" ? INSIGHTS_EN[rv.id] : null;
+  useEffect(() => {
+    if (!rvEn || enBodies[rv.id]) return;
+    const id = rv.id;
+    rvEn.load()
+      .then((m) => setEnBodies((b) => ({ ...b, [id]: m.default })))
+      .catch(() => setEnBodies((b) => ({ ...b, [id]: false })));
+  }, [rvEn]);
   const [boardView, _setBoardView] = useState(null);
   const [dragging, setDragging] = useState(false);
   const [toast, setToast] = useState(null);
@@ -832,6 +850,11 @@ export default function ZenithHub() {
   const [emailState, setEmailState] = useState(""); // "", sending, invalid, busy, failed
   const inputRef = useRef();
   const t = i18n[lang];
+  // Outside the Korean site, a post is shown in English where an English version exists
+  const inLang = (f) => {
+    const en = lang !== "ko" && INSIGHTS_EN[f.id];
+    return en ? { ...f, title: en.title, summary: en.summary } : f;
+  };
   const isAdmin = account && account.role === "admin";
   // SEO: update document title, meta description, and Open Graph tags based on language and active tab
   useEffect(() => {
@@ -846,10 +869,11 @@ export default function ZenithHub() {
     };
     const tabLabel = (tabLabels[tab] && tabLabels[tab][lang]) || "";
     const baseTitle = tab === "about" ? (t.seoTitle || t.siteTitle) : `${tabLabel} | ${t.seoTitle || t.siteTitle}`;
-    const fullTitle = rv && rv.id ? `${rv.title} | ${t.seoTitle || t.siteTitle}` : baseTitle;
+    const post = rv && inLang(rv);
+    const fullTitle = rv && rv.id ? `${post.title} | ${t.seoTitle || t.siteTitle}` : baseTitle;
     document.title = fullTitle;
     const currentUrl = rv && rv.id ? insightUrl(rv) : `https://www.ipzenith.com${tabToPath(tab)}`;
-    const pageDesc = rv && rv.summary && rv.summary !== "Uploaded" ? rv.summary : ({
+    const pageDesc = rv && post.summary && post.summary !== "Uploaded" ? post.summary : ({
       services: SERVICES_LEAD[lang],
       location: `${t.siteTitle}, ${t.contactAddr}, +82-2-888-3066`,
     }[tab] || t.seoDesc);
@@ -1149,6 +1173,10 @@ export default function ZenithHub() {
     const m = (title || "").match(/^\s*\[([^\]]+)\]\s*(.+)$/s);
     return m ? { tag: m[1], text: m[2] } : { tag: "", text: title || "" };
   };
+  const authorName = (name) => {
+    const m = lang !== "ko" && teamData.flatMap(g => g.members).find(x => x.name === name);
+    return m ? m.nameEn : name;
+  };
   const hasSummary = (f) => f.summary && f.summary !== "Uploaded" && f.summary.trim() !== (f.title || "").trim();
   // The stored body repeats the title (as <h2> and sometimes "# title"); the page already shows it as the headline
   const articleHtml = (f) => (f.content || "")
@@ -1347,17 +1375,20 @@ export default function ZenithHub() {
     </div>
   );
 
-  const insightRow = (f) => {
+  const insightRow = (post) => {
+    const f = inLang(post);
+    const koreanOnly = lang !== "ko" && !INSIGHTS_EN[f.id];
     const { tag, text } = splitTitle(f.title);
     return (
-      <a key={f.id} className="z-post" {...linkToInsight(f)}>
+      <a key={f.id} className="z-post" {...linkToInsight(post)}>
         <time>{f.date}</time>
         <div>
           {tag && <span className="z-tag">{tag}</span>}
           <h3>{text}</h3>
           {hasSummary(f) && <p>{f.summary}</p>}
+          {koreanOnly && <span className="z-post-lang">{L("", "In Korean only", "韓国語のみ", "仅提供韩文")}</span>}
         </div>
-        <span className="z-post-by">{f.author}</span>
+        <span className="z-post-by">{authorName(f.author)}</span>
       </a>
     );
   };
@@ -1591,29 +1622,34 @@ export default function ZenithHub() {
   );
 
   const articlePage = rv && (() => {
-    const { tag, text } = splitTitle(rv.title);
+    const { tag, text } = splitTitle(inLang(rv).title);
+    const enBody = rvEn && enBodies[rv.id];
     return (
       <article className="z-article">
         <button className="z-back" onClick={() => goTab("newsletter")}>{t.backBtn}</button>
         {tag && <span className="z-tag">{tag}</span>}
         <h1>{text}</h1>
         <div className="z-article-meta">
-          <span>{rv.author}</span><span>{rv.date}</span><span>{views} {rv.views || 0}</span>
+          <span>{authorName(rv.author)}</span><span>{rv.date}</span><span>{views} {rv.views || 0}</span>
           {rv.id && (
             <button onClick={async () => {
-              const url = insightUrl(rv);
+              const url = insightUrl(rv) + (lang === "ko" ? "" : `?lang=${lang}`);
               try { await navigator.clipboard.writeText(url); }
               catch (e) { const ta = document.createElement("textarea"); ta.value = url; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch (err) {} document.body.removeChild(ta); }
               setLinkCopied(true); setTimeout(() => setLinkCopied(false), 2000);
             }}>{linkCopied ? L("복사됨", "Link copied", "コピーしました", "已复制") : L("링크 복사", "Copy link", "リンクをコピー", "复制链接")}</button>
           )}
         </div>
-        <div className="z-prose" dangerouslySetInnerHTML={{ __html: articleHtml(rv) }} />
+        {!rvEn || enBody === false
+          ? <div className="z-prose" lang="ko" dangerouslySetInnerHTML={{ __html: articleHtml(rv) }} />
+          : enBody
+            ? <div className="z-prose" lang="en" dangerouslySetInnerHTML={{ __html: enBody }} />
+            : <p className="z-empty">{L("", "Loading.", "読み込み中です。", "加载中。")}</p>}
         {NAMETAGS[rv.author] && (
           <aside className="z-author">
             {PHOTOS_SM[rv.author] && <img src={PHOTOS_SM[rv.author]} alt="" width="540" height="720" />}
             <div>
-              <h2>{rv.author} <small>{L("변리사", "Patent Attorney", "弁理士", "专利代理人")}</small></h2>
+              <h2>{authorName(rv.author)} <small>{L("변리사", "Patent Attorney", "弁理士", "专利代理人")}</small></h2>
               <p>{L("제니스특허법률사무소", "Zenith Patent & Law Firm", "ゼニス特許法律事務所", "真尼斯专利法律事务所")}</p>
               <p><a href={`mailto:${NAMETAGS[rv.author].email}`}>{NAMETAGS[rv.author].email}</a><br />{NAMETAGS[rv.author].phone}</p>
             </div>
