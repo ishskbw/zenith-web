@@ -62,6 +62,18 @@ const INSIGHTS_EN = {
     summary: "The EPO's Enlarged Board of Appeal held that embodiments not covered by the claims need not be deleted across the board. We look at how G 1/25 and the follow-up notice change practice on adapting the description, and at filing strategy.",
     load: () => import("./12.js"),
   },
+  // 13. [기능성 식품 특허 전략 2편] 기능성 식품 특허, 글로벌 기업은 어떻게 권리화하는가?
+  "bRBaAp1pxMtidJ3COP0D": {
+    title: "[Functional Food Patent Strategy, Part 2] Functional Food Patents: How Do Global Companies Claim Them?",
+    summary: "An analysis of claim differences and protection strategies in five major jurisdictions through granted patent families of Nestlé and Otsuka.",
+    load: () => import("./13.js"),
+  },
+  // 14. [기능성 식품 특허 전략 1편] 기능성 식품 특허, 과연 어디까지 독점할 수 있는가?
+  "PjxwQ6hg8jX2z2y0265B": {
+    title: "[Functional Food Patent Strategy, Part 1] Functional Food Patents: How Far Does Exclusivity Really Go?",
+    summary: "From Korea's individual recognition of health functional food ingredients to assessing infringement by competing products and filing strategies in Korea, the United States, Europe, Japan and China.",
+    load: () => import("./14.js"),
+  },
 };
 
 export default INSIGHTS_EN;
