@@ -1810,7 +1810,6 @@ export default function ZenithHub() {
           <div>
             <h3>{L("바로가기", "Site", "サイト", "网站")}</h3>
             {tabKeys.map((k) => <a key={k} {...linkTo(k)}>{t.tabs[k]}</a>)}
-            {valueNav}
           </div>
           <div>
             <h3>{L("임직원", "Staff", "所内専用", "员工")}</h3>
