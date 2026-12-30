@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "./site.css";
 import INSIGHTS_EN from "./insights-en";
+import textTables from "./textTables";
 import libraryLarge from "./photos/library.jpg";
 import librarySmall from "./photos/library-sm.jpg";
 import readingLarge from "./photos/reading.jpg";
@@ -473,6 +474,32 @@ function HeroLines({ lang }) {
         <button type="button" className="z-hero-pause" onClick={() => setPaused(!paused)} aria-label={label} title={label}>
           <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">{paused ? <path d="M2 0l10 6-10 6z" /> : <path d="M1 0h3v12H1zM8 0h3v12H8z" />}</svg>
         </button>
+      )}
+    </>
+  );
+}
+
+// 구성원 소개의 "작성한 인사이트": 5개씩 보여 주고 아래 번호로 목록만 넘긴다.
+// 모든 장을 같은 자리에 겹쳐 두므로 넘겨도 높이가 그대로이고, 검색엔진은 전체 링크를 읽을 수 있다.
+const MEMBER_POSTS_PER_PAGE = 5;
+function MemberPosts({ posts, lang }) {
+  const [page, setPage] = useState(0);
+  const pages = [];
+  for (let i = 0; i < posts.length; i += MEMBER_POSTS_PER_PAGE) pages.push(posts.slice(i, i + MEMBER_POSTS_PER_PAGE));
+  const label = { ko: (n) => `인사이트 목록 ${n}쪽`, en: (n) => `Insights, page ${n}`, ja: (n) => `インサイト ${n}ページ`, zh: (n) => `洞察 第${n}页` }[lang];
+  return (
+    <>
+      <div className="z-profile-posts">
+        {pages.map((list, n) => (
+          <ul key={n} className={n === page ? "on" : ""}>
+            {list.map((f) => <li key={f.id}><a href={`/insights/${encodeURIComponent(f.slug)}`}>{f.title}</a></li>)}
+          </ul>
+        ))}
+      </div>
+      {pages.length > 1 && (
+        <div className="z-profile-pager">
+          {pages.map((_, n) => <button key={n} type="button" aria-label={label(n + 1)} aria-current={n === page ? "page" : undefined} onClick={() => setPage(n)}>{n + 1}</button>)}
+        </div>
       )}
     </>
   );
@@ -1061,7 +1088,7 @@ export default function ZenithHub() {
   };
   const hasSummary = (f) => f.summary && f.summary !== "Uploaded" && f.summary.trim() !== (f.title || "").trim();
   // The stored body repeats the title (as <h2> and sometimes "# title"); the page already shows it as the headline
-  const articleHtml = (f) => (f.content || "")
+  const articleHtml = (f) => textTables(f.content || "")
     .replace(/^\s*<h2>[\s\S]*?<\/h2>/, "")
     .replace(/^(\s*<p>\s*<\/p>)*\s*<p>\s*# [^<]*<\/p>/, "");
 
@@ -1209,7 +1236,7 @@ export default function ZenithHub() {
         {items.some((f) => f.author === selMember.name) && (
           <>
             <h3>{L("작성한 인사이트", "Insights", "インサイト", "洞察")}</h3>
-            <ul>{items.filter((f) => f.author === selMember.name).map((f) => <li key={f.id}><a href={`/insights/${encodeURIComponent(insightSlug(f))}`}>{inLang(f).title}</a></li>)}</ul>
+            <MemberPosts key={selMember.name} lang={lang} posts={items.filter((f) => f.author === selMember.name).map((f) => ({ id: f.id, slug: insightSlug(f), title: inLang(f).title }))} />
           </>
         )}
       </div>

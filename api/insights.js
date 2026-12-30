@@ -7,6 +7,7 @@
 // 화면은 그대로 src/App.jsx가 그린다. 글을 못 읽어 오면 원래 index.html을 그대로 보낸다.
 const TEAM = require("../src/data/team.json");
 const SERVICES = require("../src/data/services.json").ko;
+const textTables = require("../src/textTables");
 
 const SITE = "https://www.ipzenith.com";
 const FIRM = "제니스특허법률사무소";
@@ -84,7 +85,7 @@ const noindex = (html) => html.replace(/(<meta name="robots" content=")[^"]*(")/
 // Keep only plain text tags. The stored bodies hold unbalanced <div>s that would otherwise break the page around them.
 const KEEP = new Set("p br h2 h3 h4 ul ol li strong b em i u sup sub blockquote table thead tbody tr th td a".split(" "));
 function plainHtml(content) {
-  return content
+  return textTables(content)
     .replace(/^\s*<h2>[\s\S]*?<\/h2>/, "")
     .replace(/<(script|style|title|textarea|iframe|svg)\b[\s\S]*?<\/\1\s*>/gi, "")
     .replace(/<!--[\s\S]*?-->/g, "")
