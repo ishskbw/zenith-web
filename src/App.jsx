@@ -187,10 +187,10 @@ const SERVICES = {
 // 기술거래 플랫폼 Zenith Value (별도 사이트)
 const VALUE_URL = "https://www.z-ipvalue.com";
 const VALUE_TEXT = {
-  ko: { nav: "기술거래", line: "대학과 연구소의 특허 기술을 기업과 연결하는 기술거래 플랫폼", go: "기술 둘러보기", newTab: "새 창에서 열림" },
-  en: { nav: "IP Marketplace", line: "Our technology transfer platform, connecting university and institute patents with companies", go: "Browse technologies", newTab: "opens in a new tab" },
-  ja: { nav: "技術取引", line: "大学や研究所の特許技術を企業につなぐ技術取引プラットフォーム", go: "技術を見る", newTab: "新しいタブで開きます" },
-  zh: { nav: "技术交易", line: "连接高校、科研院所专利技术与企业的技术交易平台", go: "浏览技术", newTab: "在新标签页中打开" },
+  ko: { nav: "기술거래", title: "사업화할 특허를 찾고 계신가요?", lead: "제니스가 선별한 기술사업화 유망 특허를 Zenith\u00a0Value에서 소개합니다.", desc: "특허 매입이나 라이선스를 검토하는 기업이라면 확인해 보세요. 관심 있는 기술이 있으면 조건 협의부터 이전 계약까지 제니스 변리사가 돕습니다.", go: "Zenith\u00a0Value 바로가기", newTab: "새 창에서 열림" },
+  en: { nav: "IP Marketplace", title: "Looking for patents to bring to market?", lead: "Zenith\u00a0Value presents patents our attorneys have selected for their commercial potential.", desc: "If your company is considering buying or licensing a patent, start here. When a technology interests you, our attorneys can help from negotiating terms to the transfer agreement.", go: "Visit Zenith\u00a0Value", newTab: "opens in a new tab" },
+  ja: { nav: "技術取引", title: "事業化できる特許をお探しですか", lead: "当事務所が選んだ事業化の有望な特許を、Zenith\u00a0Valueでご紹介しています。", desc: "特許の買い取りやライセンスを検討中の企業の方は、ぜひご覧ください。関心のある技術があれば、条件の協議から移転契約まで弁理士がお手伝いします。", go: "Zenith\u00a0Valueを見る", newTab: "新しいタブで開きます" },
+  zh: { nav: "技术交易", title: "正在寻找可产业化的专利？", lead: "Zenith\u00a0Value 介绍由本所筛选的、具有产业化前景的专利。", desc: "如果贵公司正在考虑购买专利或获得许可，欢迎查看。遇到感兴趣的技术时，从条件协商到转让合同，本所专利代理人均可提供协助。", go: "访问 Zenith\u00a0Value", newTab: "在新标签页中打开" },
 };
 
 const MAP_ADDRESS = "서울특별시 관악구 남부순환로 1922";
@@ -1442,14 +1442,6 @@ export default function ZenithHub() {
         </div>
       </section>
 
-      <a className="z-value" {...valueLink} title={value.newTab}>
-        <span className="z-wrap z-value-in">
-          <b lang="en">ZENITH <i>VALUE</i></b>
-          <span className="z-value-line">{value.line}</span>
-          <span className="z-value-go z-out">{value.go}</span>
-        </span>
-      </a>
-
       <section className="z-sec paper">
         <div className="z-wrap z-intro">
           <p className="z-statement"><b>{t.introTitle}</b>{t.introP1} {t.introP2}</p>
@@ -1486,6 +1478,22 @@ export default function ZenithHub() {
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="z-sec follow">
+        <div className="z-wrap">
+          <div className="z-value">
+            <div>
+              <b className="z-value-name" lang="en">ZENITH <i>VALUE</i></b>
+              <h2>{value.title}</h2>
+            </div>
+            <div>
+              <p className="z-value-lead">{value.lead}</p>
+              <p>{value.desc}</p>
+              <a className="z-btn light z-out" {...valueLink} title={value.newTab}>{value.go}</a>
+            </div>
           </div>
         </div>
       </section>
