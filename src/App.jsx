@@ -372,6 +372,13 @@ const LEGACY_INSIGHT_NO = {
   "BkOBnPthafHOlhhqsRzE": 5,
   "ml7HThFRvdnT78ZGnPVq": 6,
 };
+// Posts already counted on this device (see incrementViews). Falls back to memory when storage is blocked.
+let seenInMemory = [];
+const seenInsights = () => { try { return JSON.parse(localStorage.getItem("zenith_seen_insights")) || seenInMemory; } catch(e) { return seenInMemory; } };
+const rememberInsight = (id, seen) => {
+  seenInMemory = seenInsights().filter((x) => x !== id).concat(seen ? id : []);
+  try { localStorage.setItem("zenith_seen_insights", JSON.stringify(seenInMemory)); } catch(e){}
+};
 const insightNo = (x) => (x && (x.no || LEGACY_INSIGHT_NO[x.id])) || null;
 // 구성원 소개 주소: /team/byung-wook-kong (api/insights.js의 memberPath와 같아야 한다)
 const memberPath = (m) => `/team/${m.nameEn.toLowerCase().replace(/[^a-z]+/g, "-")}`;
@@ -845,7 +852,21 @@ export default function ZenithHub() {
   const deleteBoardPost = async (id) => { const {db,deleteDoc,doc}=fbRef.current; if(!db)return; try{ await deleteDoc(doc(db,"boardPosts",id)); loadBoardPosts(); }catch(e){console.error(e);} };
   const saveComment = async (postId, comment) => { const {db,collection,addDoc,serverTimestamp}=fbRef.current; if(!db)return; try{ await addDoc(collection(db,"boardPosts",postId,"comments"),{...comment,createdAt:serverTimestamp()}); loadBoardPosts(); }catch(e){console.error(e);} };
   const updateNewsletter = async (id, data) => { const {db,updateDoc,doc}=fbRef.current; if(!db)return; try{ await updateDoc(doc(db,"newsletters",id),data); loadNewsletters(); }catch(e){console.error(e);} };
-  const incrementViews = async (id) => { const {db,updateDoc,doc,increment}=fbRef.current; if(!db)return; try{ await updateDoc(doc(db,"newsletters",id),{views:increment(1)}); }catch(e){} };
+  // Each post counts once per device and once per signed-in person.
+  // Device: a list of post ids kept only in this browser. Person: newsletters/<id>/viewers/<uid>, which the
+  // Firestore rules let that person create once, so a repeat view fails together with its +1.
+  const incrementViews = async (id) => {
+    const { db, auth, doc, increment, writeBatch, serverTimestamp } = fbRef.current; if (!db) return;
+    if (seenInsights().includes(id)) return;
+    rememberInsight(id, true);
+    try {
+      await auth.authStateReady();
+      const batch = writeBatch(db);
+      if (auth.currentUser) batch.set(doc(db, "newsletters", id, "viewers", auth.currentUser.uid), { at: serverTimestamp() });
+      batch.update(doc(db, "newsletters", id), { views: increment(1) });
+      await batch.commit();
+    } catch(e) { if (e.code !== "permission-denied") rememberInsight(id, false); }
+  };
   const updateBoardPost = async (id, data) => { const {db,updateDoc,doc}=fbRef.current; if(!db)return; try{ await updateDoc(doc(db,"boardPosts",id),data); loadBoardPosts(); }catch(e){console.error(e);} };
   const incrementBoardViews = async (id) => { const {db,updateDoc,doc,increment}=fbRef.current; if(!db)return; try{ await updateDoc(doc(db,"boardPosts",id),{views:increment(1)}); }catch(e){} };
 
