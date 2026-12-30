@@ -8,6 +8,8 @@
 const TEAM = require("../src/data/team.json");
 const SERVICES = require("../src/data/services.json").ko;
 const textTables = require("../src/textTables");
+// 요약 칸을 비우고 올린 글의 요약
+const SUMMARIES = require("../src/data/insight-summaries.json");
 
 const SITE = "https://www.ipzenith.com";
 const FIRM = "제니스특허법률사무소";
@@ -110,6 +112,7 @@ const oneLine = (s) => s.replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " ").replac
 function describe(post) {
   const s = post.summary.trim();
   if (s && s !== "Uploaded" && s !== post.title.trim()) return s;
+  if (SUMMARIES[post.id]) return SUMMARIES[post.id];
   let text = oneLine(plainHtml(post.content)).replace(/^#+\s*/, "");
   // Some bodies repeat the title and open with a "1. 들어가며" heading: neither says what the post is about
   const title = oneLine(esc(post.title));
