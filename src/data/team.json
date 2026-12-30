@@ -1,0 +1,499 @@
+[
+ {
+  "groupEn": "Pharma & Bio Team 1",
+  "groupKo": "제약·바이오 1팀",
+  "groupJa": "製薬・バイオ1チーム",
+  "groupZh": "制药·生物1组",
+  "members": [
+   {
+    "name": "공병욱",
+    "nameEn": "Byung-wook Kong",
+    "role": "대표변리사 / 기술거래사",
+    "roleEn": "Managing Partner / Patent Attorney / Licensed Technology Transaction Specialist",
+    "roleJa": "代表弁理士 / 技術取引士",
+    "roleZh": "首席专利代理人 / 技术交易师",
+    "edu": [
+     "연세대 약학대학 제약산업학협동과정 약학석사 (2021)",
+     "연세대 생화학과 학사 (2010)",
+     "인천과학고 졸업 (2002)"
+    ],
+    "eduEn": [
+     "M.S. in Pharmaceutical Industry, Yonsei Univ. (2021)",
+     "B.S. in Biochemistry, Yonsei Univ. (2010)"
+    ],
+    "eduJa": [
+     "延世大学 製薬産業学 修士 (2021)",
+     "延世大学 生化学科 学士 (2010)"
+    ],
+    "career": [
+     "변리사시험합격 (47회, 2010)",
+     "기술거래사 등록 (2022)",
+     "제니스 국제특허법률사무소 (2013.1~현재)",
+     "명신특허법률사무소 (2010.12~2012.12)",
+     "現 보건산업진흥원 기술특례상장 전문평가위원",
+     "現 보건산업혁신창업센터 보건신기술(NET) 심의평가위원",
+     "現 기획재정부·조달청 주관 혁신제품 공공성평가 평가위원",
+     "現 창업진흥원 창업사업평가위원",
+     "現 창업진흥원 창업경진대회 평가위원",
+     "現 창업진흥원 '모두의 창업 프로젝트' 심사위원",
+     "現 한국조달연구원 혁신제품 평가위원",
+     "現 연세대학교 심혈관질환제품 유효성 평가센터 자문위원",
+     "現 한국과학기술원(KAIST) 월례 국내/국외 특허 심의 평가위원",
+     "現 건국대학교 KU:nnect IP Value Changer 그룹 위원",
+     "現 연세대학교 K-NIBRT 사업단 바이오헬스 아카데미 NCS 확인강사",
+     "前 영남대학교 국내/국외 특허 심의 평가위원",
+     "前 건국대학교 PRIME 학과 산업연계 교육과정 편성 자문위원",
+     "前 한국발명진흥회 우수발명 우선구매 추천사업 심사위원 (2014)",
+     "前 유한대학교 유한생명바이오학과 출강 (2022)",
+     "[강의] 연세대학교 약학대학 대학원 IP 출강 (2019~현재, 의약품 허가특허연계제도·IP management 등 다회)",
+     "[강의] 연세대학교 K-NIBRT 사업단 IP·RA 출강 (2024~현재, 일부 영어강의)",
+     "[강의] 건국대·경남대·창원대·한성대·가천대 등 대학 IP 특강 다수",
+     "[강의] 아리바이오·㈜아이진·㈜에버텍엔터프라이즈 등 기업 IP 교육",
+     "[강연] 한국줄기세포학회 KASCRM 심포지엄 기조발표 '기술특례상장을 위한 IP 전략' (2024.08)"
+    ],
+    "careerEn": [
+     "Patent Attorney (47th, 2010)",
+     "Licensed Technology Transaction Specialist (2022)",
+     "Zenith Patent & Law Firm (2013~Present)",
+     "Myungshin Patent Firm (2010~2012)",
+     "Expert Evaluator, KOSDAQ Tech-Based Listing, KHIDI",
+     "Reviewer, NET Certification, Health Industry Innovation Center",
+     "Evaluator, Innovative Product Public Assessment, MOEF/PPS",
+     "Evaluator, K-Startup Program, KISED",
+     "Evaluator, K-Startup Pitch Competition, KISED",
+     "Judge, 'Startup for All' Project, KISED",
+     "Evaluator, Innovative Products, Korea Institute of Procurement",
+     "Advisor, Cardiovascular Device Validation Center, Yonsei Univ.",
+     "Monthly Patent Review Committee, KAIST",
+     "Member, KU:nnect IP Value Changer Group, Konkuk Univ.",
+     "NCS Certified Lecturer, K-NIBRT Bio-Health Academy, Yonsei Univ.",
+     "Former Patent Review Committee, Yeungnam Univ.",
+     "Former Advisor, PRIME Program, Konkuk Univ.",
+     "Former Evaluator, Korea Invention Promotion Association (2014)",
+     "Former Lecturer, Yuhan Univ. Life Bioscience Dept. (2022)",
+     "Lectures: Yonsei Pharmacy Graduate School (2019~Present), Yonsei K-NIBRT (2024~Present), and various universities and biotech companies",
+     "Keynote: 'IP Strategy for Tech-Based Listing', Korean Stem Cell Research Society KASCRM Symposium (2024)"
+    ]
+   },
+   {
+    "name": "안효영",
+    "nameEn": "Hyo-young Ahn",
+    "role": "부대표변리사 / 기술거래사 / 수의사",
+    "roleEn": "Deputy Managing Partner / Patent Attorney / Licensed Technology Transaction Specialist / Veterinarian",
+    "roleJa": "副代表弁理士 / 技術取引士 / 獣医師",
+    "roleZh": "副首席专利代理人 / 技术交易师 / 兽医师",
+    "edu": [
+     "서울대 대학원 법학과 지식재산전공 석사 수료 (2023)",
+     "건국대 수의학과 학사 (2013)",
+     "한국방송통신대 법학과 학사 (2018)",
+     "의약품 규제과학전문가 양성 교육 수료 (2019)"
+    ],
+    "eduEn": [
+     "M.A. in Law (IP), Seoul National Univ. (2023)",
+     "B.S. in Veterinary Medicine, Konkuk Univ. (2013)"
+    ],
+    "eduJa": [
+     "ソウル大学 法学(知的財産) 修士課程修了 (2023)",
+     "建国大学 獣医学科 学士 (2013)"
+    ],
+    "career": [
+     "변리사시험합격 (47회, 2010)",
+     "기술거래사 등록 (2022)",
+     "수의사면허취득 (2013)",
+     "제니스특허법률사무소 (2016.04~현재)",
+     "농림축산식품부 농림축산검역본부 수의사 (2013.04~2016.04)",
+     "現 종근당 기관윤리위원회 외부위원 (2016.04~현재)",
+     "現 종근당 기관생물안전위원회 외부위원 (2022~현재)",
+     "現 경기도 경제과학진흥원 사업화 지원사업 평가위원 (2021~현재)",
+     "現 성균관대학교 특허평가위원 (2021~현재)",
+     "現 중앙대학교 특허평가위원 (2025~현재)",
+     "現 경기테크노파크 기술보호 전문가 (2026~현재)",
+     "現 김포산업지원센터 외부 전문가 (2026~현재)",
+     "現 세종시 현장코칭사업 전문위원 (2026~현재)",
+     "現 경기도 반려동물과 평가위원 (2026~현재)",
+     "現 경기지식재산센터 전문인력 (2026~현재)",
+     "現 충북 소상공인지원센터 컨설턴트 (2026~현재)",
+     "現 하남스타트업캠퍼스 멘토링 프로그램 자문위원 (2026~현재)",
+     "現 직무발명제도 전문가 (2026~현재)",
+     "現 지식재산경영인증 심사위원 (2026~현재)",
+     "現 경기도 뷰티산업 육성 지원사업 수요맞춤형 컨설팅 전문위원 (2026~현재)",
+     "前 기술보증기금 외부 자문위원",
+     "前 전남대학교 특허평가위원",
+     "前 서울산업진흥원 R&D 사업 심사위원"
+    ],
+    "careerEn": [
+     "Patent Attorney (47th, 2010)",
+     "Licensed Technology Transaction Specialist (2022)",
+     "Veterinary License (2013)",
+     "Zenith Patent & Law Firm (2016~Present)",
+     "Veterinarian, MAFRA (2013~2016)",
+     "IRB External Member, Chong Kun Dang (2016~Present)",
+     "IBC External Member, Chong Kun Dang (2022~Present)",
+     "Evaluator, Commercialization Program, Gyeonggi Business & Science Accelerator (2021~Present)",
+     "Patent Evaluator, Sungkyunkwan Univ. (2021~Present)",
+     "Patent Evaluator, Chung-Ang Univ. (2025~Present)",
+     "Technology Protection Expert, Gyeonggi Technopark (2026~Present)",
+     "External Expert, Gimpo Industrial Support Center (2026~Present)",
+     "Expert Committee Member, Sejong City On-site Coaching Program (2026~Present)",
+     "Evaluator, Companion Animal Division, Gyeonggi Province (2026~Present)",
+     "IP Specialist, Gyeonggi Regional IP Center (2026~Present)",
+     "Consultant, Chungbuk Small Business Support Center (2026~Present)",
+     "Mentoring Advisor, Hanam Startup Campus (2026~Present)",
+     "Employee Invention System Expert (2026~Present)",
+     "Auditor, IP Management Certification (2026~Present)",
+     "Expert Consultant, Gyeonggi Beauty Industry Support Program (2026~Present)",
+     "Former External Advisor, Korea Technology Finance Corp. (KOTEC)",
+     "Former Patent Evaluator, Chonnam National Univ.",
+     "Former R&D Reviewer, Seoul Business Agency"
+    ]
+   },
+   {
+    "name": "김도경",
+    "nameEn": "Do-kyung Kim",
+    "role": "변리사",
+    "roleEn": "Patent Attorney",
+    "roleJa": "弁理士",
+    "roleZh": "专利代理人",
+    "edu": [
+     "연세대 제약산업학협동과정 약학석사 (2026)",
+     "서울대 식품동물생명공학부 동물생명공학 학사 (2022)",
+     "서울대 벤처경영학과 학사 (2022)"
+    ],
+    "eduEn": [
+     "M.S. in Pharmaceutical Industry, Yonsei Univ. (2026)",
+     "B.S. in Animal Biotechnology, Seoul National Univ. (2022)"
+    ],
+    "eduJa": [
+     "延世大学 製薬産業学 修士 (2026)",
+     "ソウル大学 動物生命工学 学士 (2022)"
+    ],
+    "career": [
+     "변리사시험합격 (58회, 2021)",
+     "제니스 특허법률사무소 (2021~현재)",
+     "제1회 신제품(NEP) 인증 심사위원 (2026~현재)",
+     "제5회 벤처스타트업 특허 대상 심사위원 (2025)",
+     "건국대학교 대학기술경영촉진사업(TMC) IP R&D 과제 수행 (2024)",
+     "대한변리사회 IP 강사교육 수료 (2024)",
+     "해양과학기술원 연구기획 리빙랩 자문위원 (2023)",
+     "㈜서가 등 기업 특허교육",
+     "테미스 특허법 판례집 제작 참여 (2022)"
+    ],
+    "careerEn": [
+     "Patent Attorney (58th, 2021)",
+     "Zenith Patent & Law Firm (2021~Present)",
+     "Reviewer, 1st New Excellent Product (NEP) Certification (2026~Present)",
+     "Reviewer, 5th Venture Startup Patent Awards (2025)",
+     "Participant, Konkuk Univ. TMC IP R&D Program (2024)",
+     "Completed IP Lecturer Training, Korean Patent Attorneys Association (2024)",
+     "Advisor, KIOST Research Living Lab (2023)",
+     "Corporate Patent Education (Seoga Inc. et al.)",
+     "Contributor, Themis Patent Law Case Compilation (2022)"
+    ]
+   },
+   {
+    "name": "성가영",
+    "nameEn": "Ga-young Seong",
+    "role": "변리사",
+    "roleEn": "Patent Attorney",
+    "roleJa": "弁理士",
+    "roleZh": "专利代理人",
+    "edu": [
+     "서울대 작물생명과학전공 박사 수료 (2026)",
+     "서울대 작물생명과학전공 석사 (2021)",
+     "서울대 작물생명과학전공 학사 (2019)"
+    ],
+    "eduEn": [
+     "Ph.D. (completed) in Crop Science, Seoul National Univ.",
+     "M.S. in Crop Science, Seoul National Univ. (2021)"
+    ],
+    "eduJa": [
+     "ソウル大学 作物生命科学 博士課程修了 (2026)",
+     "ソウル大学 作物生命科学 修士 (2021)"
+    ],
+    "career": [
+     "변리사시험 합격 (61회, 2024)",
+     "제니스특허법률사무소 (2025.02~현재)"
+    ],
+    "careerEn": [
+     "Patent Attorney (61st, 2024)",
+     "Zenith Patent & Law Firm (2025~Present)"
+    ]
+   },
+   {
+    "name": "신정동",
+    "nameEn": "Jung-dong Shin",
+    "role": "파트너 변리사",
+    "roleEn": "Partner / Patent Attorney",
+    "roleJa": "パートナー弁理士",
+    "roleZh": "合伙专利代理人",
+    "edu": [
+     "성균관대 생명과학 학사 (2009)"
+    ],
+    "eduEn": [
+     "B.S. in Biological Sciences, Sungkyunkwan Univ. (2009)"
+    ],
+    "eduJa": [
+     "成均館大学 生命科学 学士 (2009)"
+    ],
+    "career": [
+     "변리사시험합격 (55회, 2008)",
+     "제니스 특허법률사무소 (2020.11~현재)",
+     "삼성바이오에피스 (2016.07~2019)",
+     "제니스특허법률사무소 (2012.03~2016.04)"
+    ],
+    "careerEn": [
+     "Patent Attorney (55th, 2008)",
+     "Zenith Patent & Law Firm (2020~Present)",
+     "Samsung Bioepis (2016~2019)"
+    ]
+   },
+   {
+    "name": "김혜리",
+    "nameEn": "Hye-ri Kim",
+    "role": "책임연구원",
+    "roleEn": "Senior Researcher",
+    "roleJa": "主任研究員",
+    "roleZh": "高级研究员",
+    "edu": [
+     "고려대 분자생물학 박사 수료 (2020)",
+     "Erasmus Mundus (Univ. of Bologna / TUM / BOKU) 석사 (2011)",
+     "서울시립대 환경원예학과 학사 (2009)"
+    ],
+    "eduEn": [
+     "Completed Ph.D. in Molecular Biology, Korea Univ. (2020)",
+     "M.S. Plant Sciences (Erasmus Mundus), Bologna/TUM/BOKU (2011)"
+    ],
+    "eduJa": [
+     "高麗大学 分子生物学 博士課程修了 (2020)",
+     "Erasmus Mundus 植物科学 修士 (2011)"
+    ],
+    "career": [
+     "前 한국생명공학연구원 (인턴연구원)",
+     "前 농림축산검역본부 (선임연구원)"
+    ],
+    "careerEn": [
+     "Former Intern, KRIBB",
+     "Former Senior Researcher, Animal & Plant Quarantine Agency"
+    ]
+   },
+   {
+    "name": "이원휘",
+    "nameEn": "Won-hui Lee",
+    "role": "책임연구원",
+    "roleEn": "Senior Researcher",
+    "roleJa": "主任研究員",
+    "roleZh": "高级研究员",
+    "edu": [
+     "인천대 해양학과 석사 (2022)",
+     "인천대 해양학과 학사 (2020)",
+     "인천대 생명과학부 분자의생명전공 학사 (2020)"
+    ],
+    "eduEn": [
+     "M.S. in Oceanography, Incheon National Univ. (2022)",
+     "B.S. in Oceanography, Incheon National Univ. (2020)"
+    ],
+    "eduJa": [
+     "仁川大学 海洋学 修士 (2022)",
+     "仁川大学 海洋学 学士 (2020)"
+    ],
+    "career": [
+     "前 인천대학교 산학협력단 연구원 (2022.03~2022.08)"
+    ],
+    "careerEn": [
+     "Former Researcher, Incheon National Univ. (2022)"
+    ]
+   },
+   {
+    "name": "정예은",
+    "nameEn": "Ye-eun Jeong",
+    "role": "책임연구원",
+    "roleEn": "Senior Researcher",
+    "roleJa": "主任研究員",
+    "roleZh": "高级研究员",
+    "edu": [
+     "건국대 생명공학과 석사 (2020)",
+     "건국대 융합생명공학과 학사 (2018)"
+    ],
+    "eduEn": [
+     "M.S. in Biotechnology, Konkuk Univ. (2020)",
+     "B.S. in Convergence Biotechnology, Konkuk Univ. (2018)"
+    ],
+    "eduJa": [
+     "建国大学 生命工学 修士 (2020)",
+     "建国大学 融合生命工学 学士 (2018)"
+    ],
+    "career": [
+     "제니스특허법률사무소 (2024.01~현재)",
+     "경북대 신바이오소재연구소 유전체연구실 (2023)",
+     "안전성평가연구소 예측독성연구본부 (2022)"
+    ],
+    "careerEn": [
+     "Zenith Patent & Law Firm (2024~Present)",
+     "Genome Lab, Kyungpook National Univ. (2023)",
+     "Predictive Toxicology, KIT (2022)"
+    ]
+   }
+  ]
+ },
+ {
+  "groupEn": "Pharma & Bio Team 2",
+  "groupKo": "제약·바이오 2팀",
+  "groupJa": "製薬・バイオ2チーム",
+  "groupZh": "制药·生物2组",
+  "members": [
+   {
+    "name": "이문섭",
+    "nameEn": "Mun-seop Lee",
+    "role": "대표변리사",
+    "roleEn": "Managing Partner / Patent Attorney",
+    "roleJa": "代表弁理士",
+    "roleZh": "首席专利代理人",
+    "edu": [
+     "고려대 생명공학원 생물의약전공 석사 (2004)",
+     "숭실대 컴퓨터신약설계 교육과정 수료 (2003)",
+     "고려대 유전공학과 학사 (1992)"
+    ],
+    "eduEn": [
+     "M.S. in Biopharmaceutical Sciences, Korea Univ. (2004)",
+     "B.S. in Genetic Engineering, Korea Univ. (1992)"
+    ],
+    "eduJa": [
+     "高麗大学 バイオ医薬学 修士 (2004)",
+     "高麗大学 遺伝工学 学士 (1992)"
+    ],
+    "career": [
+     "변리사 시험합격 (34회, 1997)",
+     "기업기술가치평가사 시험 합격 (2004)",
+     "리&목 특허법률사무소 바이오팀장 (2000)",
+     "제니스 국제특허법률사무소 변리사"
+    ],
+    "careerEn": [
+     "Patent Attorney (34th, 1997)",
+     "Bio Team Leader, Lee & Mok Patent Firm (2000)",
+     "Patent Attorney, Zenith Patent & Law Firm"
+    ]
+   }
+  ]
+ },
+ {
+  "groupEn": "Electronics Team",
+  "groupKo": "전자팀",
+  "groupJa": "電子チーム",
+  "groupZh": "电子组",
+  "members": [
+   {
+    "name": "이지연",
+    "nameEn": "Ji-yeon Lee",
+    "role": "대표변리사",
+    "roleEn": "Managing Partner / Patent Attorney",
+    "roleJa": "代表弁理士",
+    "roleZh": "首席专利代理人",
+    "edu": [
+     "연세대 공학대학원 전파/통신학과 석사 (2004)",
+     "경북대 전자공학과(반도체전공) 졸업 (1989)"
+    ],
+    "eduEn": [
+     "M.S. in Radio & Communication Eng., Yonsei Univ. (2004)",
+     "B.S. in Electronic Eng., Kyungpook National Univ. (1989)"
+    ],
+    "eduJa": [
+     "延世大学 電波通信工学 修士 (2004)",
+     "慶北大学 電子工学科 学士 (1989)"
+    ],
+    "career": [
+     "변리사 시험 합격 (34회, 1997)",
+     "제니스특허법률사무소 (2007~현재)",
+     "특허법인 율촌 (2004)",
+     "리&목 특허법률사무소 (1988)",
+     "태일자동제어(주) 부설연구소 (1990)"
+    ],
+    "careerEn": [
+     "Patent Attorney (34th, 1997)",
+     "Zenith Patent & Law Firm (2007~Present)",
+     "Yulchon Patent Firm (2004)",
+     "Lee & Mok Patent Firm (1988)"
+    ]
+   }
+  ]
+ },
+ {
+  "groupEn": "Mechanical & Civil Eng. Team",
+  "groupKo": "기계·건설팀",
+  "groupJa": "機械・建設チーム",
+  "groupZh": "机械·建设组",
+  "members": [
+   {
+    "name": "김성원",
+    "nameEn": "Sung-won Kim",
+    "role": "대표변리사",
+    "roleEn": "Managing Partner / Patent Attorney",
+    "roleJa": "代表弁理士",
+    "roleZh": "首席专利代理人",
+    "edu": [
+     "서울대 건축학과 (1994)"
+    ],
+    "eduEn": [
+     "B.S. in Architecture, Seoul National Univ. (1994)"
+    ],
+    "eduJa": [
+     "ソウル大学 建築学科 (1994)"
+    ],
+    "career": [
+     "제니스특허법률사무소 변리사 (2004~현재)",
+     "성창특허법률사무소 변리사 (2002~2004)",
+     "동부건설 근무 (1995~1998)"
+    ],
+    "careerEn": [
+     "Zenith Patent & Law Firm (2004~Present)",
+     "Sungchang Patent Firm (2002~2004)",
+     "Dongbu Construction (1995~1998)"
+    ]
+   }
+  ]
+ },
+ {
+  "groupEn": "Trademark Team",
+  "groupKo": "상표팀",
+  "groupJa": "商標チーム",
+  "groupZh": "商标组",
+  "members": [
+   {
+    "name": "전광출",
+    "nameEn": "Kwang-chul Jeon",
+    "role": "대표변리사",
+    "roleEn": "Managing Partner / Patent Attorney",
+    "roleJa": "代表弁理士",
+    "roleZh": "首席专利代理人",
+    "edu": [
+     "경희대 국제법무대학원 지적재산법무 (2008)",
+     "국민대 중문과 (1986)"
+    ],
+    "eduEn": [
+     "M.A. in IP Law, Kyung Hee Univ. (2008)",
+     "B.A. in Chinese Language & Literature, Kookmin Univ. (1986)"
+    ],
+    "eduJa": [
+     "慶熙大学 知的財産法 修士 (2008)",
+     "国民大学 中国語中国文学 学士 (1986)"
+    ],
+    "career": [
+     "변리사 시험합격 (1997)",
+     "평화방송 사회부 기자 (1988~1992)",
+     "특허법인 세신 구성원변리사 (2002~2008)",
+     "사단법인 한국저작권법학회 감사 (2002~현재)",
+     "디자인제도위원회 위원 (2010~현재)",
+     "특허청 디자인분야 정책자문 (2010~현재)",
+     "법원지적재산권 분야 전문심리위원 (2011~현재)"
+    ],
+    "careerEn": [
+     "Patent Attorney (1997)",
+     "Reporter, PBC (1988~1992)",
+     "Seshin Patent Firm (2002~2008)",
+     "Korean Copyright Law Association (2002~Present)",
+     "KIPO Design Policy Advisor (2010~Present)",
+     "Court IP Expert Panel (2011~Present)"
+    ]
+   }
+  ]
+ }
+]

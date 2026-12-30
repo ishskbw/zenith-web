@@ -33,6 +33,8 @@ import photo11 from "./photos/kim-sungwon.jpg";
 import photo11s from "./photos/kim-sungwon-sm.jpg";
 import photo12 from "./photos/jeon-kwangchul.jpg";
 import photo12s from "./photos/jeon-kwangchul-sm.jpg";
+import teamData from "./data/team.json"; // api/insights.js 도 이 내용을 검색엔진에 보낸다
+import SERVICES from "./data/services.json"; // 업무 분야 페이지의 내용 (위와 같음)
 import USER_PROFILES from "./userProfiles.json"; // api/grants.py 도 이 명단으로 접근을 허용한다
 
 // 구성원 사진: 원본(상세 창)과 작은 크기(목록)
@@ -70,118 +72,11 @@ const PHOTOS_SM = {
 // the user's display name and role here. To add a new user:
 //   1. Firebase Console → Authentication → Users → Add user (email/password)
 //   2. Add a matching entry to src/userProfiles.json with { name, role }
-// 업무 분야 페이지의 내용
 const SERVICES_LEAD = {
   ko: "특허, 상표, 디자인의 출원부터 분쟁과 기술이전까지 맡습니다.",
   en: "From filing patents, trademarks and designs to disputes and technology transfer.",
   ja: "特許、商標、デザインの出願から紛争、技術移転まで対応します。",
   zh: "从专利、商标、设计申请到纠纷处理与技术转让。",
-};
-const SERVICES = {
-  ko: [
-    { name: "출원과 등록", lead: "발명과 디자인, 브랜드를 국내외에서 권리로 만들고 등록 후에도 유지되도록 관리합니다.", items: [
-      ["특허와 실용신안 출원", "발명 내용을 듣고 명세서와 청구범위를 작성해 출원합니다. 심사 중 받는 의견제출통지에도 대응합니다."],
-      ["상표와 디자인 출원", "사용할 상품과 서비스에 맞춰 지정상품을 정하고, 제품의 외관은 디자인으로 출원합니다."],
-      ["해외 출원", "진출할 국가와 일정에 맞춰 PCT 국제출원이나 국가별 출원 가운데 경로를 정하고, 40개국 이상의 해외 파트너와 함께 진행합니다."],
-      ["등록과 연차 관리", "등록료와 연차료의 납부 기한을 챙겨 권리가 유지되도록 합니다."],
-    ] },
-    { name: "조사와 분석", lead: "출원하거나 제품을 내놓기 전에 먼저 나온 기술과 다른 사람의 권리를 확인합니다.", items: [
-      ["선행기술 조사", "같거나 비슷한 기술이 이미 공개되었는지 찾아 등록 가능성을 검토합니다."],
-      ["FTO 분석과 유효성 분석", "제품이 다른 사람의 특허를 침해할 우려가 있는지, 문제가 되는 특허가 유효한지 살펴봅니다."],
-      ["특허맵 작성", "해당 기술 분야의 특허를 모아 기술의 흐름과 권리 현황을 정리합니다."],
-      ["IP-R&D와 전략 컨설팅", "연구개발 단계부터 특허 정보를 활용해 개발 방향과 출원 전략을 세웁니다. 정부 사업과 과제도 진행합니다."],
-    ] },
-    { name: "분쟁과 소송", lead: "권리를 침해당했거나 침해 주장을 받았을 때 심판과 소송, 서면 대응을 맡습니다.", items: [
-      ["무효심판과 권리범위확인심판", "등록된 권리의 유효성을 다투거나, 제품이 권리범위에 속하는지 특허심판원의 판단을 구합니다."],
-      ["특허법원과 대법원", "심판 결과에 불복할 때 특허법원에 소를 제기하고, 대법원 상고까지 진행합니다."],
-      ["경고장과 답변서", "경고장을 보내거나 받았을 때 쟁점을 검토하고 필요한 서면을 작성합니다."],
-      ["계약서 검토와 작성", "지식재산권과 관련된 계약서를 검토하고 작성합니다."],
-    ] },
-    { name: "기술사업화", lead: "보유한 기술의 수요처를 찾고, 필요한 기술을 찾아 이전 계약까지 연결합니다.", items: [
-      ["기술수요자 발굴", "보유 기술을 필요로 하는 기업을 찾습니다."],
-      ["수요 기술 발굴", "고객 기업이 필요로 하는 기술을 찾습니다."],
-      ["기술이전 중개", "기술을 가진 쪽과 필요로 하는 쪽 사이에서 이전 조건을 조율합니다."],
-      ["기술이전 계약", "기술이전 계약서를 검토하고 작성합니다."],
-    ] },
-  ],
-  en: [
-    { name: "Filing and registration", lead: "We secure rights to inventions, designs and brands in Korea and abroad, and keep them in force after registration.", items: [
-      ["Patents and utility models", "We discuss your invention, draft the specification and claims, file the application and respond to office actions during examination."],
-      ["Trademarks and designs", "We select the goods and services that match your use of a mark, and file design applications for the appearance of your products."],
-      ["Overseas filing", "We choose between a PCT application and direct national filings to suit your markets and timing, and work with partner firms in more than 40 countries."],
-      ["Registration and annuities", "We track registration fees and annuity deadlines so that your rights stay in force."],
-    ] },
-    { name: "Search and analysis", lead: "We check earlier technology and other parties' rights before you file or launch.", items: [
-      ["Prior art search", "We look for identical or similar technology that is already public and assess the chances of registration."],
-      ["FTO and validity analysis", "We review whether a product may infringe another party's patent, and whether the patent in question is valid."],
-      ["Patent maps", "We collect the patents in a technical field and set out its trends and the rights already held."],
-      ["IP-R&D and strategy consulting", "We use patent information from the R&D stage to shape development and filing strategy. We also work on government programs and projects."],
-    ] },
-    { name: "Disputes and litigation", lead: "We handle trials, litigation and written responses when your rights are infringed or you are accused of infringement.", items: [
-      ["Invalidation and scope confirmation trials", "We contest the validity of registered rights, or ask the IP Trial and Appeal Board whether a product falls within their scope."],
-      ["Patent Court and Supreme Court", "We challenge trial decisions before the Patent Court and take appeals to the Supreme Court."],
-      ["Warning letters and responses", "We review the issues and prepare the documents you need when you send or receive a warning letter."],
-      ["Contracts", "We review and draft agreements that involve intellectual property."],
-    ] },
-    { name: "Technology commercialization", lead: "We find users for your technology, or the technology you need, and see it through to a transfer agreement.", items: [
-      ["Finding users for your technology", "We look for companies that need the technology you own."],
-      ["Finding the technology you need", "We look for technology that meets your company's needs."],
-      ["Technology transfer brokerage", "We coordinate terms between the owner of a technology and the company that needs it."],
-      ["Technology transfer agreements", "We review and draft technology transfer agreements."],
-    ] },
-  ],
-  ja: [
-    { name: "出願と登録", lead: "発明、デザイン、ブランドを韓国内外で権利化し、登録後も維持できるよう管理します。", items: [
-      ["特許、実用新案の出願", "発明の内容を伺い、明細書と請求の範囲を作成して出願します。審査中の意見提出通知にも対応します。"],
-      ["商標、デザインの出願", "使用する商品やサービスに合わせて指定商品を定め、製品の外観はデザインとして出願します。"],
-      ["海外出願", "進出する国と日程に合わせてPCT国際出願や国別出願などの経路を選び、40カ国以上の海外パートナーと進めます。"],
-      ["登録と年次管理", "登録料と年金の納付期限を管理し、権利が維持されるようにします。"],
-    ] },
-    { name: "調査と分析", lead: "出願や発売の前に、先行技術と他者の権利を確認します。", items: [
-      ["先行技術調査", "同一または類似の技術がすでに公開されていないかを調べ、登録の可能性を検討します。"],
-      ["FTO分析と有効性分析", "製品が他者の特許を侵害するおそれがあるか、問題となる特許が有効かを検討します。"],
-      ["特許マップの作成", "対象技術分野の特許を集め、技術の流れと権利の状況を整理します。"],
-      ["IP-R&Dと戦略コンサルティング", "研究開発の段階から特許情報を活用し、開発の方向と出願戦略を立てます。政府事業や課題も進めます。"],
-    ] },
-    { name: "紛争と訴訟", lead: "権利を侵害されたとき、または侵害を主張されたときに、審判、訴訟、書面対応を行います。", items: [
-      ["無効審判と権利範囲確認審判", "登録された権利の有効性を争い、または製品が権利範囲に属するかについて特許審判院の判断を求めます。"],
-      ["特許法院と大法院", "審決に不服がある場合は特許法院に提訴し、大法院への上告まで進めます。"],
-      ["警告状と答弁書", "警告状を送る場合や受け取った場合に争点を検討し、必要な書面を作成します。"],
-      ["契約書の検討と作成", "知的財産権に関する契約書を検討し、作成します。"],
-    ] },
-    { name: "技術事業化", lead: "保有技術の需要先や必要な技術を探し、移転契約までつなげます。", items: [
-      ["技術需要者の発掘", "保有技術を必要とする企業を探します。"],
-      ["需要技術の発掘", "お客様の企業が必要とする技術を探します。"],
-      ["技術移転の仲介", "技術を持つ側と必要とする側の間で、移転の条件を調整します。"],
-      ["技術移転契約", "技術移転契約書を検討し、作成します。"],
-    ] },
-  ],
-  zh: [
-    { name: "申请与注册", lead: "在韩国及海外将发明、设计和品牌转化为权利，并在注册后持续维护。", items: [
-      ["专利与实用新型申请", "了解发明内容后撰写说明书和权利要求书并提交申请，审查过程中的意见通知也由我们答复。"],
-      ["商标与设计申请", "根据实际使用的商品和服务确定指定商品，产品外观则申请设计保护。"],
-      ["海外申请", "根据目标国家和时间安排选择PCT国际申请或各国直接申请，并与40多个国家的海外合作伙伴共同推进。"],
-      ["注册与年费管理", "管理注册费和年费的缴纳期限，确保权利持续有效。"],
-    ] },
-    { name: "检索与分析", lead: "在申请或产品上市之前，确认现有技术和他人的权利。", items: [
-      ["现有技术检索", "查找是否已有相同或近似的技术公开，评估获得注册的可能性。"],
-      ["FTO分析与有效性分析", "分析产品是否可能侵犯他人专利，以及相关专利是否有效。"],
-      ["专利地图编制", "汇总相关技术领域的专利，梳理技术发展脉络和权利现状。"],
-      ["IP-R&D与战略咨询", "从研发阶段起利用专利信息，制定开发方向和申请策略，也参与推进政府项目和课题。"],
-    ] },
-    { name: "纠纷与诉讼", lead: "在权利受到侵犯或被指侵权时，负责审判、诉讼和书面应对。", items: [
-      ["无效审判与权利范围确认审判", "对已注册权利的有效性提出争议，或请求专利审判院判断产品是否属于权利范围。"],
-      ["专利法院与大法院", "不服审判结果时，向专利法院提起诉讼，直至向大法院上诉。"],
-      ["警告函与答辩书", "发出或收到警告函时，分析争议焦点并撰写所需文件。"],
-      ["合同审查与起草", "审查和起草与知识产权相关的合同。"],
-    ] },
-    { name: "技术商业化", lead: "为持有的技术寻找需求方，或寻找所需技术，直至签订转让合同。", items: [
-      ["寻找技术需求方", "寻找需要您所持有技术的企业。"],
-      ["寻找所需技术", "寻找客户企业所需要的技术。"],
-      ["技术转让中介", "在技术持有方与需求方之间协调转让条件。"],
-      ["技术转让合同", "审查和起草技术转让合同。"],
-    ] },
-  ],
 };
 // 지도 검색에 쓰는 주소 (건물 이름과 호수는 뺀다)
 // 기술거래 플랫폼 Zenith Value (별도 사이트)
@@ -446,78 +341,6 @@ const i18n = {
   },
 };
 
-const teamData = [
-  { groupEn: "Pharma & Bio Team 1", groupKo: "제약·바이오 1팀", groupJa: "製薬・バイオ1チーム", groupZh: "制药·生物1组", members: [
-    { name: "공병욱", nameEn: "Byung-wook Kong", role: "대표변리사 / 기술거래사", roleEn: "Managing Partner / Patent Attorney / Licensed Technology Transaction Specialist", roleJa: "代表弁理士 / 技術取引士", roleZh: "首席专利代理人 / 技术交易师",
-      edu: ["연세대 약학대학 제약산업학협동과정 약학석사 (2021)", "연세대 생화학과 학사 (2010)", "인천과학고 졸업 (2002)"],
-      eduEn: ["M.S. in Pharmaceutical Industry, Yonsei Univ. (2021)", "B.S. in Biochemistry, Yonsei Univ. (2010)"],
-      eduJa: ["延世大学 製薬産業学 修士 (2021)", "延世大学 生化学科 学士 (2010)"],
-      career: ["변리사시험합격 (47회, 2010)", "기술거래사 등록 (2022)", "제니스 국제특허법률사무소 (2013.1~현재)", "명신특허법률사무소 (2010.12~2012.12)", "現 보건산업진흥원 기술특례상장 전문평가위원", "現 보건산업혁신창업센터 보건신기술(NET) 심의평가위원", "現 기획재정부·조달청 주관 혁신제품 공공성평가 평가위원", "現 창업진흥원 창업사업평가위원", "現 창업진흥원 창업경진대회 평가위원", "現 창업진흥원 '모두의 창업 프로젝트' 심사위원", "現 한국조달연구원 혁신제품 평가위원", "現 연세대학교 심혈관질환제품 유효성 평가센터 자문위원", "現 한국과학기술원(KAIST) 월례 국내/국외 특허 심의 평가위원", "現 건국대학교 KU:nnect IP Value Changer 그룹 위원", "現 연세대학교 K-NIBRT 사업단 바이오헬스 아카데미 NCS 확인강사", "前 영남대학교 국내/국외 특허 심의 평가위원", "前 건국대학교 PRIME 학과 산업연계 교육과정 편성 자문위원", "前 한국발명진흥회 우수발명 우선구매 추천사업 심사위원 (2014)", "前 유한대학교 유한생명바이오학과 출강 (2022)", "[강의] 연세대학교 약학대학 대학원 IP 출강 (2019~현재, 의약품 허가특허연계제도·IP management 등 다회)", "[강의] 연세대학교 K-NIBRT 사업단 IP·RA 출강 (2024~현재, 일부 영어강의)", "[강의] 건국대·경남대·창원대·한성대·가천대 등 대학 IP 특강 다수", "[강의] 아리바이오·㈜아이진·㈜에버텍엔터프라이즈 등 기업 IP 교육", "[강연] 한국줄기세포학회 KASCRM 심포지엄 기조발표 '기술특례상장을 위한 IP 전략' (2024.08)"], careerEn: ["Patent Attorney (47th, 2010)", "Licensed Technology Transaction Specialist (2022)", "Zenith Patent & Law Firm (2013~Present)", "Myungshin Patent Firm (2010~2012)", "Expert Evaluator, KOSDAQ Tech-Based Listing, KHIDI", "Reviewer, NET Certification, Health Industry Innovation Center", "Evaluator, Innovative Product Public Assessment, MOEF/PPS", "Evaluator, K-Startup Program, KISED", "Evaluator, K-Startup Pitch Competition, KISED", "Judge, 'Startup for All' Project, KISED", "Evaluator, Innovative Products, Korea Institute of Procurement", "Advisor, Cardiovascular Device Validation Center, Yonsei Univ.", "Monthly Patent Review Committee, KAIST", "Member, KU:nnect IP Value Changer Group, Konkuk Univ.", "NCS Certified Lecturer, K-NIBRT Bio-Health Academy, Yonsei Univ.", "Former Patent Review Committee, Yeungnam Univ.", "Former Advisor, PRIME Program, Konkuk Univ.", "Former Evaluator, Korea Invention Promotion Association (2014)", "Former Lecturer, Yuhan Univ. Life Bioscience Dept. (2022)", "Lectures: Yonsei Pharmacy Graduate School (2019~Present), Yonsei K-NIBRT (2024~Present), and various universities and biotech companies", "Keynote: 'IP Strategy for Tech-Based Listing', Korean Stem Cell Research Society KASCRM Symposium (2024)"] },
-    { name: "안효영", nameEn: "Hyo-young Ahn", role: "부대표변리사 / 기술거래사 / 수의사", roleEn: "Deputy Managing Partner / Patent Attorney / Licensed Technology Transaction Specialist / Veterinarian", roleJa: "副代表弁理士 / 技術取引士 / 獣医師", roleZh: "副首席专利代理人 / 技术交易师 / 兽医师",
-      edu: ["서울대 대학원 법학과 지식재산전공 석사 수료 (2023)", "건국대 수의학과 학사 (2013)", "한국방송통신대 법학과 학사 (2018)", "의약품 규제과학전문가 양성 교육 수료 (2019)"],
-      eduEn: ["M.A. in Law (IP), Seoul National Univ. (2023)", "B.S. in Veterinary Medicine, Konkuk Univ. (2013)"],
-      eduJa: ["ソウル大学 法学(知的財産) 修士課程修了 (2023)", "建国大学 獣医学科 学士 (2013)"],
-      career: ["변리사시험합격 (47회, 2010)", "기술거래사 등록 (2022)", "수의사면허취득 (2013)", "제니스특허법률사무소 (2016.04~현재)", "농림축산식품부 농림축산검역본부 수의사 (2013.04~2016.04)", "現 종근당 기관윤리위원회 외부위원 (2016.04~현재)", "現 종근당 기관생물안전위원회 외부위원 (2022~현재)", "現 경기도 경제과학진흥원 사업화 지원사업 평가위원 (2021~현재)", "現 성균관대학교 특허평가위원 (2021~현재)", "現 중앙대학교 특허평가위원 (2025~현재)", "現 경기테크노파크 기술보호 전문가 (2026~현재)", "現 김포산업지원센터 외부 전문가 (2026~현재)", "現 세종시 현장코칭사업 전문위원 (2026~현재)", "現 경기도 반려동물과 평가위원 (2026~현재)", "現 경기지식재산센터 전문인력 (2026~현재)", "現 충북 소상공인지원센터 컨설턴트 (2026~현재)", "現 하남스타트업캠퍼스 멘토링 프로그램 자문위원 (2026~현재)", "現 직무발명제도 전문가 (2026~현재)", "現 지식재산경영인증 심사위원 (2026~현재)", "現 경기도 뷰티산업 육성 지원사업 수요맞춤형 컨설팅 전문위원 (2026~현재)", "前 기술보증기금 외부 자문위원", "前 전남대학교 특허평가위원", "前 서울산업진흥원 R&D 사업 심사위원"], careerEn: ["Patent Attorney (47th, 2010)", "Licensed Technology Transaction Specialist (2022)", "Veterinary License (2013)", "Zenith Patent & Law Firm (2016~Present)", "Veterinarian, MAFRA (2013~2016)", "IRB External Member, Chong Kun Dang (2016~Present)", "IBC External Member, Chong Kun Dang (2022~Present)", "Evaluator, Commercialization Program, Gyeonggi Business & Science Accelerator (2021~Present)", "Patent Evaluator, Sungkyunkwan Univ. (2021~Present)", "Patent Evaluator, Chung-Ang Univ. (2025~Present)", "Technology Protection Expert, Gyeonggi Technopark (2026~Present)", "External Expert, Gimpo Industrial Support Center (2026~Present)", "Expert Committee Member, Sejong City On-site Coaching Program (2026~Present)", "Evaluator, Companion Animal Division, Gyeonggi Province (2026~Present)", "IP Specialist, Gyeonggi Regional IP Center (2026~Present)", "Consultant, Chungbuk Small Business Support Center (2026~Present)", "Mentoring Advisor, Hanam Startup Campus (2026~Present)", "Employee Invention System Expert (2026~Present)", "Auditor, IP Management Certification (2026~Present)", "Expert Consultant, Gyeonggi Beauty Industry Support Program (2026~Present)", "Former External Advisor, Korea Technology Finance Corp. (KOTEC)", "Former Patent Evaluator, Chonnam National Univ.", "Former R&D Reviewer, Seoul Business Agency"] },
-    { name: "김도경", nameEn: "Do-kyung Kim", role: "변리사", roleEn: "Patent Attorney", roleJa: "弁理士", roleZh: "专利代理人",
-      edu: ["연세대 제약산업학협동과정 약학석사 (2026)", "서울대 식품동물생명공학부 동물생명공학 학사 (2022)", "서울대 벤처경영학과 학사 (2022)"],
-      eduEn: ["M.S. in Pharmaceutical Industry, Yonsei Univ. (2026)", "B.S. in Animal Biotechnology, Seoul National Univ. (2022)"],
-      eduJa: ["延世大学 製薬産業学 修士 (2026)", "ソウル大学 動物生命工学 学士 (2022)"],
-      career: ["변리사시험합격 (58회, 2021)", "제니스 특허법률사무소 (2021~현재)", "제1회 신제품(NEP) 인증 심사위원 (2026~현재)", "제5회 벤처스타트업 특허 대상 심사위원 (2025)", "건국대학교 대학기술경영촉진사업(TMC) IP R&D 과제 수행 (2024)", "대한변리사회 IP 강사교육 수료 (2024)", "해양과학기술원 연구기획 리빙랩 자문위원 (2023)", "㈜서가 등 기업 특허교육", "테미스 특허법 판례집 제작 참여 (2022)"], careerEn: ["Patent Attorney (58th, 2021)", "Zenith Patent & Law Firm (2021~Present)", "Reviewer, 1st New Excellent Product (NEP) Certification (2026~Present)", "Reviewer, 5th Venture Startup Patent Awards (2025)", "Participant, Konkuk Univ. TMC IP R&D Program (2024)", "Completed IP Lecturer Training, Korean Patent Attorneys Association (2024)", "Advisor, KIOST Research Living Lab (2023)", "Corporate Patent Education (Seoga Inc. et al.)", "Contributor, Themis Patent Law Case Compilation (2022)"] },
-    { name: "성가영", nameEn: "Ga-young Seong", role: "변리사", roleEn: "Patent Attorney", roleJa: "弁理士", roleZh: "专利代理人",
-      edu: ["서울대 작물생명과학전공 박사 수료 (2026)", "서울대 작물생명과학전공 석사 (2021)", "서울대 작물생명과학전공 학사 (2019)"],
-      eduEn: ["Ph.D. (completed) in Crop Science, Seoul National Univ.", "M.S. in Crop Science, Seoul National Univ. (2021)"],
-      eduJa: ["ソウル大学 作物生命科学 博士課程修了 (2026)", "ソウル大学 作物生命科学 修士 (2021)"],
-      career: ["변리사시험 합격 (61회, 2024)", "제니스특허법률사무소 (2025.02~현재)"], careerEn: ["Patent Attorney (61st, 2024)", "Zenith Patent & Law Firm (2025~Present)"] },
-    { name: "신정동", nameEn: "Jung-dong Shin", role: "파트너 변리사", roleEn: "Partner / Patent Attorney", roleJa: "パートナー弁理士", roleZh: "合伙专利代理人",
-      edu: ["성균관대 생명과학 학사 (2009)"],
-      eduEn: ["B.S. in Biological Sciences, Sungkyunkwan Univ. (2009)"],
-      eduJa: ["成均館大学 生命科学 学士 (2009)"],
-      career: ["변리사시험합격 (55회, 2008)", "제니스 특허법률사무소 (2020.11~현재)", "삼성바이오에피스 (2016.07~2019)", "제니스특허법률사무소 (2012.03~2016.04)"], careerEn: ["Patent Attorney (55th, 2008)", "Zenith Patent & Law Firm (2020~Present)", "Samsung Bioepis (2016~2019)"] },
-    { name: "김혜리", nameEn: "Hye-ri Kim", role: "책임연구원", roleEn: "Senior Researcher", roleJa: "主任研究員", roleZh: "高级研究员",
-      edu: ["고려대 분자생물학 박사 수료 (2020)", "Erasmus Mundus (Univ. of Bologna / TUM / BOKU) 석사 (2011)", "서울시립대 환경원예학과 학사 (2009)"],
-      eduEn: ["Completed Ph.D. in Molecular Biology, Korea Univ. (2020)", "M.S. Plant Sciences (Erasmus Mundus), Bologna/TUM/BOKU (2011)"],
-      eduJa: ["高麗大学 分子生物学 博士課程修了 (2020)", "Erasmus Mundus 植物科学 修士 (2011)"],
-      career: ["前 한국생명공학연구원 (인턴연구원)", "前 농림축산검역본부 (선임연구원)"], careerEn: ["Former Intern, KRIBB", "Former Senior Researcher, Animal & Plant Quarantine Agency"] },
-    { name: "이원휘", nameEn: "Won-hui Lee", role: "책임연구원", roleEn: "Senior Researcher", roleJa: "主任研究員", roleZh: "高级研究员",
-      edu: ["인천대 해양학과 석사 (2022)", "인천대 해양학과 학사 (2020)", "인천대 생명과학부 분자의생명전공 학사 (2020)"],
-      eduEn: ["M.S. in Oceanography, Incheon National Univ. (2022)", "B.S. in Oceanography, Incheon National Univ. (2020)"],
-      eduJa: ["仁川大学 海洋学 修士 (2022)", "仁川大学 海洋学 学士 (2020)"],
-      career: ["前 인천대학교 산학협력단 연구원 (2022.03~2022.08)"], careerEn: ["Former Researcher, Incheon National Univ. (2022)"] },
-    { name: "정예은", nameEn: "Ye-eun Jeong", role: "책임연구원", roleEn: "Senior Researcher", roleJa: "主任研究員", roleZh: "高级研究员",
-      edu: ["건국대 생명공학과 석사 (2020)", "건국대 융합생명공학과 학사 (2018)"],
-      eduEn: ["M.S. in Biotechnology, Konkuk Univ. (2020)", "B.S. in Convergence Biotechnology, Konkuk Univ. (2018)"],
-      eduJa: ["建国大学 生命工学 修士 (2020)", "建国大学 融合生命工学 学士 (2018)"],
-      career: ["제니스특허법률사무소 (2024.01~현재)", "경북대 신바이오소재연구소 유전체연구실 (2023)", "안전성평가연구소 예측독성연구본부 (2022)"], careerEn: ["Zenith Patent & Law Firm (2024~Present)", "Genome Lab, Kyungpook National Univ. (2023)", "Predictive Toxicology, KIT (2022)"] },
-  ]},
-  { groupEn: "Pharma & Bio Team 2", groupKo: "제약·바이오 2팀", groupJa: "製薬・バイオ2チーム", groupZh: "制药·生物2组", members: [
-    { name: "이문섭", nameEn: "Mun-seop Lee", role: "대표변리사", roleEn: "Managing Partner / Patent Attorney", roleJa: "代表弁理士", roleZh: "首席专利代理人",
-      edu: ["고려대 생명공학원 생물의약전공 석사 (2004)", "숭실대 컴퓨터신약설계 교육과정 수료 (2003)", "고려대 유전공학과 학사 (1992)"],
-      eduEn: ["M.S. in Biopharmaceutical Sciences, Korea Univ. (2004)", "B.S. in Genetic Engineering, Korea Univ. (1992)"],
-      eduJa: ["高麗大学 バイオ医薬学 修士 (2004)", "高麗大学 遺伝工学 学士 (1992)"],
-      career: ["변리사 시험합격 (34회, 1997)", "기업기술가치평가사 시험 합격 (2004)", "리&목 특허법률사무소 바이오팀장 (2000)", "제니스 국제특허법률사무소 변리사"], careerEn: ["Patent Attorney (34th, 1997)", "Bio Team Leader, Lee & Mok Patent Firm (2000)", "Patent Attorney, Zenith Patent & Law Firm"] },
-  ]},
-  { groupEn: "Electronics Team", groupKo: "전자팀", groupJa: "電子チーム", groupZh: "电子组", members: [
-    { name: "이지연", nameEn: "Ji-yeon Lee", role: "대표변리사", roleEn: "Managing Partner / Patent Attorney", roleJa: "代表弁理士", roleZh: "首席专利代理人",
-      edu: ["연세대 공학대학원 전파/통신학과 석사 (2004)", "경북대 전자공학과(반도체전공) 졸업 (1989)"],
-      eduEn: ["M.S. in Radio & Communication Eng., Yonsei Univ. (2004)", "B.S. in Electronic Eng., Kyungpook National Univ. (1989)"],
-      eduJa: ["延世大学 電波通信工学 修士 (2004)", "慶北大学 電子工学科 学士 (1989)"],
-      career: ["변리사 시험 합격 (34회, 1997)", "제니스특허법률사무소 (2007~현재)", "특허법인 율촌 (2004)", "리&목 특허법률사무소 (1988)", "태일자동제어(주) 부설연구소 (1990)"], careerEn: ["Patent Attorney (34th, 1997)", "Zenith Patent & Law Firm (2007~Present)", "Yulchon Patent Firm (2004)", "Lee & Mok Patent Firm (1988)"] },
-  ]},
-  { groupEn: "Mechanical & Civil Eng. Team", groupKo: "기계·건설팀", groupJa: "機械・建設チーム", groupZh: "机械·建设组", members: [
-    { name: "김성원", nameEn: "Sung-won Kim", role: "대표변리사", roleEn: "Managing Partner / Patent Attorney", roleJa: "代表弁理士", roleZh: "首席专利代理人",
-      edu: ["서울대 건축학과 (1994)"],
-      eduEn: ["B.S. in Architecture, Seoul National Univ. (1994)"],
-      eduJa: ["ソウル大学 建築学科 (1994)"],
-      career: ["제니스특허법률사무소 변리사 (2004~현재)", "성창특허법률사무소 변리사 (2002~2004)", "동부건설 근무 (1995~1998)"], careerEn: ["Zenith Patent & Law Firm (2004~Present)", "Sungchang Patent Firm (2002~2004)", "Dongbu Construction (1995~1998)"] },
-  ]},
-  { groupEn: "Trademark Team", groupKo: "상표팀", groupJa: "商標チーム", groupZh: "商标组", members: [
-    { name: "전광출", nameEn: "Kwang-chul Jeon", role: "대표변리사", roleEn: "Managing Partner / Patent Attorney", roleJa: "代表弁理士", roleZh: "首席专利代理人",
-      edu: ["경희대 국제법무대학원 지적재산법무 (2008)", "국민대 중문과 (1986)"],
-      eduEn: ["M.A. in IP Law, Kyung Hee Univ. (2008)", "B.A. in Chinese Language & Literature, Kookmin Univ. (1986)"],
-      eduJa: ["慶熙大学 知的財産法 修士 (2008)", "国民大学 中国語中国文学 学士 (1986)"],
-      career: ["변리사 시험합격 (1997)", "평화방송 사회부 기자 (1988~1992)", "특허법인 세신 구성원변리사 (2002~2008)", "사단법인 한국저작권법학회 감사 (2002~현재)", "디자인제도위원회 위원 (2010~현재)", "특허청 디자인분야 정책자문 (2010~현재)", "법원지적재산권 분야 전문심리위원 (2011~현재)"], careerEn: ["Patent Attorney (1997)", "Reporter, PBC (1988~1992)", "Seshin Patent Firm (2002~2008)", "Korean Copyright Law Association (2002~Present)", "KIPO Design Policy Advisor (2010~Present)", "Court IP Expert Panel (2011~Present)"] },
-  ]},
-];
 
 const NAMETAGS = {
   "공병욱": { email: "bwkong@ipzenith.com", phone: "02-888-3066(301)" },
@@ -550,6 +373,18 @@ const LEGACY_INSIGHT_NO = {
   "ml7HThFRvdnT78ZGnPVq": 6,
 };
 const insightNo = (x) => (x && (x.no || LEGACY_INSIGHT_NO[x.id])) || null;
+// 구성원 소개 주소: /team/byung-wook-kong (api/insights.js의 memberPath와 같아야 한다)
+const memberPath = (m) => `/team/${m.nameEn.toLowerCase().replace(/[^a-z]+/g, "-")}`;
+const memberFromPath = (p) => {
+  const clean = (p || "").replace(/\/$/, "");
+  return teamData.flatMap(g => g.members.map(m => ({ ...m, team: g.groupKo }))).find(m => memberPath(m) === clean) || null;
+};
+// api/insights.js가 이 주소에 맞춰 써 보낸 제목과 설명. 검색 결과에 쓰이므로 한국어 화면에서는 그대로 둔다.
+const SERVED = (() => {
+  const canonical = document.querySelector('link[rel="canonical"]');
+  const desc = document.querySelector('meta[name="description"]');
+  return canonical && desc ? { path: window.location.pathname, title: document.title, desc: desc.content } : null;
+})();
 const insightSlug = (x) => String(insightNo(x) || x.id);
 const matchInsight = (list, pid) => list.find(x => insightSlug(x) === pid || x.id === pid);
 
@@ -698,7 +533,7 @@ export default function ZenithHub() {
   };
   const pathToTab = (p) => {
     const clean = (p || "/").replace(/\/$/, "") || "/";
-    if (clean === "/team") return "team";
+    if (clean === "/team" || clean.startsWith("/team/")) return "team";
     if (clean === "/services") return "services";
     if (clean === "/location") return "location";
     if (clean === "/insights" || clean === "/newsletter" || clean.startsWith("/insights/")) return "newsletter";
@@ -736,6 +571,11 @@ export default function ZenithHub() {
         // Opened via a direct post link: put the insights list behind it so "back" returns to the list
         window.history.replaceState({ zenithTab: "newsletter" }, "", "/insights");
         window.history.pushState({ zenithTab: "newsletter", modal: "rv" }, "", `/insights/${encodeURIComponent(pendingInsightRef.current)}`);
+      } else if (selMemberRef.current) {
+        // Same for a direct link to a member: closing it returns to the team list
+        const path = memberPath(selMemberRef.current);
+        window.history.replaceState({ zenithTab: "team" }, "", "/team");
+        window.history.pushState({ zenithTab: "team", modal: "member" }, "", path);
       } else if (!cur || !cur.zenithTab) {
         window.history.replaceState({ zenithTab: tab }, "", tabToPath(tab));
       }
@@ -744,6 +584,7 @@ export default function ZenithHub() {
       const state = e.state || {};
       // Close any open overlay that isn't represented in the new state
       if (selMemberRef.current && state.modal !== "member") _setSelMember(null);
+      if (state.modal === "member" && !selMemberRef.current) _setSelMember(memberFromPath(window.location.pathname));
       if (rvRef.current && state.modal !== "rv") _setRv(null);
       if (state.modal === "rv" && !rvRef.current) {
         const pid = insightIdFromPath(window.location.pathname);
@@ -801,15 +642,15 @@ export default function ZenithHub() {
   const [newPw2, setNewPw2] = useState("");
   const [pwMsg, setPwMsg] = useState({ type: "", text: "" });
   const [showEmail, setShowEmail] = useState(false);
-  const [selMember, _setSelMember] = useState(null);
-  const selMemberRef = useRef(null);
+  const [selMember, _setSelMember] = useState(() => memberFromPath(window.location.pathname));
+  const selMemberRef = useRef(selMember);
   useEffect(() => { selMemberRef.current = selMember; }, [selMember]);
   const setSelMember = (m) => {
     const wasOpen = !!selMemberRef.current;
     const willOpen = !!m;
     _setSelMember(m);
     if (!wasOpen && willOpen) {
-      try { window.history.pushState({ ...(window.history.state || {}), modal: "member" }, "", window.location.href); } catch(e){}
+      try { window.history.pushState({ ...(window.history.state || {}), modal: "member" }, "", memberPath(m)); } catch(e){}
     } else if (wasOpen && !willOpen) {
       try { if (window.history.state && window.history.state.modal === "member") window.history.back(); } catch(e){}
     }
@@ -887,11 +728,14 @@ export default function ZenithHub() {
     const tabLabel = (tabLabels[tab] && tabLabels[tab][lang]) || "";
     const baseTitle = tab === "about" ? (t.seoTitle || t.siteTitle) : `${tabLabel} | ${t.seoTitle || t.siteTitle}`;
     const post = rv && inLang(rv);
-    const fullTitle = rv && rv.id ? `${post.title} | ${t.siteTitle}` : baseTitle;
+    const currentUrl = rv && rv.id ? insightUrl(rv) : `https://www.ipzenith.com${selMember ? memberPath(selMember) : tabToPath(tab)}`;
+    const served = lang === "ko" && SERVED && currentUrl === `https://www.ipzenith.com${SERVED.path}` ? SERVED : null;
+    const fullTitle = served ? served.title
+      : selMember ? `${lang === "ko" ? selMember.name : selMember.nameEn} | ${t.siteTitle}`
+      : rv && rv.id ? `${post.title} | ${t.siteTitle}` : baseTitle;
     document.title = fullTitle;
-    const currentUrl = rv && rv.id ? insightUrl(rv) : `https://www.ipzenith.com${tabToPath(tab)}`;
     const postDesc = rv && (hasSummary(post) ? post.summary : articleHtml(rv).replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim().slice(0, 150));
-    const pageDesc = postDesc ? postDesc : ({
+    const pageDesc = served ? served.desc : postDesc ? postDesc : ({
       services: SERVICES_LEAD[lang],
       location: `${t.siteTitle}, ${t.contactAddr}, +82-2-888-3066`,
     }[tab] || t.seoDesc);
@@ -926,9 +770,8 @@ export default function ZenithHub() {
       "@context": "https://schema.org",
       "@type": "LegalService",
       "name": "제니스특허법률사무소",
-      "alternateName": "Zenith Patent & Law Firm",
+      "alternateName": ["제니스특허", "Zenith Patent & Law Firm"],
       "url": "https://www.ipzenith.com/",
-      "logo": "https://www.ipzenith.com/logo.png",
       "foundingDate": "2003",
       "address": {
         "@type": "PostalAddress",
@@ -938,7 +781,6 @@ export default function ZenithHub() {
       },
       "telephone": "+82-2-888-3066",
       "email": "zenith@ipzenith.com",
-      "founder": { "@type": "Person", "name": "공병욱", "alternateName": "Byung-wook Kong" },
       "employee": [
         { "@type": "Person", "name": "공병욱", "alternateName": "Byung-wook Kong", "jobTitle": "Managing Partner / Patent Attorney / Licensed Technology Transaction Specialist" },
         { "@type": "Person", "name": "안효영", "alternateName": "Hyo-young Ahn", "jobTitle": "Deputy Managing Partner / Patent Attorney / Licensed Technology Transaction Specialist / Veterinarian" },
@@ -954,7 +796,7 @@ export default function ZenithHub() {
     let ldScript = document.getElementById("zenith-ld-org");
     if (!ldScript) { ldScript = document.createElement("script"); ldScript.type = "application/ld+json"; ldScript.id = "zenith-ld-org"; document.head.appendChild(ldScript); }
     ldScript.textContent = JSON.stringify(orgLd);
-  }, [lang, tab, rv, t.seoTitle, t.seoDesc, t.siteTitle]);
+  }, [lang, tab, rv, selMember, t.seoTitle, t.seoDesc, t.siteTitle]);
   const isLoggedIn = !!account;
 
   // Firebase CRUD
@@ -1343,6 +1185,12 @@ export default function ZenithHub() {
             <ul>{getCareer(selMember).map((c, i) => <li key={i}>{c}</li>)}</ul>
           </>
         )}
+        {items.some((f) => f.author === selMember.name) && (
+          <>
+            <h3>{L("작성한 인사이트", "Insights", "インサイト", "洞察")}</h3>
+            <ul>{items.filter((f) => f.author === selMember.name).map((f) => <li key={f.id}><a href={`/insights/${encodeURIComponent(insightSlug(f))}`}>{inLang(f).title}</a></li>)}</ul>
+          </>
+        )}
       </div>
     </>
   ));
@@ -1691,7 +1539,7 @@ export default function ZenithHub() {
           <aside className="z-author">
             {PHOTOS_SM[rv.author] && <img src={PHOTOS_SM[rv.author]} alt="" width="540" height="720" />}
             <div>
-              <h2>{authorName(rv.author)} <small>{L("변리사", "Patent Attorney", "弁理士", "专利代理人")}</small></h2>
+              <h2><a href={memberPath(teamData.flatMap(g => g.members).find(m => m.name === rv.author))}>{authorName(rv.author)}</a> <small>{L("변리사", "Patent Attorney", "弁理士", "专利代理人")}</small></h2>
               <p>{L("제니스특허법률사무소", "Zenith Patent & Law Firm", "ゼニス特許法律事務所", "真尼斯专利法律事务所")}</p>
               <p><a href={`mailto:${NAMETAGS[rv.author].email}`}>{NAMETAGS[rv.author].email}</a><br />{NAMETAGS[rv.author].phone}</p>
             </div>

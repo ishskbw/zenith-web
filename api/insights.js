@@ -1,8 +1,13 @@
-// 인사이트 글을 검색엔진이 읽을 수 있게 내보낸다. (Vercel 서버 함수, 연결은 vercel.json의 rewrites)
-//   /insights        글 목록
-//   /insights/번호   글 하나. 제목, 요약, 본문을 처음부터 담아 보낸다.
-//   /sitemap.xml     홈페이지 주소 목록. 새 글은 자동으로 들어간다.
+// 홈페이지 내용을 검색엔진이 읽을 수 있게 내보낸다. (Vercel 서버 함수, 연결은 vercel.json의 rewrites)
+//   /insights            글 목록
+//   /insights/번호       글 하나. 제목, 요약, 본문을 처음부터 담아 보낸다.
+//   /team, /team/이름    구성원 목록과 소개. 글을 쓴 구성원의 소개만 검색에 올린다.
+//   /services, /location 업무 분야, 오시는 길
+//   /sitemap.xml, /rss.xml  홈페이지 주소 목록과 글 목록(네이버용). 새 글은 자동으로 들어간다.
 // 화면은 그대로 src/App.jsx가 그린다. 글을 못 읽어 오면 원래 index.html을 그대로 보낸다.
+const TEAM = require("../src/data/team.json");
+const SERVICES = require("../src/data/services.json").ko;
+
 const SITE = "https://www.ipzenith.com";
 const FIRM = "제니스특허법률사무소";
 const FIRESTORE = "https://firestore.googleapis.com/v1/projects/zenith-web-e048f/databases/(default)/documents/newsletters";
@@ -15,6 +20,11 @@ const LEGACY_NO = {
   BkOBnPthafHOlhhqsRzE: 5,
   ml7HThFRvdnT78ZGnPVq: 6,
 };
+const ADDRESS = "서울특별시 관악구 남부순환로 1922, 청동빌딩 301호";
+const MEMBERS = TEAM.flatMap((g) => g.members.map((m) => ({ ...m, team: g.groupKo })));
+// src/App.jsx의 memberPath와 같아야 한다.
+const memberPath = (m) => `/team/${m.nameEn.toLowerCase().replace(/[^a-z]+/g, "-")}`;
+const memberNamed = (name) => MEMBERS.find((m) => m.name === name);
 const TABS = ["/", "/team", "/services", "/insights", "/location"];
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -69,6 +79,8 @@ async function loadShell(req) {
   return shell;
 }
 
+const noindex = (html) => html.replace(/(<meta name="robots" content=")[^"]*(")/, "$1noindex$2");
+
 // Keep only plain text tags. The stored bodies hold unbalanced <div>s that would otherwise break the page around them.
 const KEEP = new Set("p br h2 h3 h4 ul ol li strong b em i u sup sub blockquote table thead tbody tr th td a".split(" "));
 function plainHtml(content) {
@@ -87,10 +99,21 @@ function plainHtml(content) {
     });
 }
 
+// "[분류] 제목" -> 검색 결과에서 핵심어가 먼저 보이도록 분류를 뒤로 보낸다
+function splitTitle(title) {
+  const m = title.match(/^\s*\[([^\]]+)\]\s*(.+)$/s);
+  return m ? { tag: m[1], text: m[2] } : { tag: "", text: title };
+}
+
+const oneLine = (s) => s.replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
 function describe(post) {
   const s = post.summary.trim();
   if (s && s !== "Uploaded" && s !== post.title.trim()) return s;
-  const text = plainHtml(post.content).replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
+  let text = oneLine(plainHtml(post.content)).replace(/^#+\s*/, "");
+  // Some bodies repeat the title and open with a "1. 들어가며" heading: neither says what the post is about
+  const title = oneLine(esc(post.title));
+  if (text.startsWith(title)) text = text.slice(title.length).trim();
+  text = text.replace(/^#*\s*1\.\s*들어가며\s*/, "");
   return text.length > 150 ? `${text.slice(0, 150).trim()}…` : text || post.title;
 }
 
@@ -109,26 +132,42 @@ function fill(html, { title, desc, url, type, body, head = "" }) {
   return out.replace('<div id="root"></div>', () => `<div id="root">${body}</div>`);
 }
 
+function person(m) {
+  return {
+    "@type": "Person",
+    "@id": `${SITE}${memberPath(m)}#person`,
+    name: m.name,
+    alternateName: m.nameEn,
+    jobTitle: m.role,
+    url: SITE + memberPath(m),
+    worksFor: { "@type": "LegalService", name: FIRM, alternateName: "제니스특허", url: `${SITE}/` },
+  };
+}
+
 function postPage(html, post) {
   const url = urlOf(post);
   const desc = describe(post);
+  const { tag, text } = splitTitle(post.title);
+  const writer = memberNamed(post.author);
+  const byline = writer ? `<a href="${memberPath(writer)}">${esc(post.author)}</a>` : esc(post.author);
   const ld = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: post.title,
+    ...(tag && { articleSection: tag }),
     description: desc,
     url,
     mainEntityOfPage: url,
     inLanguage: "ko",
     ...(isDate(post.date) && { datePublished: `${post.date}T00:00:00+09:00` }),
-    ...(post.author && { author: { "@type": "Person", name: post.author, jobTitle: "변리사", worksFor: { "@type": "LegalService", name: FIRM }, url: `${SITE}/team` } }),
-    publisher: { "@type": "Organization", name: FIRM, alternateName: "Zenith Patent & Law Firm", url: `${SITE}/` },
+    ...(post.author && { author: writer ? person(writer) : { "@type": "Person", name: post.author } }),
+    publisher: { "@type": "Organization", name: FIRM, alternateName: ["제니스특허", "Zenith Patent & Law Firm"], url: `${SITE}/` },
   };
   const body = `<div class="z-site"><main><article class="z-article"><a href="/insights">인사이트</a><h1>${esc(post.title)}</h1>`
-    + `<div class="z-article-meta"><span>${esc(post.author)}</span><span>${esc(post.date)}</span></div>`
+    + `<div class="z-article-meta"><span>${byline}</span><span>${esc(post.date)}</span></div>`
     + `<div class="z-prose" lang="ko">${plainHtml(post.content)}</div><p><a href="/">${FIRM}</a></p></article></main></div>`;
   const head = `<script type="application/ld+json">${json(ld)}</script><script type="application/json" id="zenith-post">${json(post)}</script>`;
-  return fill(html, { title: `${post.title} | ${FIRM}`, desc, url, type: "article", body, head });
+  return fill(html, { title: `${text}${tag && ` | ${tag}`} | ${FIRM}`, desc, url, type: "article", body, head });
 }
 
 function listPage(html, posts) {
@@ -142,11 +181,63 @@ function listPage(html, posts) {
   });
 }
 
+const list = (rows) => `<ul>${rows.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+const pageBody = (h1, inner) => `<div class="z-site"><main><article class="z-article"><h1>${esc(h1)}</h1><div class="z-prose">${inner}</div><p><a href="/">${FIRM}</a></p></article></main></div>`;
+
+function memberPage(html, m, posts) {
+  const mine = (posts || []).filter((p) => p.author === m.name);
+  // "대표변리사 / 기술거래사" -> "공병욱 변리사", the way people search for a patent attorney
+  const called = m.role.includes("변리사") ? `${m.name} 변리사` : m.name;
+  const url = SITE + memberPath(m);
+  const desc = `${FIRM} ${m.role.replace(/ \/ /g, ", ")} ${m.name}의 학력과 경력${mine.length ? ", 직접 쓴 특허 인사이트" : ""}입니다. ${m.edu[0]}, ${m.career[0]}.`;
+  const ld = { "@context": "https://schema.org", "@type": "ProfilePage", url, inLanguage: "ko", mainEntity: { ...person(m), description: desc } };
+  const body = pageBody(called, `<p>${FIRM} ${esc(m.role)}<br>${esc(m.nameEn)}</p><h2>학력</h2>${list(m.edu)}<h2>경력</h2>${list(m.career)}`
+    + (mine.length ? `<h2>작성한 인사이트</h2><ul>${mine.map((p) => `<li><a href="${esc(new URL(urlOf(p)).pathname)}">${esc(p.title)}</a></li>`).join("")}</ul>` : "")
+    + `<p><a href="/team">구성원 전체 보기</a></p>`);
+  const page = fill(html, { title: `${called} | ${FIRM}`, desc, url, type: "profile", body, head: `<script type="application/ld+json">${json(ld)}</script>` });
+  return mine.length || !posts ? page : noindex(page);
+}
+
+function tabPage(html, tab, posts) {
+  const writers = new Set((posts || []).map((p) => p.author));
+  const page = {
+    team: {
+      title: "구성원",
+      desc: `${FIRM}의 변리사와 연구원을 소개합니다. ${MEMBERS.filter((m) => m.role.includes("변리사")).map((m) => m.name).join(", ")} 변리사가 함께합니다.`,
+      inner: () => TEAM.map((g) => `<h2>${esc(g.groupKo)}</h2>` + g.members.map((m) =>
+        `<h3>${writers.has(m.name) ? `<a href="${memberPath(m)}">${esc(m.name)}</a>` : esc(m.name)}</h3><p>${esc(m.role)}</p>${list(m.edu)}`).join("")).join(""),
+    },
+    services: {
+      title: "업무 분야",
+      desc: "특허, 상표, 디자인의 출원부터 분쟁과 기술이전까지 맡습니다. 선행기술 조사, FTO 분석, 무효심판, PCT 해외 출원, 기술이전 계약을 진행합니다.",
+      inner: () => SERVICES.map((s) => `<h2>${esc(s.name)}</h2><p>${esc(s.lead)}</p>` + s.items.map(([name, text]) => `<h3>${esc(name)}</h3><p>${esc(text)}</p>`).join("")).join(""),
+    },
+    location: {
+      title: "오시는 길",
+      desc: `${FIRM}, ${ADDRESS}, 02-888-3066`,
+      inner: () => `<p>${ADDRESS}</p><p>전화 02-888-3066<br>이메일 zenith@ipzenith.com</p>`,
+    },
+  }[tab];
+  return fill(html, { title: `${page.title} | ${FIRM}`, desc: page.desc, url: `${SITE}/${tab}`, type: "website", body: pageBody(page.title, page.inner()) });
+}
+
+// 네이버 서치어드바이저에 제출하는 RSS. 최근 글의 본문을 담는다.
+function rss(posts) {
+  const item = (p) => `<item><title>${esc(p.title)}</title><link>${esc(urlOf(p))}</link><guid>${esc(urlOf(p))}</guid>`
+    + `<description>${esc(plainHtml(p.content))}</description><dc:creator>${esc(p.author)}</dc:creator>`
+    + `${isDate(p.date) ? `<pubDate>${new Date(`${p.date}T00:00:00+09:00`).toUTCString()}</pubDate>` : ""}</item>`;
+  // XML 1.0 allows no control characters
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/"><channel><title>${FIRM} 인사이트</title><link>${SITE}/insights</link>`
+    + `<description>${FIRM} 변리사들이 쓴 특허와 상표 실무 글</description><language>ko</language>${posts.slice(0, 30).map(item).join("")}</channel></rss>\n`.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "");
+}
+
 function sitemap(posts) {
   const newest = posts.map((p) => p.date).filter(isDate).sort().pop();
   const row = (loc, date) => `  <url><loc>${esc(loc)}</loc>${isDate(date) ? `<lastmod>${date}</lastmod>` : ""}</url>`;
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[
     ...TABS.map((t) => row(SITE + t, t === "/insights" ? newest : "")),
+    ...MEMBERS.map((m) => [m, posts.filter((p) => p.author === m.name).map((p) => p.date).filter(isDate).sort().pop()])
+      .filter(([m]) => posts.some((p) => p.author === m.name)).map(([m, date]) => row(SITE + memberPath(m), date)),
     ...posts.map((p) => row(urlOf(p), p.date)),
   ].join("\n")}\n</urlset>\n`;
 }
@@ -164,9 +255,10 @@ module.exports = async function handler(req, res) {
   const HTML = "text/html";
 
   const posts = await loadPosts().catch((e) => { console.error("insights:", e.message); return null; });
-  if (param("page") === "sitemap") {
-    // A sitemap without the posts would tell search engines that they are gone
-    return posts ? send(200, "application/xml", FRESH, sitemap(posts)) : send(503, "text/plain", "no-store", "Try again later");
+  const page = param("page");
+  if (page === "sitemap" || page === "rss") {
+    // A list without the posts would tell search engines that they are gone
+    return posts ? send(200, "application/xml", FRESH, page === "rss" ? rss(posts) : sitemap(posts)) : send(503, "text/plain", "no-store", "Try again later");
   }
 
   let html;
@@ -175,12 +267,18 @@ module.exports = async function handler(req, res) {
     res.setHeader("Retry-After", "60");
     return send(503, HTML, "no-store", `<!doctype html><html lang="ko"><meta charset="utf-8"><title>${FIRM}</title><p>잠시 후 다시 열어 주세요. <a href="/">${FIRM} 홈페이지</a></p></html>`);
   }
+  const slug = param("slug");
+  const notFound = () => send(404, HTML, "no-store", noindex(html));
+  if (page === "member") {
+    const m = MEMBERS.find((x) => memberPath(x) === `/team/${slug}`);
+    return m ? send(200, HTML, posts ? FRESH : "no-store", memberPage(html, m, posts)) : notFound();
+  }
+  if (["team", "services", "location"].includes(page)) return send(200, HTML, posts ? FRESH : "no-store", tabPage(html, page, posts));
   if (!posts) return send(200, HTML, "no-store", html);
 
-  const slug = param("slug");
   if (!slug) return send(200, HTML, FRESH, listPage(html, posts));
   const post = posts.find((p) => slugOf(p) === slug || p.id === slug);
-  if (!post) return send(404, HTML, "no-store", html.replace(/(<meta name="robots" content=")[^"]*(")/, "$1noindex$2"));
+  if (!post) return notFound();
   return send(200, HTML, FRESH, postPage(html, post));
 };
 module.exports.plainHtml = plainHtml;

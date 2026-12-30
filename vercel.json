@@ -2,6 +2,11 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     { "source": "/sitemap.xml", "destination": "/api/insights?page=sitemap" },
+    { "source": "/rss.xml", "destination": "/api/insights?page=rss" },
+    { "source": "/team/:slug", "destination": "/api/insights?page=member&slug=:slug" },
+    { "source": "/team", "destination": "/api/insights?page=team" },
+    { "source": "/services", "destination": "/api/insights?page=services" },
+    { "source": "/location", "destination": "/api/insights?page=location" },
     { "source": "/insights", "destination": "/api/insights" },
     { "source": "/insights/:slug", "destination": "/api/insights?slug=:slug" }
   ],

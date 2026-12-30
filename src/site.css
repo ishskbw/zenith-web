@@ -267,6 +267,7 @@ body{background:#fff}
 .z-author{display:flex;gap:24px;align-items:center;margin-top:64px;padding-top:32px;border-top:1px solid var(--ink)}
 .z-author img{width:104px;height:128px;object-fit:cover;object-position:50% 10%}
 .z-author h2{font-size:21px}
+.z-author h2 a:hover{text-decoration:underline;text-underline-offset:4px}
 .z-author small{font-size:16px;font-weight:500;color:var(--wine);margin-left:4px}
 .z-author p{font-size:16px;line-height:1.65}
 .z-own{margin-top:48px;padding-top:24px;border-top:1px solid var(--line)}
