@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "./site.css";
 import INSIGHTS_EN from "./insights-en";
+import textTables from "./textTables";
 import libraryLarge from "./photos/library.jpg";
 import librarySmall from "./photos/library-sm.jpg";
 import readingLarge from "./photos/reading.jpg";
@@ -1040,7 +1041,7 @@ export default function ZenithHub() {
   };
   const hasSummary = (f) => f.summary && f.summary !== "Uploaded" && f.summary.trim() !== (f.title || "").trim();
   // The stored body repeats the title (as <h2> and sometimes "# title"); the page already shows it as the headline
-  const articleHtml = (f) => (f.content || "")
+  const articleHtml = (f) => textTables(f.content || "")
     .replace(/^\s*<h2>[\s\S]*?<\/h2>/, "")
     .replace(/^(\s*<p>\s*<\/p>)*\s*<p>\s*# [^<]*<\/p>/, "");
 
