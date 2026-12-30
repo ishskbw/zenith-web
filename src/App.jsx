@@ -3,6 +3,7 @@ import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "./site.css";
 import INSIGHTS_EN from "./insights-en";
 import textTables from "./textTables";
+import INSIGHT_SUMMARIES from "./data/insight-summaries.json";
 import libraryLarge from "./photos/library.jpg";
 import librarySmall from "./photos/library-sm.jpg";
 import readingLarge from "./photos/reading.jpg";
@@ -741,9 +742,12 @@ export default function ZenithHub() {
   const inputRef = useRef();
   const t = i18n[lang];
   // Outside the Korean site, a post is shown in English where an English version exists
+  const hasSummary = (f) => f.summary && f.summary !== "Uploaded" && f.summary.trim() !== (f.title || "").trim();
   const inLang = (f) => {
     const en = lang !== "ko" && INSIGHTS_EN[f.id];
-    return en ? { ...f, title: en.title, summary: en.summary } : f;
+    if (en) return { ...f, title: en.title, summary: en.summary };
+    // 요약 칸을 비우고 올린 글은 제목이 요약으로 저장된다. 그런 글의 요약은 저장소에 따로 둔다.
+    return !hasSummary(f) && INSIGHT_SUMMARIES[f.id] ? { ...f, summary: INSIGHT_SUMMARIES[f.id] } : f;
   };
   const isAdmin = account && account.role === "admin";
   // SEO: update document title, meta description, and Open Graph tags based on language and active tab
@@ -1086,7 +1090,6 @@ export default function ZenithHub() {
     const m = lang !== "ko" && teamData.flatMap(g => g.members).find(x => x.name === name);
     return m ? m.nameEn : name;
   };
-  const hasSummary = (f) => f.summary && f.summary !== "Uploaded" && f.summary.trim() !== (f.title || "").trim();
   // The stored body repeats the title (as <h2> and sometimes "# title"); the page already shows it as the headline
   const articleHtml = (f) => textTables(f.content || "")
     .replace(/^\s*<h2>[\s\S]*?<\/h2>/, "")
