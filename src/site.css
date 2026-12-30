@@ -104,6 +104,20 @@ body{background:#fff}
 .z-hero-cta{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin-top:32px;color:#fff}
 .z-hero :focus-visible{outline-color:#fff}
 
+/* 기술거래 플랫폼(Zenith Value) 안내 영역 */
+.z-out::after{content:'';flex:none;display:inline-block;width:.62em;height:.62em;margin-left:.42em;background:currentColor;clip-path:polygon(22% 0,100% 0,100% 78%,84% 78%,84% 27%,11% 100%,0 89%,73% 16%,22% 16%);transition:transform .2s}
+.z-out:hover::after{transform:translate(2px,-2px)}
+.z-value{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px clamp(40px,6vw,104px);align-items:end;padding:clamp(44px,5.4vw,84px) clamp(28px,5vw,76px);color:#ddd3cf;background:radial-gradient(90% 150% at 100% 100%,#54192a 0%,rgba(84,25,42,0) 70%),#1f1713}
+.z-value>div:first-child{align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;gap:clamp(36px,5vw,72px)}
+.z-value-name{font-family:var(--display);font-weight:400;font-size:30px;line-height:1.1;letter-spacing:.02em;color:#fff;white-space:nowrap}
+.z-value-name i{font-style:normal;font-size:.8em;letter-spacing:.08em;color:#e8c88a}
+.z-site .z-value h2{color:#fff;font-size:clamp(28px,3vw,44px)}
+.z-value-lead{margin-bottom:12px;font-size:clamp(18px,1.45vw,21px);font-weight:600;line-height:1.55;letter-spacing:-.02em;color:#fff;text-wrap:pretty}
+.z-value .z-btn{margin-top:32px}
+.z-value :focus-visible{outline-color:#fff}
+.z-service-value{display:inline-flex;align-items:center;min-height:44px;margin-top:20px;font-weight:600}
+.z-site .z-service-value{color:var(--wine)}
+
 /* 본문 구역 */
 .z-sec{padding:var(--sec) 0}
 .z-sec.paper{background:#f1ebe9;overflow-x:clip}
@@ -329,6 +343,13 @@ textarea.z-input{resize:vertical}
 .z-foot-id .z-logo b,.z-foot-id .z-logo i{color:#fff}
 .z-foot-id .z-logo span{color:#bdb4b3}
 
+/* 메뉴가 한 줄에 다 들어가도록 좁은 PC 화면에서 간격을 줄인다 */
+@media (min-width:1081px) and (max-width:1240px){
+  .z-header-in{gap:18px}
+  .z-nav{gap:18px}
+  .z-nav a{font-size:16px}
+  .z-lang{margin-left:0}
+}
 /* 태블릿 */
 @media (max-width:1080px){
   .z-header .z-nav,.z-header .z-lang,.z-header .z-btn{display:none}
@@ -348,7 +369,7 @@ textarea.z-input{resize:vertical}
 @media (max-width:900px){
   .z-hero .z-scenery img{object-position:50% 40%}
   .z-service{scroll-margin-top:68px}
-  .z-intro,.z-services,.z-split,.z-service-in,.z-location{grid-template-columns:minmax(0,1fr)}
+  .z-intro,.z-services,.z-value,.z-split,.z-service-in,.z-location{grid-template-columns:minmax(0,1fr)}
   .z-services-head{position:static}
   .z-services-head img{aspect-ratio:16/10;max-height:none;min-height:0}
   .z-split>img{position:static;width:100%;height:clamp(280px,72vw,520px)}
