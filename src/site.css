@@ -248,6 +248,10 @@ body{background:#fff}
 .z-prose[lang="en"] li{margin-bottom:8px;overflow-wrap:anywhere}
 .z-prose[lang="en"] li a{color:var(--wine);text-decoration:underline;text-underline-offset:3px}
 .z-prose[lang="en"] blockquote>ul{margin:10px 0 0}
+@media(max-width:600px){
+  .z-prose .z-flow{grid-template-columns:1fr!important}
+  .z-prose .z-flow>span{transform:rotate(90deg)}
+}
 .z-prose .z-table{overflow-x:auto;margin:8px 0 28px}
 .z-prose .z-table table{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.6}
 .z-prose .z-table th,.z-prose .z-table td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
