@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://ipzenith.com/sitemap.xml
+Sitemap: https://www.ipzenith.com/sitemap.xml
