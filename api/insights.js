@@ -193,7 +193,7 @@ function memberPage(html, m, posts) {
   const desc = `${FIRM} ${m.role.replace(/ \/ /g, ", ")} ${m.name}의 학력과 경력${mine.length ? ", 직접 쓴 특허 인사이트" : ""}입니다. ${m.edu[0]}, ${m.career[0]}.`;
   const ld = { "@context": "https://schema.org", "@type": "ProfilePage", url, inLanguage: "ko", mainEntity: { ...person(m), description: desc } };
   const body = pageBody(called, `<p>${FIRM} ${esc(m.role)}<br>${esc(m.nameEn)}</p><h2>학력</h2>${list(m.edu)}<h2>경력</h2>${list(m.career)}`
-    + (mine.length ? `<h2>작성한 인사이트</h2><ul>${mine.map((p) => `<li><a href="${esc(new URL(urlOf(p)).pathname)}">${esc(p.title)}</a></li>`).join("")}</ul>` : "")
+    + (mine.length ? `<h2>인사이트</h2><ul>${mine.map((p) => `<li><a href="${esc(new URL(urlOf(p)).pathname)}">${esc(p.title)}</a></li>`).join("")}</ul>` : "")
     + `<p><a href="/team">구성원 전체 보기</a></p>`);
   const page = fill(html, { title: `${called} | ${FIRM}`, desc, url, type: "profile", body, head: `<script type="application/ld+json">${json(ld)}</script>` });
   return mine.length || !posts ? page : noindex(page);

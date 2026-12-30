@@ -472,7 +472,7 @@ function HeroLines({ lang }) {
   );
 }
 
-// 구성원 소개의 "작성한 인사이트": 5개씩 보여 주고 아래 번호로 목록만 넘긴다.
+// 구성원 소개의 "인사이트": 5개씩 보여 주고 아래 번호로 목록만 넘긴다.
 // 모든 장을 같은 자리에 겹쳐 두므로 넘겨도 높이가 그대로이고, 검색엔진은 전체 링크를 읽을 수 있다.
 const MEMBER_POSTS_PER_PAGE = 5;
 function MemberPosts({ posts, lang }) {
@@ -1214,7 +1214,7 @@ export default function ZenithHub() {
         )}
         {items.some((f) => f.author === selMember.name) && (
           <>
-            <h3>{L("작성한 인사이트", "Insights", "インサイト", "洞察")}</h3>
+            <h3>{L("인사이트", "Insights", "インサイト", "洞察")}</h3>
             <MemberPosts key={selMember.name} lang={lang} posts={items.filter((f) => f.author === selMember.name).map((f) => ({ id: f.id, slug: insightSlug(f), title: inLang(f).title }))} />
           </>
         )}
