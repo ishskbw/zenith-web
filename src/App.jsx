@@ -755,7 +755,13 @@ export default function ZenithHub() {
   useEffect(() => { itemsRef.current = items; }, [items]);
   const [nlLoaded, setNlLoaded] = useState(false);
   const [linkCopied, setLinkCopied] = useState(false);
-  const [rv, _setRv] = useState(null);
+  // api/insights.js puts the requested post in the page, so it shows (and search engines see it) without waiting for Firestore
+  const [rv, _setRv] = useState(() => {
+    try {
+      const post = JSON.parse(document.getElementById("zenith-post").textContent);
+      return matchInsight([post], pendingInsightRef.current) || null;
+    } catch(e) { return null; }
+  });
   // English article bodies are fetched only when one is opened: { [postId]: html, or false if it could not be loaded }
   const [enBodies, setEnBodies] = useState({});
   const rvEn = rv && lang !== "ko" ? INSIGHTS_EN[rv.id] : null;
@@ -858,6 +864,8 @@ export default function ZenithHub() {
   const isAdmin = account && account.role === "admin";
   // SEO: update document title, meta description, and Open Graph tags based on language and active tab
   useEffect(() => {
+    // A post address is still loading: keep the title and canonical the server sent for it
+    if (pendingInsightRef.current && !rv) return;
     // Tab-specific title suffix
     const tabLabels = {
       about:      { ko: "회사 소개", en: "About",     ja: "事務所紹介",     zh: "公司介绍" },
@@ -870,10 +878,11 @@ export default function ZenithHub() {
     const tabLabel = (tabLabels[tab] && tabLabels[tab][lang]) || "";
     const baseTitle = tab === "about" ? (t.seoTitle || t.siteTitle) : `${tabLabel} | ${t.seoTitle || t.siteTitle}`;
     const post = rv && inLang(rv);
-    const fullTitle = rv && rv.id ? `${post.title} | ${t.seoTitle || t.siteTitle}` : baseTitle;
+    const fullTitle = rv && rv.id ? `${post.title} | ${t.siteTitle}` : baseTitle;
     document.title = fullTitle;
     const currentUrl = rv && rv.id ? insightUrl(rv) : `https://www.ipzenith.com${tabToPath(tab)}`;
-    const pageDesc = rv && post.summary && post.summary !== "Uploaded" ? post.summary : ({
+    const postDesc = rv && (hasSummary(post) ? post.summary : articleHtml(rv).replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim().slice(0, 150));
+    const pageDesc = postDesc ? postDesc : ({
       services: SERVICES_LEAD[lang],
       location: `${t.siteTitle}, ${t.contactAddr}, +82-2-888-3066`,
     }[tab] || t.seoDesc);
@@ -975,7 +984,8 @@ export default function ZenithHub() {
       // Normalize old-style links (/insights/<docId>) to the numbered address
       try { if (insightSlug(found) !== pid) window.history.replaceState(window.history.state, "", `/insights/${encodeURIComponent(insightSlug(found))}`); } catch(e){}
     }
-    else { try { if (window.history.state && window.history.state.modal === "rv") window.history.back(); } catch(e){} }
+    // If the list could not be read, a post that came with the page stays open
+    else if (!rvRef.current) { try { if (window.history.state && window.history.state.modal === "rv") window.history.back(); } catch(e){} }
   }, [nlLoaded, items]);
   const nextInsightNo = () => Math.max(6, ...itemsRef.current.map(x => insightNo(x) || 0)) + 1;
   const saveNewsletter = async (data) => { const {db,collection,addDoc,serverTimestamp}=fbRef.current; if(!db)return; try{ await addDoc(collection(db,"newsletters"),{...data,no:nextInsightNo(),views:0,createdAt:serverTimestamp()}); loadNewsletters(); } catch(e){console.error(e);} };

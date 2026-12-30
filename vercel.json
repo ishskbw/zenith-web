@@ -1,5 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/sitemap.xml", "destination": "/api/insights?page=sitemap" },
+    { "source": "/insights", "destination": "/api/insights" },
+    { "source": "/insights/:slug", "destination": "/api/insights?slug=:slug" }
+  ],
   "regions": [
     "icn1"
   ],
