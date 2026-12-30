@@ -184,6 +184,15 @@ const SERVICES = {
   ],
 };
 // 지도 검색에 쓰는 주소 (건물 이름과 호수는 뺀다)
+// 기술거래 플랫폼 Zenith Value (별도 사이트)
+const VALUE_URL = "https://www.z-ipvalue.com";
+const VALUE_TEXT = {
+  ko: { nav: "기술거래", line: "대학과 연구소의 특허 기술을 기업과 연결하는 기술거래 플랫폼", go: "기술 둘러보기", newTab: "새 창에서 열림" },
+  en: { nav: "IP Marketplace", line: "Our technology transfer platform, connecting university and institute patents with companies", go: "Browse technologies", newTab: "opens in a new tab" },
+  ja: { nav: "技術取引", line: "大学や研究所の特許技術を企業につなぐ技術取引プラットフォーム", go: "技術を見る", newTab: "新しいタブで開きます" },
+  zh: { nav: "技术交易", line: "连接高校、科研院所专利技术与企业的技术交易平台", go: "浏览技术", newTab: "在新标签页中打开" },
+};
+
 const MAP_ADDRESS = "서울특별시 관악구 남부순환로 1922";
 
 const i18n = {
@@ -1339,6 +1348,10 @@ export default function ZenithHub() {
     </div>
   );
 
+  const value = VALUE_TEXT[lang];
+  const valueLink = { href: VALUE_URL, target: "_blank", rel: "noopener" };
+  const valueNav = <a className="z-out" {...valueLink} title={`Zenith Value (${value.newTab})`}>{value.nav}</a>;
+
   const overHero = tab === "about" && !rv && !scrolled;
   const header = (
     <header className={`z-header${overHero ? " over" : ""}`}>
@@ -1349,6 +1362,7 @@ export default function ZenithHub() {
         </a>
         <nav className="z-nav">
           {tabKeys.map((k) => <a key={k} {...linkTo(k)} aria-current={tab === k ? "page" : undefined}>{t.tabs[k]}</a>)}
+          {valueNav}
         </nav>
         {langSwitch}
         <button className="z-btn small" onClick={() => setShowEmail(true)}>{contactLabel}</button>
@@ -1366,6 +1380,7 @@ export default function ZenithHub() {
       </button>
       <nav>
         {tabKeys.map((k) => <a key={k} {...linkTo(k)} aria-current={tab === k ? "page" : undefined}>{t.tabs[k]}</a>)}
+        {valueNav}
         <button onClick={() => { setMenuOpen(false); setShowEmail(true); }}>{contactLabel}</button>
       </nav>
       <div className="z-menu-foot">
@@ -1416,6 +1431,14 @@ export default function ZenithHub() {
           </div>
         </div>
       </section>
+
+      <a className="z-value" {...valueLink} title={value.newTab}>
+        <span className="z-wrap z-value-in">
+          <b lang="en">ZENITH <i>VALUE</i></b>
+          <span className="z-value-line">{value.line}</span>
+          <span className="z-value-go z-out">{value.go}</span>
+        </span>
+      </a>
 
       <section className="z-sec paper">
         <div className="z-wrap z-intro">
@@ -1529,6 +1552,7 @@ export default function ZenithHub() {
             <div className="z-service-head">
               <h2>{s.name}</h2>
               <p>{s.lead}</p>
+              {i === 3 && <a className="z-service-value z-out" {...valueLink} title={value.newTab}>{L("Zenith Value에서 기술 둘러보기", "Browse technologies on Zenith Value", "Zenith Valueで技術を見る", "在 Zenith Value 浏览技术")}</a>}
             </div>
             <dl>
               {s.items.map(([name, desc]) => <div key={name}><dt>{name}</dt><dd>{desc}</dd></div>)}
@@ -1786,6 +1810,7 @@ export default function ZenithHub() {
           <div>
             <h3>{L("바로가기", "Site", "サイト", "网站")}</h3>
             {tabKeys.map((k) => <a key={k} {...linkTo(k)}>{t.tabs[k]}</a>)}
+            {valueNav}
           </div>
           <div>
             <h3>{L("임직원", "Staff", "所内専用", "员工")}</h3>
