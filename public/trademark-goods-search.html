@@ -462,22 +462,27 @@ function renderSearchResults(results, tokens) {
     el.innerHTML = '';
     return;
   }
-  {
-    const tm5Cnt = results.filter(r => (r.item[5] || 0) === 1).length;
-    const tm5OnlyCnt = results.filter(r => (r.item[5] || 0) === 2).length;
-    const normalCnt = results.length - tm5Cnt - tm5OnlyCnt;
-    summary.innerHTML = `<b>${results.length.toLocaleString()}</b>건 검색됨 <span class="text-slate-500">(국내 고시 ${normalCnt.toLocaleString()} · <span class="text-sky-700">TM5 ${tm5Cnt.toLocaleString()}</span>${tm5OnlyCnt>0?` · <span class="text-amber-700">TM5 전용 ${tm5OnlyCnt.toLocaleString()}</span>`:''})</span>. 상위 1,000건 표시 · 류별 그룹화.`;
-  }
-  const limited = results.slice(0, 1000);
+  // 류별 그룹핑 먼저 (전체 결과 대상) — 그래야 여러 류 선택 시 큰 류에 밀려 작은 류가 사라지는 일이 없음
   const byNice = new Map();
-  for (const r of limited) {
+  for (const r of results) {
     const n = r.item[2];
     if (!byNice.has(n)) byNice.set(n, []);
     byNice.get(n).push(r);
   }
+  const MAX_PER_CLASS = 500;
+  {
+    const tm5Cnt = results.filter(r => (r.item[5] || 0) === 1).length;
+    const tm5OnlyCnt = results.filter(r => (r.item[5] || 0) === 2).length;
+    const normalCnt = results.length - tm5Cnt - tm5OnlyCnt;
+    const truncatedClasses = [...byNice.values()].filter(arr => arr.length > MAX_PER_CLASS).length;
+    const truncNote = truncatedClasses > 0 ? ` · <span class="text-amber-600">일부 류는 상위 ${MAX_PER_CLASS}건까지만 표시</span>` : '';
+    summary.innerHTML = `<b>${results.length.toLocaleString()}</b>건 검색됨 <span class="text-slate-500">(국내 고시 ${normalCnt.toLocaleString()} · <span class="text-sky-700">TM5 ${tm5Cnt.toLocaleString()}</span>${tm5OnlyCnt>0?` · <span class="text-amber-700">TM5 전용 ${tm5OnlyCnt.toLocaleString()}</span>`:''})</span>${truncNote}.`;
+  }
   const sortedNice = [...byNice.keys()].sort((a,b) => a-b);
   const html = sortedNice.map(n => {
-    const rows = byNice.get(n);
+    const allRows = byNice.get(n);
+    const rows = allRows.slice(0, MAX_PER_CLASS);
+    const truncated = allRows.length > MAX_PER_CLASS;
     const niceLabel = `제${n}류 · ${NICE_NAMES[n] || ''}`;
     const rowsHtml = rows.map(r => {
       const [ko, en, nice, simIdx, salesFlag, tm5Flag] = r.item;
@@ -494,13 +499,14 @@ function renderSearchResults(results, tokens) {
         </span>
         <span class="text-xs text-slate-400 font-mono shrink-0">${simCode}</span>
       </label>`;
-    }).join('');
-    return `<details class="border-b border-slate-200" ${rows.length<30?'open':''}>
+    }).join('') + (truncated ? `<div class="px-3 py-2 text-xs text-amber-700 bg-amber-50 border-t border-amber-200">이 류에 ${(allRows.length - MAX_PER_CLASS).toLocaleString()}건 더 있음 — 검색어로 좁혀 보세요.</div>` : '');
+    const countLabel = truncated ? `${rows.length.toLocaleString()} / ${allRows.length.toLocaleString()}건` : `${allRows.length.toLocaleString()}건`;
+    return `<details class="border-b border-slate-200" ${allRows.length<30?'open':''}>
       <summary class="px-3 py-2 bg-slate-50 flex items-center justify-between">
         <span class="flex items-center gap-2">
           <span class="chevron text-slate-400">▶</span>
           <span class="text-sm font-semibold text-slate-800">${niceLabel}</span>
-          <span class="text-xs text-slate-500">${rows.length}건</span>
+          <span class="text-xs text-slate-500">${countLabel}</span>
         </span>
         <button class="text-xs text-slate-500 hover:text-slate-900" onclick="event.preventDefault(); event.stopPropagation(); selectAllInNice(${n})">이 류 전체 선택</button>
       </summary>
