@@ -66,7 +66,7 @@
       <div>
         <h1 class="text-xl md:text-2xl font-bold text-slate-900">2026 지정상품 고시명칭 검색기 <span class="text-sm font-normal text-sky-700 ml-1">+ TM5</span></h1>
         <p class="text-xs md:text-sm text-slate-500 mt-1">
-          지식재산처 고시 13판 (2026) · 제1~45류 <span id="totalCount" class="font-mono">-</span>개 · TM5 공통인정 <span id="tm5Count" class="font-mono text-sky-700">-</span>건 · TM5 전용 <span id="tm5OnlyCount" class="font-mono text-amber-700">-</span>건
+          지식재산처 고시 13판 (2026) · 제1~45류 <span id="totalCount" class="font-mono">-</span>개 · TM5 공통인정 <span id="tm5Count" class="font-mono text-sky-700">-</span>건 · TM5 전용 <span id="tm5OnlyCount" class="font-mono text-amber-700">-</span>건<span id="visits"></span>
         </p>
       </div>
       <button onclick="toggleHelp()" class="btn btn-secondary">도움말</button>
@@ -935,5 +935,6 @@ window.addEventListener('DOMContentLoaded', () => {
   }, 50);
 });
 </script>
+<script src="/tool-visits.js" data-tool="trademark-goods-search" defer></script>
 </body>
 </html>
