@@ -127,7 +127,7 @@
       </div>
 
       <div class="mt-4 border-t border-slate-100 pt-3">
-        <div id="searchSummary" class="text-sm text-slate-600 mb-2">검색어를 입력하세요.</div>
+        <div id="searchSummary" class="text-sm text-slate-600 mb-2">검색어를 입력하거나, 아래 <b>류 필터</b> 또는 <b>TM5 공통인정 항목만 보기</b>를 눌러 항목을 둘러볼 수 있습니다.</div>
         <div id="searchResults" class="scroll-area" style="max-height:55vh; overflow-y:auto;"></div>
       </div>
     </div>
@@ -445,11 +445,13 @@ function toggleNice(n) {
   if (niceFilter.has(n)) niceFilter.delete(n);
   else niceFilter.add(n);
   renderNiceFilter();
+  doSearch();
 }
 function setAllNice(on) {
   niceFilter.clear();
   if (on) for (let n = 1; n <= 45; n++) niceFilter.add(n);
   renderNiceFilter();
+  doSearch();
 }
 
 function renderSearchResults(results, tokens) {
@@ -549,23 +551,46 @@ function doSearch() {
   const q = document.getElementById('searchInput').value.trim();
   const summaryEl = document.getElementById('searchSummary');
   const resultsEl = document.getElementById('searchResults');
-  if (!q) {
-    summaryEl.textContent = '검색어를 입력하세요.';
-    resultsEl.innerHTML = '';
-    currentSearchResults = [];
-    return;
-  }
   const filterSet = niceFilter.size === 0 ? null : niceFilter;
-  let { results, literals, error } = searchItems(q, filterSet);
-  if (error) {
-    summaryEl.innerHTML = `<span class="text-red-600">⚠️ 검색식 오류: ${escHtml(error)}</span>`;
-    resultsEl.innerHTML = '';
-    currentSearchResults = [];
-    return;
-  }
-  // TM5 필터 적용
   const tm5Only = document.getElementById('tm5OnlyChk')?.checked;
   const includeExtra = document.getElementById('tm5ExtraChk')?.checked;
+
+  let results, literals = [];
+
+  if (!q) {
+    // 검색어 없이 필터만으로 둘러보기 모드
+    const hasAnyFilter = filterSet || tm5Only;
+    if (!hasAnyFilter) {
+      summaryEl.innerHTML = '검색어를 입력하거나, <b>류 필터</b> 또는 <b>TM5 공통인정 항목만 보기</b>를 선택하면 해당 항목들을 둘러볼 수 있습니다.';
+      resultsEl.innerHTML = '';
+      currentSearchResults = [];
+      return;
+    }
+    // DATA 전체 순회하며 필터만 적용
+    results = [];
+    for (let i = 0; i < DATA.length; i++) {
+      const it = DATA[i];
+      if (filterSet && !filterSet.has(it[2])) continue;
+      results.push({ idx: i, item: it, score: 0 });
+    }
+    // 국문 가나다/알파벳순 정렬
+    results.sort((a, b) => {
+      if (a.item[2] !== b.item[2]) return a.item[2] - b.item[2];
+      return a.item[0].localeCompare(b.item[0], 'ko');
+    });
+  } else {
+    const r = searchItems(q, filterSet);
+    if (r.error) {
+      summaryEl.innerHTML = `<span class="text-red-600">⚠️ 검색식 오류: ${escHtml(r.error)}</span>`;
+      resultsEl.innerHTML = '';
+      currentSearchResults = [];
+      return;
+    }
+    results = r.results;
+    literals = r.literals;
+  }
+
+  // TM5 필터 적용
   if (!includeExtra) {
     results = results.filter(r => (r.item[5] || 0) !== 2);
   }
