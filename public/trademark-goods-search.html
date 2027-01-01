@@ -78,7 +78,8 @@
         <li><b>[상품·서비스업 검색]</b> 탭: 사업 내용을 자연어로 입력하면 관련 지정상품/서비스업을 류별로 묶어 보여줍니다. 체크박스로 선택하세요.</li>
         <li><b>[35류 판매업]</b> 탭: 취급 상품을 검색·선택한 뒤, 판매유형(도매/소매/중개/판매대행/판매알선/구매대행)을 골라 "추가" 하면 35류 고시명칭이 자동 생성됩니다.</li>
         <li>하단 <b>선택 목록</b>은 누적됩니다. 탭을 오가도 유지됩니다.</li>
-        <li>[엑셀 다운로드] 시 한/영 명칭·NICE 류·유사군이 모두 포함됩니다 (마드리드 출원용).</li>
+        <li>[엑셀 다운로드] 시 한/영 명칭, NICE 류, 유사군이 모두 포함됩니다 (마드리드 출원용).</li>
+        <li><b>TM5 필터</b>: 미국, EU, 한국, 일본, 중국 5개 상표청이 공통으로 수용하기로 합의한 영문 표현 목록. 해외 출원을 염두에 두면 TM5 공통인정 항목(하늘색 배경 + TM5 뱃지)을 우선 선택하는 것이 유리함. 자세한 설명은 화면의 "TM5란?" 링크 참조.</li>
         <li>검색식 문법 (<b>공백은 기본 OR</b>):
           <ul class="list-disc ml-5 mt-1 space-y-1">
             <li><code class="bg-slate-100 px-1 rounded">AND</code> 또는 <code class="bg-slate-100 px-1 rounded">*</code> : 두 조건을 모두 포함 · 예 <code class="bg-slate-100 px-1 rounded">화장품 AND 판매</code></li>
@@ -125,9 +126,19 @@
         <div id="niceFilter" class="flex flex-wrap gap-1.5"></div>
       </div>
       <div class="tm5-filter-box">
-        <div class="font-semibold text-sky-900 text-xs mb-1.5">TM5 필터 <span class="text-slate-500 font-normal">(미국·EU·한국·일본·중국 공통인정)</span></div>
+        <div class="flex items-center justify-between mb-1.5">
+          <div class="font-semibold text-sky-900 text-xs">TM5 필터 <span class="text-slate-500 font-normal">(미국, EU, 한국, 일본, 중국 공통인정)</span></div>
+          <button type="button" onclick="toggleTm5Info()" class="text-xs text-sky-700 hover:text-sky-900 underline underline-offset-2">TM5란?</button>
+        </div>
         <label><input type="checkbox" id="tm5OnlyChk" onchange="doSearch()"> TM5 공통인정 항목만 보기 <span class="text-xs text-slate-500">(해외 출원 검토용)</span></label>
         <label><input type="checkbox" id="tm5ExtraChk" onchange="doSearch()"> TM5 전용 영문 표현 포함 <span class="text-xs text-slate-500">(국내 미등재)</span></label>
+        <div id="tm5Info" class="hidden mt-3 pt-3 border-t border-sky-200 text-xs text-slate-700 leading-relaxed space-y-2">
+          <p><b>TM5 (Trademark 5)</b> 는 세계 5대 상표청(미국 USPTO, 유럽연합 EUIPO, 일본 JPO, 한국 KIPO, 중국 CNIPA)의 협력체로서 2011년부터 상표실무 공통화 사업을 진행해 왔음.</p>
+          <p><b>TM5 공통인정 지정상품/서비스업 목록(ID List)</b> 은 위 5개 청이 모두 심사통과시켜 주기로 합의한 영문 명칭 목록임. 이 목록 내의 영문 표현을 사용하면 5개국 모두에서 지정상품 보정지시 없이 그대로 받아들여질 가능성이 매우 높음.</p>
+          <p><b>실무 활용</b> — 마드리드 국제출원이나 해외 개별국 출원을 계획 중이라면, 국내 선출원 단계부터 가능한 한 TM5 공통인정 항목을 선택하는 것이 유리함. 본 검색기에서는 하늘색 배경과 <span class="tm5-badge">TM5</span> 뱃지로 표시되는 항목이 여기에 해당함.</p>
+          <p><b>TM5 전용 영문 표현</b> 은 TM5 에는 있으나 국내 고시명칭 13판(2026-1)에는 수록되지 않은 영문 표현(1,844건). 국내 출원에는 그대로 사용하기 어렵지만 해외 출원 검토 시 참고용으로 확인할 수 있음. 노란 배경과 <span class="tm5-only-badge">TM5 전용</span> 뱃지로 구분됨.</p>
+          <p class="text-slate-500">현재 통합 기준: TM5 2016판 17,059건 중 국내 고시와 영문명+류 매칭 15,196건, 국내 미수록 TM5 전용 1,844건.</p>
+        </div>
       </div>
 
       <div class="mt-4 border-t border-slate-100 pt-3">
@@ -922,6 +933,10 @@ function flashToast(msg) {
 // ========================================================================
 function toggleHelp() {
   document.getElementById('helpPanel').classList.toggle('hidden');
+}
+
+function toggleTm5Info() {
+  document.getElementById('tm5Info').classList.toggle('hidden');
 }
 
 // ========================================================================
